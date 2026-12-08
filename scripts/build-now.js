@@ -1,0 +1,529 @@
+"use strict";
+
+/*
+ * Build the Now journal from Markdown sources plus now/_manual.json.
+ * House Rules stays a hand-written page. This script never rewrites it.
+ * Node's own libraries only. No packages.
+ */
+
+const fs = require("node:fs");
+const path = require("node:path");
+const cal = require("../assets/calendar.js");
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
+const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;
+
+function escapeHtml(value) {
+  return cal.escapeHtml(value);
+}
+
+function formatDate(iso) {
+  const parsed = cal.parseISODate(iso);
+  if (!parsed) throw new Error("bad date " + iso);
+  return parsed.d + " " + MONTHS[parsed.m - 1] + " " + parsed.y;
+}
+
+function safeHref(url) {
+  const local = cal.safeUrl(url);
+  if (local) return local;
+  if (typeof url !== "string") return null;
+  if (!/^https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/.test(url)) return null;
+  if (/[<>\s\\]/.test(url)) return null;
+  return url;
+}
+
+function parseLink(src, i) {
+  if (src[i] !== "[") return null;
+  const close = src.indexOf("]", i + 1);
+  if (close < 0 || src[close + 1] !== "(") return null;
+  let depth = 1;
+  let j = close + 2;
+  for (; j < src.length; j++) {
+    const ch = src[j];
+    if (ch === "(") depth++;
+    else if (ch === ")") {
+      depth--;
+      if (depth === 0) break;
+    } else if (ch === " " || ch === "\n" || ch === "<") return null;
+  }
+  if (depth !== 0) return null;
+  const text = src.slice(i + 1, close);
+  const url = src.slice(close + 2, j).trim();
+  if (text.includes("[")) return null;
+  return { text: text, url: url, end: j + 1 };
+}
+
+function renderInline(src) {
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    if (src[i] === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i) {
+        out += "<code>" + escapeHtml(src.slice(i + 1, end)) + "</code>";
+        i = end + 1;
+        continue;
+      }
+    }
+    if (src.startsWith("![", i)) {
+      const image = parseLink(src, i + 1);
+      if (image) {
+        const safe = cal.safeUrl(image.url);
+        if (safe) out += '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '">';
+        i = image.end;
+        continue;
+      }
+    }
+    if (src[i] === "[") {
+      const link = parseLink(src, i);
+      if (link) {
+        const href = safeHref(link.url);
+        const inner = renderInline(link.text);
+        out += href ? '<a href="' + escapeHtml(href) + '">' + inner + "</a>" : inner;
+        i = link.end;
+        continue;
+      }
+    }
+    if (src.startsWith("**", i) || src.startsWith("__", i)) {
+      const marker = src.slice(i, i + 2);
+      const end = src.indexOf(marker, i + 2);
+      if (end > i + 1) {
+        out += "<strong>" + renderInline(src.slice(i + 2, end)) + "</strong>";
+        i = end + 2;
+        continue;
+      }
+    }
+    if ((src[i] === "*" || src[i] === "_") && src[i + 1] !== src[i]) {
+      const marker = src[i];
+      const end = src.indexOf(marker, i + 1);
+      if (end > i && src[end + 1] !== marker) {
+        out += "<em>" + renderInline(src.slice(i + 1, end)) + "</em>";
+        i = end + 1;
+        continue;
+      }
+    }
+    out += escapeHtml(src[i]);
+    i++;
+  }
+  return out;
+}
+
+function renderBlock(block) {
+  const lines = block.split("\n");
+  if (lines.every((line) => /^[-*] /.test(line))) {
+    return "<ul>\n" + lines.map((line) => "<li>" + renderInline(line.slice(2)) + "</li>").join("\n") + "\n</ul>";
+  }
+  if (lines.every((line) => /^\d+\. /.test(line))) {
+    return "<ol>\n" + lines.map((line) => "<li>" + renderInline(line.replace(/^\d+\. /, "")) + "</li>").join("\n") + "\n</ol>";
+  }
+  if (lines.every((line) => /^> ?/.test(line))) {
+    const inner = renderMarkdown(lines.map((line) => line.replace(/^> ?/, "")).join("\n"));
+    return "<blockquote>\n" + inner + "\n</blockquote>";
+  }
+  if (lines.length === 1) {
+    const image = lines[0].startsWith("![") ? parseLink(lines[0], 1) : null;
+    if (image && lines[0].endsWith(")") && image.end === lines[0].length) {
+      const safe = cal.safeUrl(image.url);
+      if (!safe) return "";
+      return '<figure class="figure"><img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '"></figure>';
+    }
+    const heading = /^(#{1,3}) (.+)$/.exec(lines[0]);
+    if (heading) {
+      const level = heading[1].length + 1;
+      return "<h" + level + ">" + renderInline(heading[2].trim()) + "</h" + level + ">";
+    }
+  }
+  return "<p>" + renderInline(lines.join(" ").trim()) + "</p>";
+}
+
+function renderMarkdown(src) {
+  const text = String(src || "").replace(/\r\n/g, "\n").trim();
+  if (!text) return "";
+  return text.split(/\n{2,}/).map(renderBlock).filter(Boolean).join("\n");
+}
+
+function parseScalar(raw) {
+  const value = raw.trim();
+  if (value === "~" || value === "null" || value === "Null" || value === "NULL") return null;
+  if (value === "''" || value === '""') return "";
+  if (value.startsWith('"') && value.endsWith('"') && value.length >= 2) {
+    return value.slice(1, -1).replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+  }
+  if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
+    return value.slice(1, -1).replace(/''/g, "'");
+  }
+  return value;
+}
+
+function parseYaml(src) {
+  const lines = src.split("\n");
+  let i = 0;
+  function indentOf(line) {
+    return /^ */.exec(line)[0].length;
+  }
+  function parseMap(minIndent) {
+    const obj = {};
+    while (i < lines.length) {
+      const line = lines[i];
+      if (line.trim() === "" || /^\s*#/.test(line)) {
+        i++;
+        continue;
+      }
+      const indent = indentOf(line);
+      if (indent < minIndent) break;
+      const mapped = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line.slice(indent));
+      if (!mapped) throw new Error("could not read front matter line: " + line.trim());
+      const key = mapped[1];
+      const rest = mapped[2];
+      i++;
+      if (rest === "|" || rest === "|-" || rest === "|+" || rest === ">" || rest === ">-" || rest === ">+") {
+        const block = [];
+        let blockIndent = null;
+        while (i < lines.length) {
+          const next = lines[i];
+          if (next.trim() === "") {
+            block.push("");
+            i++;
+            continue;
+          }
+          const nextIndent = indentOf(next);
+          if (blockIndent === null) blockIndent = nextIndent;
+          if (nextIndent < blockIndent) break;
+          block.push(next.slice(blockIndent));
+          i++;
+        }
+        obj[key] = block.join("\n").replace(/\s+$/, "");
+      } else if (rest === "") {
+        let j = i;
+        while (j < lines.length && lines[j].trim() === "") j++;
+        if (j < lines.length && indentOf(lines[j]) > indent) {
+          i = j;
+          obj[key] = parseMap(indentOf(lines[j]));
+        } else obj[key] = "";
+      } else obj[key] = parseScalar(rest);
+    }
+    return obj;
+  }
+  return parseMap(0);
+}
+
+function splitFrontMatter(text) {
+  const src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const lines = src.split("\n");
+  if (lines[0].trim() !== "---") throw new Error("missing front matter");
+  let end = -1;
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i].trim() === "---") {
+      end = i;
+      break;
+    }
+  }
+  if (end < 0) throw new Error("front matter is not closed");
+  return { data: parseYaml(lines.slice(1, end).join("\n")), body: lines.slice(end + 1).join("\n") };
+}
+
+function readNote(data, where) {
+  const note = data.agent_note;
+  if (note == null || note === "") return null;
+  if (typeof note !== "object") throw new Error(where + " has an agent note that is not a block");
+  const body = typeof note.body === "string" ? note.body.trim() : "";
+  const credit = typeof note.credit === "string" ? note.credit.trim() : "";
+  if (!body && !credit) return null;
+  if (!credit) throw new Error(where + " has an agent note with no credit line");
+  if (!body) throw new Error(where + " has a credit line but the agent note is empty");
+  return { body: body, credit: credit };
+}
+
+function renderNote(note) {
+  return '<aside class="credit" data-voice="agent">\n<p class="credit-who">Agent note</p>\n'
+    + renderMarkdown(note.body) + '\n<p class="credit-line">' + escapeHtml(note.credit) + "</p>\n</aside>";
+}
+
+function renderPostPage(post, bodyHtml, noteHtml) {
+  const figure = post.image
+    ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"></figure>\n'
+    : "";
+  const note = noteHtml ? "\n" + noteHtml : "";
+  const ogImage = post.image ? "https://aj-ferguson.com" + post.image : "https://aj-ferguson.com/assets/og/name-card.png";
+  const ogAlt = post.image ? post.title : "AJ Ferguson";
+  const pageUrl = "https://aj-ferguson.com" + post.url;
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + "<title>" + escapeHtml(post.title) + " — AJ Ferguson</title>\n"
+    + '<meta name="description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + '<link rel="stylesheet" href="/assets/site.css">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
+    + '<meta property="og:title" content="' + escapeHtml(post.title) + '">\n'
+    + '<meta property="og:description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta property="og:type" content="article">\n'
+    + '<meta property="og:url" content="' + escapeHtml(pageUrl) + '">\n'
+    + '<meta property="og:image" content="' + escapeHtml(ogImage) + '">\n'
+    + '<meta property="og:image:alt" content="' + escapeHtml(ogAlt) + '">\n'
+    + "</head>\n<body class=\"page\">\n"
+    + '<a class="skip" href="#content">Skip to content</a>\n'
+    + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
+    + '<nav id="site-nav"><ul>\n'
+    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
+    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
+    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
+    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
+    + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
+    + "</ul></nav>\n"
+    + '<main id="content" class="post column">\n'
+    + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
+    + '<p class="kicker"><a href="/now/">Now</a></p>\n'
+    + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
+    + "<h1>" + escapeHtml(post.title) + "</h1>\n"
+    + '<div class="prose voice-author" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + "</main>\n"
+    + '<script src="/assets/menu.js"></script>\n'
+    + "</body>\n</html>\n";
+}
+
+function renderIndex(posts) {
+  const newest = cal.parseISODate(posts[0].date);
+  const label = MONTHS[newest.m - 1] + " " + newest.y;
+  const seen = new Set();
+  const articles = posts.map((post) => {
+    const id = seen.has(post.date) ? "" : " id=\"day-" + post.date + "\"";
+    seen.add(post.date);
+    return '<article class="entry"' + id + ">\n"
+      + '<h2><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + "</a></h2>\n"
+      + '<p class="sub">' + escapeHtml(post.subtitle) + "</p>\n"
+      + '<time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time>\n"
+      + "</article>";
+  }).join("\n");
+  const mini = cal.renderMini({ version: 1, posts: posts }, newest.y, newest.m);
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + "<title>Now — AJ Ferguson</title>\n"
+    + '<meta name="description" content="Notes from AJ Ferguson.">\n'
+    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + '<link rel="stylesheet" href="/assets/site.css">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
+    + '<meta property="og:title" content="Now — AJ Ferguson">\n'
+    + '<meta property="og:description" content="Notes from AJ Ferguson.">\n'
+    + '<meta property="og:type" content="website">\n'
+    + '<meta property="og:url" content="https://aj-ferguson.com/now/">\n'
+    + '<meta property="og:image" content="https://aj-ferguson.com/assets/og/name-card.png">\n'
+    + '<meta property="og:image:alt" content="AJ Ferguson">\n'
+    + "</head>\n<body class=\"page\">\n"
+    + '<a class="skip" href="#content">Skip to content</a>\n'
+    + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
+    + '<nav id="site-nav"><ul>\n'
+    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
+    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
+    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
+    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
+    + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
+    + "</ul></nav>\n"
+    + '<main id="content">\n'
+    + '<header class="now-head">\n<div class="column">\n'
+    + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
+    + "<h1>Now</h1>\n"
+    + "<!-- [AJ's line, optional] -->\n"
+    + "</div>\n<div class=\"mini\">\n"
+    + '<button type="button" class="open-month" id="open-month" data-year="' + newest.y + '" data-month="' + newest.m
+    + '" aria-haspopup="dialog" aria-controls="month" aria-label="Open ' + label + ' calendar">' + label + "</button>\n"
+    + mini + "\n"
+    + "<noscript><p class=\"quiet\">Opening the month needs JavaScript. Days with notes are linked above.</p></noscript>\n"
+    + "</div>\n</header>\n"
+    + '<div class="entries column">\n' + articles + "\n</div>\n"
+    + '<p class="feed column"><a href="/feed.xml">Feed</a></p>\n'
+    + "</main>\n"
+    + '<dialog id="month" class="month" aria-labelledby="month-title"></dialog>\n'
+    + '<script src="/assets/menu.js"></script>\n'
+    + '<script src="/assets/calendar.js"></script>\n'
+    + "</body>\n</html>\n";
+}
+
+function renderFeed(posts) {
+  const entries = posts.map((post) => {
+    const abs = "https://aj-ferguson.com" + post.url;
+    return "  <entry>\n"
+      + "    <title>" + escapeHtml(post.title) + "</title>\n"
+      + '    <link href="' + escapeHtml(abs) + '"/>\n'
+      + "    <id>" + escapeHtml(abs) + "</id>\n"
+      + "    <updated>" + post.date + "T00:00:00Z</updated>\n"
+      + "    <summary>" + escapeHtml(post.subtitle) + "</summary>\n"
+      + "  </entry>";
+  }).join("\n");
+  return '<?xml version="1.0" encoding="utf-8"?>\n'
+    + '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+    + "  <title>AJ Ferguson — Now</title>\n"
+    + '  <link href="https://aj-ferguson.com/feed.xml" rel="self"/>\n'
+    + '  <link href="https://aj-ferguson.com/now/"/>\n'
+    + "  <updated>" + posts[0].date + "T00:00:00Z</updated>\n"
+    + "  <id>https://aj-ferguson.com/now/</id>\n"
+    + "  <author><name>AJ Ferguson</name></author>\n"
+    + entries + "\n"
+    + "</feed>\n";
+}
+
+function normalizeOne(post) {
+  const list = cal.normalizePosts({ version: 1, posts: [post] });
+  if (!list || list.length !== 1) return null;
+  return list[0];
+}
+
+function htmlPathForUrl(url) {
+  if (!/^\/now\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url)) {
+    throw new Error("hand-written url is not a Now post: " + url);
+  }
+  return "now" + url.slice(4) + "index.html";
+}
+
+function walk(dir, prefix, found) {
+  if (!fs.existsSync(dir)) return;
+  for (const name of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (name.name === "_manual.json") continue;
+    const rel = prefix ? prefix + "/" + name.name : name.name;
+    const full = path.join(dir, name.name);
+    if (name.isDirectory()) walk(full, rel, found);
+    else if (name.isFile()) found.push(rel);
+  }
+}
+
+function loadManual(root) {
+  const file = path.join(root, "now/_manual.json");
+  if (!fs.existsSync(file)) return [];
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    throw new Error("now/_manual.json is not valid JSON");
+  }
+  if (!data || !Array.isArray(data.posts)) throw new Error("now/_manual.json needs a posts array");
+  return data.posts.map((post) => {
+    const clean = normalizeOne(post);
+    if (!clean) throw new Error("a hand-written post is missing a date, title, or site path");
+    if (clean.url !== post.url || clean.date !== post.date || clean.title !== post.title) {
+      throw new Error("a hand-written post was not kept as written: " + (post && post.title));
+    }
+    const rel = htmlPathForUrl(clean.url);
+    if (!fs.existsSync(path.join(root, rel))) throw new Error("missing hand-written page " + rel);
+    return { record: clean, html: rel };
+  });
+}
+
+function loadGenerated(root, manualUrls) {
+  const found = [];
+  walk(path.join(root, "now"), "", found);
+  const posts = [];
+  for (const rel of found) {
+    if (!rel.endsWith("/index.md")) continue;
+    const match = MD_RE.exec(rel);
+    if (!match) throw new Error("not a dated post: now/" + rel);
+    const pathDate = match[1] + "-" + match[2] + "-" + match[3];
+    const slug = match[4];
+    const url = "/now/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
+    if (manualUrls.has(url)) throw new Error(url + " is hand-written; remove its index.md");
+    const split = splitFrontMatter(fs.readFileSync(path.join(root, "now", rel), "utf8"));
+    const data = split.data;
+    if (typeof data.title !== "string" || !data.title.trim()) throw new Error(url + " needs a title");
+    if (data.subtitle != null && typeof data.subtitle !== "string") throw new Error(url + " has a subtitle that is not text");
+    const date = typeof data.date === "string" ? data.date.trim() : "";
+    if (date !== pathDate) throw new Error("folder date " + pathDate + " does not match the date field " + (date || "(empty)") + " for " + url);
+    let image = null;
+    if (data.image != null && data.image !== "") {
+      if (typeof data.image !== "string" || !cal.safeUrl(data.image)) {
+        throw new Error(url + " has a share image that is not a site path");
+      }
+      image = data.image;
+    }
+    const record = normalizeOne({
+      date: pathDate,
+      title: data.title.trim(),
+      subtitle: (data.subtitle || "").trim(),
+      url: url,
+      image: image,
+      media: [],
+      offers: []
+    });
+    if (!record) throw new Error(url + " did not pass the post checks");
+    const note = readNote(data, url);
+    posts.push({
+      record: record,
+      html: "now" + url.slice(4) + "index.html",
+      page: renderPostPage(record, renderMarkdown(split.body), note ? renderNote(note) : "")
+    });
+  }
+  return { posts: posts, files: found };
+}
+
+function buildNow(options) {
+  const root = path.resolve((options && options.root) || path.join(__dirname, ".."));
+  const check = Boolean(options && options.check);
+  const manual = loadManual(root);
+  const manualUrls = new Set(manual.map((post) => post.record.url));
+  const generated = loadGenerated(root, manualUrls);
+  const posts = manual.map((post) => post.record).concat(generated.posts.map((post) => post.record));
+  if (!posts.length) throw new Error("there are no posts");
+  posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
+  const files = new Map();
+  files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
+  files.set("now/index.html", renderIndex(posts));
+  files.set("feed.xml", renderFeed(posts));
+  for (const post of generated.posts) files.set(post.html, post.page);
+
+  const protectedHtml = new Set(manual.map((post) => post.html));
+  const removed = [];
+  for (const rel of generated.files) {
+    if (!HTML_RE.test(rel)) continue;
+    const fullRel = "now/" + rel;
+    if (protectedHtml.has(fullRel) || files.has(fullRel)) continue;
+    removed.push(fullRel);
+  }
+
+  const written = [];
+  const diffs = [];
+  for (const [rel, content] of files) {
+    const full = path.join(root, rel);
+    const current = fs.existsSync(full) ? fs.readFileSync(full, "utf8") : null;
+    if (current !== content) diffs.push(rel);
+    if (!check) {
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, content);
+      written.push(rel);
+    }
+  }
+  for (const rel of removed) {
+    diffs.push(rel);
+    if (!check) {
+      fs.unlinkSync(path.join(root, rel));
+    }
+  }
+  if (check && diffs.length) throw new Error("generated files differ:\n" + diffs.join("\n"));
+  return { written: written, removed: check ? [] : removed };
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  let check = false;
+  let root = path.join(__dirname, "..");
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--check") check = true;
+    else if (args[i] === "--root") root = path.resolve(args[++i] || "");
+    else {
+      console.error("Unknown argument: " + args[i]);
+      process.exit(1);
+    }
+  }
+  try {
+    const result = buildNow({ root: root, check: check });
+    if (check) console.log("Now pages match.");
+    else if (result.written.length) console.log(result.written.join("\n"));
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
+  }
+}
+
+module.exports = { buildNow: buildNow, renderMarkdown: renderMarkdown };
+
+if (require.main === module) main();
