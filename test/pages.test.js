@@ -36,7 +36,11 @@ test("the Now page lists the post and its December calendar without JavaScript",
   const html = read("now/index.html");
   const mini = cal.renderMini(JSON.parse(read("posts.json")), 2026, 12);
   assert.ok(html.includes(mini));
-  assert.match(html, />Open December 2026 calendar</);
+  assert.match(html, /aria-label="Open December 2026 calendar"/);
+  assert.match(html, />December 2026</);
+  assert.doesNotMatch(html, />Open December 2026 calendar</);
+  assert.doesNotMatch(html, /The body is AJ/);
+  assert.match(html, /\[AJ's line, optional\]/);
   assert.match(html, /<dialog id="month"/);
   assert.match(html, /aria-label="December 8, 1 post"/);
   assert.doesNotMatch(html, /data-posts=/);
@@ -77,6 +81,8 @@ test("post 1 keeps AJ's placeholder outside the agent note, and the rules verbat
   assert.doesNotMatch(aside, /\[AJ's words go here\]/);
   assert.match(aside, /data-voice="agent"/);
   assert.match(aside, /Agent note/);
+  assert.doesNotMatch(aside, /credit-sign|>Face</);
+  assert.match(aside, /class="credit-line">Summarized by Face/);
   assert.match(post, /Draft placeholder/);
   assert.match(post, /og:image" content="https:\/\/aj-ferguson.com\/assets\/og\/name-card\.png"/);
 });
@@ -104,7 +110,7 @@ test("pages are static, locked down, and readable", () => {
   }
   assert.ok(contrastOnWhite("#3f3f3f") >= 4.5);
   assert.ok(contrastOnWhite("#4d4d4d") >= 4.5);
-  assert.match(css, /\.legend, \.prose[\s\S]*font-weight: 400;/);
+  assert.match(css, /\.prose, \.entry \.sub[\s\S]*font-weight: 400;/);
   assert.match(css, /font-size: 20px;/);
   assert.match(css, /max-width: 66ch;/);
   assert.match(css, /height: 100dvh;/);
