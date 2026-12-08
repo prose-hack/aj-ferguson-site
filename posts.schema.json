@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aj-ferguson.com/posts.schema.json",
+  "title": "Now posts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "posts"],
+  "properties": {
+    "version": { "const": 1 },
+    "posts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/post" }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^/(?!/)(?!.*\\.\\.)[A-Za-z0-9._~/-]{1,300}$"
+    },
+    "post": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "title", "subtitle", "url", "image", "media", "offers"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "url": { "$ref": "#/$defs/path" },
+        "image": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/path" }] },
+        "media": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/media" }
+        },
+        "offers": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/offer" }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "src"],
+      "properties": {
+        "type": { "enum": ["image", "audio", "video"] },
+        "src": { "$ref": "#/$defs/path" },
+        "alt": { "type": "string", "maxLength": 300 },
+        "poster": { "$ref": "#/$defs/path" }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "$ref": "#/$defs/path" }
+      }
+    }
+  }
+}

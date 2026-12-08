@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AJ Ferguson — Now</title>
+  <link href="https://aj-ferguson.com/feed.xml" rel="self"/>
+  <link href="https://aj-ferguson.com/now/"/>
+  <updated>2026-12-08T00:00:00Z</updated>
+  <id>https://aj-ferguson.com/now/</id>
+  <author><name>AJ Ferguson</name></author>
+  <entry>
+    <title>House Rules</title>
+    <link href="https://aj-ferguson.com/now/2026/12/08/house-rules/"/>
+    <id>https://aj-ferguson.com/now/2026/12/08/house-rules/</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>How this blog works.</summary>
+  </entry>
+</feed>
