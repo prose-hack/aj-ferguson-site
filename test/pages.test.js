@@ -19,13 +19,14 @@ function contrastOnWhite(hex) {
   return (1 + 0.05) / (L + 0.05);
 }
 
-test("posts.json is version 1 and contains only the draft post", () => {
+test("posts.json is version 1 and contains only House Rules", () => {
   const feed = JSON.parse(read("posts.json"));
   const posts = cal.normalizePosts(feed);
   assert.equal(posts.length, 1);
-  assert.equal(posts[0].title, "Rules of the Game");
+  assert.equal(posts[0].title, "House Rules");
+  assert.equal(posts[0].subtitle, "How this blog works.");
   assert.equal(posts[0].date, "2026-12-08");
-  assert.equal(posts[0].url, "/now/2026/12/08/rules-of-the-game/");
+  assert.equal(posts[0].url, "/now/2026/12/08/house-rules/");
   assert.equal(posts[0].image, null);
   assert.deepEqual(posts[0].media, []);
   assert.deepEqual(posts[0].offers, []);
@@ -44,26 +45,22 @@ test("the Now page lists the post and its December calendar without JavaScript",
   assert.match(html, /<dialog id="month"/);
   assert.match(html, /aria-label="December 8, 1 post"/);
   assert.doesNotMatch(html, /data-posts=/);
-  assert.ok(html.indexOf("/now/2026/12/08/rules-of-the-game/") < html.lastIndexOf("/now/2026/12/08/rules-of-the-game/"));
-  assert.match(html, /Draft placeholder\./);
+  assert.ok(html.indexOf("/now/2026/12/08/house-rules/") < html.lastIndexOf("/now/2026/12/08/house-rules/"));
+  assert.match(html, /How this blog works\./);
+  assert.match(html, />House Rules</);
+  assert.doesNotMatch(html, /Draft placeholder|\[AJ's words go here\]|Rules of the Game/);
   assert.doesNotMatch(html, /Sample:/);
 });
 
-test("samples stay out of the live journal, feed, and home page", () => {
-  for (const file of ["posts.json", "feed.xml", "now/index.html", "index.html"]) {
+test("samples are not in the repository or the live journal", () => {
+  assert.equal(fs.existsSync(path.join(root, "samples")), false);
+  for (const file of ["posts.json", "feed.xml", "now/index.html", "index.html", "assets/calendar.js"]) {
     assert.doesNotMatch(read(file), /Sample:|samples\/posts\.json|\/samples\//, file);
   }
-  const samples = cal.normalizePosts(JSON.parse(read("samples/posts.json")));
-  assert.equal(samples.length, 3);
-  const preview = read("samples/index.html");
-  assert.ok(preview.includes(cal.renderMini(JSON.parse(read("samples/posts.json")), 2026, 11)));
-  assert.match(preview, /noindex/);
-  assert.match(preview, /data-posts="\/samples\/posts\.json"/);
-  assert.match(read("samples/DELETE-THIS-FOLDER.txt"), /Delete this entire samples\/ folder/);
 });
 
-test("post 1 keeps AJ's placeholder outside the agent note, and the rules verbatim inside it", () => {
-  const post = read("now/2026/12/08/rules-of-the-game/index.html");
+test("House Rules is the credited note, with no draft placeholder", () => {
+  const post = read("now/2026/12/08/house-rules/index.html");
   const aside = post.slice(post.indexOf("<aside"), post.indexOf("</aside>"));
   const rules = [
     "I write the posts. Every word of the body is mine.",
@@ -77,21 +74,23 @@ test("post 1 keeps AJ's placeholder outside the agent note, and the rules verbat
     assert.ok(aside.includes(line), line);
     assert.equal(post.split(line).length - 1, 1, line);
   }
-  assert.match(post, /<div class="prose voice-author">\s*<p>\[AJ's words go here\]<\/p>/);
-  assert.doesNotMatch(aside, /\[AJ's words go here\]/);
+  assert.doesNotMatch(post, /\[AJ's words go here\]|Draft placeholder|Rules of the Game|voice-author/);
+  assert.match(post, /<h1>House Rules<\/h1>/);
+  assert.match(aside, /<p class="rules-title">House Rules<\/p>/);
   assert.match(aside, /data-voice="agent"/);
   assert.match(aside, /Agent note/);
   assert.doesNotMatch(aside, /credit-sign|>Face</);
   assert.match(aside, /class="credit-line">Summarized by Face/);
-  assert.match(post, /Draft placeholder/);
+  assert.match(post, /content="How this blog works\."/);
   assert.match(post, /og:image" content="https:\/\/aj-ferguson.com\/assets\/og\/name-card\.png"/);
 });
 
-test("the feed carries the draft and not the samples", () => {
+test("the feed carries House Rules and not the samples", () => {
   const feed = read("feed.xml");
-  assert.match(feed, /Rules of the Game/);
-  assert.match(feed, /Draft placeholder\./);
-  assert.match(feed, /https:\/\/aj-ferguson.com\/now\/2026\/12\/08\/rules-of-the-game\//);
+  assert.match(feed, /House Rules/);
+  assert.match(feed, /How this blog works\./);
+  assert.match(feed, /https:\/\/aj-ferguson.com\/now\/2026\/12\/08\/house-rules\//);
+  assert.doesNotMatch(feed, /Draft placeholder|Rules of the Game/);
   assert.doesNotMatch(feed, /Sample:/);
   assert.doesNotMatch(feed, /<email>/);
 });
@@ -100,8 +99,7 @@ test("pages are static, locked down, and readable", () => {
   const pages = [
     "index.html",
     "now/index.html",
-    "now/2026/12/08/rules-of-the-game/index.html",
-    "samples/index.html"
+    "now/2026/12/08/house-rules/index.html"
   ];
   const css = read("assets/site.css");
   for (const hex of ["#111", "#111111", "#3f3f3f", "#4d4d4d"]) {

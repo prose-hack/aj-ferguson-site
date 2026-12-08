@@ -1,4 +1,0 @@
-Delete this entire samples/ folder before the site goes live.
-
-Nothing in here is on the Now page, in posts.json, or in the feed.
-The pages are still published if this folder is on the branch GitHub Pages serves.

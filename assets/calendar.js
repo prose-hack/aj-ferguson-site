@@ -18,7 +18,7 @@
   var DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
   var MEDIA = { image: 1, audio: 1, video: 1 };
-  var SOURCES = { "/posts.json": 1, "/samples/posts.json": 1 };
+  var SOURCES = { "/posts.json": 1 };
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
