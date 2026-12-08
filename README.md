@@ -4,41 +4,36 @@ Personal site. GitHub Pages serves `main`. A merge to `main` is what updates aj-
 
 Now is the notebook: short posts, newest first. The home page is unchanged in spirit. White field, Cormorant, the name as the mark, the menu at the top left.
 
-## Add a post
+## Write a note
 
-There is no build. A post is one HTML file, plus one record so the calendar, the list, and the feed stay honest.
+Open [aj-ferguson.com/admin/](https://aj-ferguson.com/admin/). The page is public, like the rest of the site. It does nothing until you sign in.
 
-1. Copy `now/2026/12/08/house-rules/index.html` to `now/YYYY/MM/DD/short-title/index.html`.
-2. Put your prose in the `voice-author` block. Aim for about 500 words. One image is enough, cropped in the figure.
-3. Add an object at the top of `posts.json`:
+1. On GitHub, create a fine-grained personal access token. Limit it to this repository only, `prose-hack/aj-ferguson-site`. Permissions: Contents, Read and write. Pull requests, Read and write. GitHub adds Metadata itself.
+2. On the writing page, click **Sign In Using Access Token** and paste the token there. It stays in that browser. Do not commit it, do not put it in a file here, and do not paste it into a chat. Ignore **Work with Local Repository**. That button edits a folder on your computer. It does not open a pull request, and it does not put a note on the site.
+3. New note. Fill in the title, the subtitle, the date, and the body. A share image is optional. If an agent wrote a part, put that part in Agent note and write the credit line, for example `Written by Face.` Leave Agent note empty when every word is yours.
+4. Save. That opens a pull request on a branch of its own. The note is not on the site.
+5. Wait until the check on that request is green. The check builds the page and updates the list, the small calendar, and the feed.
+6. Read the built page in the request. The pane on the right uses this site's type. The file in the request is the page that will go live.
+7. Merge the pull request on GitHub. That is publishing. GitHub Pages then updates the site. The Publish button on the writing screen will not merge these requests: the built pages are in the request as well, and the screen refuses a request it cannot show in full.
 
-```json
-{
-  "date": "YYYY-MM-DD",
-  "title": "Title",
-  "subtitle": "One line.",
-  "url": "/now/YYYY/MM/DD/short-title/",
-  "image": null,
-  "media": [],
-  "offers": []
-}
-```
+Set the date before the first save. The folder is named from that date, and a later change does not move the folder. The check fails until the date and the folder agree.
 
-`image` is a site path such as `/assets/images/crop.jpg`, or `null`. Paths only. No other websites.
+There is no grammar button. For a proofing pass, paste the draft to Face. Accept or reject each change yourself.
 
-4. Add the same title, subtitle, date, and link at the top of the list in `now/index.html`.
-5. If the day falls in the month of the small calendar, add that day's link and dot in the table. `node --test` fails when `posts.json` and that table disagree.
-6. Add an `<entry>` at the top of `feed.xml`. The summary is the subtitle.
+House Rules is not edited on this screen. It is the hand-written page at `now/2026/12/08/house-rules/index.html`, listed in `now/_manual.json`. The generator does not rewrite it.
 
-Then run `node --test`.
-
-Preview from the repository root:
+To build and preview on your own computer, from the repository root:
 
 ```bash
+node scripts/build-now.js
 python3 -m http.server 4000
 ```
 
 Open `http://127.0.0.1:4000/now/`.
+
+The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site.
+
+The screen is Sveltia CMS 5.6.7 (MIT), built into `admin/cms/` so the page does not load the editor from another site. To update it later, change the version in `cms/package.json`, run `npm install` and `npm run build` in `cms/`, and commit `admin/cms/`.
 
 ## Who wrote what
 
