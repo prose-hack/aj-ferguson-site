@@ -1,0 +1,61 @@
+# The writing screen for Now. Nothing here is a password.
+# Sign in with a fine-grained token for this repository only.
+# The token stays in the browser. Do not put it in this file.
+
+backend:
+  name: github
+  repo: prose-hack/aj-ferguson-site
+  branch: main
+  auth_methods: [token]
+
+publish_mode: editorial_workflow
+
+media_folder: assets/images
+public_folder: /assets/images
+
+collections:
+  - name: now
+    label: Now
+    label_singular: Note
+    folder: now
+    path: "{{year}}/{{month}}/{{day}}/{{slug}}/index"
+    preview_path: "/now/{{year}}/{{month}}/{{day}}/{{slug}}/"
+    preview_path_date_field: date
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Subtitle
+        name: subtitle
+        widget: string
+        hint: One line. It is the summary in the feed.
+      - label: Date
+        name: date
+        widget: datetime
+        type: date
+        input_timezone: utc
+        hint: Set this before the first save. The folder uses this date, and a later change does not move the file.
+      - label: Share image
+        name: image
+        widget: image
+        required: false
+        hint: Optional. A picture already on this site, or one you upload here. Empty uses the name card.
+      - label: Body
+        name: body
+        widget: markdown
+        hint: Your words. About 500 at most is the house rule.
+      - label: Agent note
+        name: agent_note
+        widget: object
+        required: false
+        collapsed: true
+        hint: Only when an agent wrote something. Leave this empty when the words are yours.
+        fields:
+          - label: What the agent wrote
+            name: body
+            widget: markdown
+            required: false
+          - label: Credit line
+            name: credit
+            widget: string
+            required: false
+            hint: "The line readers see, for example: Written by Face."

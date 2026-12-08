@@ -4,12 +4,70 @@ on:
   push:
     branches-ignore:
       - main
+permissions:
+  contents: write
+  checks: write
+concurrency:
+  group: now-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test
+
+      # A commit made with this workflow's own token does not start a new run.
+      # If one ever does, github-actions[bot] only checks the tree it already built.
+      - name: Build the Now pages
+        if: github.actor != 'github-actions[bot]'
+        run: node scripts/build-now.js
+
+      - name: Test
+        run: node --test
+
+      - name: Commit generated pages
+        id: commit
+        if: github.actor != 'github-actions[bot]'
+        run: |
+          set -eu
+          git add -- posts.json feed.xml now/index.html
+          git add -- now
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            head_repo="$(jq -r .pull_request.head.repo.full_name "$GITHUB_EVENT_PATH")"
+            if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+              echo "Generated pages differ, and a fork pull request cannot be updated from here."
+              exit 1
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the Now pages"
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git push origin "HEAD:${branch}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check the generated pages
+        run: node scripts/build-now.js --check
+
+      - name: Mark the built commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          BUILT_SHA: ${{ steps.commit.outputs.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -f -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/check-runs" \
+            -d "{\"name\":\"Check\",\"head_sha\":\"${BUILT_SHA}\",\"status\":\"completed\",\"conclusion\":\"success\",\"output\":{\"title\":\"Generated pages match\",\"summary\":\"The Now pages were built and node --test passed.\"}}"

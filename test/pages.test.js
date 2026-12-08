@@ -19,31 +19,42 @@ function contrastOnWhite(hex) {
   return (1 + 0.05) / (L + 0.05);
 }
 
-test("posts.json is version 1 and contains only House Rules", () => {
+test("posts.json is version 1 and contains House Rules", () => {
   const feed = JSON.parse(read("posts.json"));
   const posts = cal.normalizePosts(feed);
-  assert.equal(posts.length, 1);
-  assert.equal(posts[0].title, "House Rules");
-  assert.equal(posts[0].subtitle, "How this blog works.");
-  assert.equal(posts[0].date, "2026-12-08");
-  assert.equal(posts[0].url, "/now/2026/12/08/house-rules/");
-  assert.equal(posts[0].image, null);
-  assert.deepEqual(posts[0].media, []);
-  assert.deepEqual(posts[0].offers, []);
+  const house = posts.find((post) => post.url === "/now/2026/12/08/house-rules/");
+  assert.ok(house, "House Rules is present");
+  assert.equal(house.title, "House Rules");
+  assert.equal(house.subtitle, "How this blog works.");
+  assert.equal(house.date, "2026-12-08");
+  assert.equal(house.url, "/now/2026/12/08/house-rules/");
+  assert.equal(house.image, null);
+  assert.deepEqual(house.media, []);
+  assert.deepEqual(house.offers, []);
+  assert.ok(posts.length >= 1);
   assert.doesNotMatch(read("posts.json"), /Sample:/);
 });
 
-test("the Now page lists the post and its December calendar without JavaScript", () => {
+test("the Now page lists House Rules and the newest month without JavaScript", () => {
   const html = read("now/index.html");
-  const mini = cal.renderMini(JSON.parse(read("posts.json")), 2026, 12);
+  const feed = JSON.parse(read("posts.json"));
+  const posts = cal.normalizePosts(feed);
+  const newest = posts.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))[0];
+  const parsed = cal.parseISODate(newest.date);
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const label = months[parsed.m - 1] + " " + parsed.y;
+  const mini = cal.renderMini(feed, parsed.y, parsed.m);
   assert.ok(html.includes(mini));
-  assert.match(html, /aria-label="Open December 2026 calendar"/);
-  assert.match(html, />December 2026</);
+  assert.match(html, new RegExp('data-year="' + parsed.y + '" data-month="' + parsed.m + '"'));
+  assert.match(html, new RegExp('aria-label="Open ' + label + ' calendar"'));
+  assert.match(html, new RegExp(">" + label + "<"));
+  if (parsed.y === 2026 && parsed.m === 12) {
+    assert.match(html, /aria-label="December 8, 1 post"/);
+  }
   assert.doesNotMatch(html, />Open December 2026 calendar</);
   assert.doesNotMatch(html, /The body is AJ/);
   assert.match(html, /\[AJ's line, optional\]/);
   assert.match(html, /<dialog id="month"/);
-  assert.match(html, /aria-label="December 8, 1 post"/);
   assert.doesNotMatch(html, /data-posts=/);
   assert.ok(html.indexOf("/now/2026/12/08/house-rules/") < html.lastIndexOf("/now/2026/12/08/house-rules/"));
   assert.match(html, /How this blog works\./);
