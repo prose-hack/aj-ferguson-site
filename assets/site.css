@@ -1,0 +1,420 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-400.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+html { height: 100%; color-scheme: light; }
+html, body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+body { font-weight: 400; }
+img { max-width: 100%; }
+abbr { text-decoration: none; }
+:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #111;
+  padding: 8px 12px;
+  z-index: 6;
+}
+.skip:focus { transform: none; }
+
+.burger {
+  position: fixed;
+  top: clamp(22px, 3vw, 36px);
+  left: clamp(22px, 3vw, 40px);
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+.burger span {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: #111;
+  margin: 0 0 8px;
+  transition: transform .35s, opacity .35s;
+}
+.open .burger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.open .burger span:nth-child(2) { opacity: 0; }
+.open .burger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+nav {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(40px, 10vw, 160px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+  z-index: 2;
+}
+.open nav { opacity: 1; pointer-events: auto; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { margin: 0 0 clamp(10px, 1.6vw, 18px); }
+nav a {
+  font-weight: 300;
+  font-size: clamp(34px, 5vw, 64px);
+  color: #111;
+  text-decoration: none;
+  letter-spacing: -.005em;
+}
+nav a:hover { color: #8a8a8a; }
+.soon {
+  font-weight: 300;
+  font-size: clamp(34px, 5vw, 64px);
+  color: #c4c4c4;
+  letter-spacing: -.005em;
+  cursor: default;
+}
+nav small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+body.home {
+  height: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7vw;
+}
+body.home main {
+  text-align: center;
+  opacity: 0;
+  animation: in 1.4s ease .2s forwards;
+}
+@keyframes in { to { opacity: 1; } }
+body.home h1 {
+  font-weight: 300;
+  font-size: clamp(46px, 9vw, 124px);
+  letter-spacing: -.01em;
+  line-height: 1;
+  margin: 0;
+}
+.tag {
+  font-weight: 400;
+  font-size: clamp(11px, 1.05vw, 14px);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  line-height: 1.7;
+}
+
+body.page {
+  min-height: 100svh;
+  padding: clamp(88px, 12vh, 128px) 7vw clamp(64px, 10vh, 120px);
+}
+body.page main { max-width: 72rem; margin: 0 auto; }
+.column { max-width: 66ch; font-size: 20px; }
+.mark {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.mark a { color: #111; text-decoration: none; }
+.mark a:hover { color: #3f3f3f; }
+body.page h1 {
+  font-weight: 300;
+  font-size: clamp(42px, 7vw, 84px);
+  letter-spacing: -.01em;
+  line-height: 1;
+  margin: .25em 0 0;
+}
+.legend, .prose, .entry .sub, .month-list p, .credit ul, .quiet, .sample-banner {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #111;
+}
+.legend { margin: 1rem 0 0; }
+.kicker { margin: .9rem 0 0; }
+.kicker a, .date, .flag, .entry time, .credit-who, .month-list h3 {
+  color: #3f3f3f;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.kicker a { text-decoration: underline; text-underline-offset: 3px; }
+.date { margin: 1.5rem 0 .35rem; }
+.flag { margin: 0 0 1rem; }
+.post h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  margin-top: .35rem;
+}
+.prose p { margin: 0 0 1rem; }
+.figure { margin: 1.4rem 0 0; }
+.figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.credit {
+  margin-top: 2.5rem;
+  padding: 0 0 .2rem 1rem;
+  border-left: 1px solid #111;
+}
+.credit-who { margin: 0; }
+.credit-sign {
+  margin: .15rem 0 1rem;
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -.01em;
+  line-height: 1;
+  color: #111;
+}
+.credit > p.rules-title {
+  margin: 0 0 .8rem;
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 32px);
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  color: #111;
+}
+.credit ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+.credit li { margin: 0 0 .45rem; }
+.credit-line {
+  margin: .8rem 0 0;
+  max-width: 62ch;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #3f3f3f;
+}
+
+.now-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: clamp(24px, 4vw, 64px);
+}
+.entries { margin-top: clamp(36px, 6vw, 72px); }
+.entry { margin: 0 0 2.2rem; }
+.entry h2 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+.entry h2 a {
+  color: #111;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
+.entry h2 a:hover { color: #3f3f3f; }
+.entry .sub { margin: .4rem 0 0; }
+.entry time { display: block; margin-top: .45rem; }
+.feed { margin: 2rem 0 0; }
+.feed a { color: #111; }
+
+.mini { width: 220px; flex: none; }
+.open-month {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 6px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #3f3f3f;
+  font: 400 12px/1.35 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.mini .cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mini .cal th, .mini .cal td {
+  font-weight: 400;
+  font-size: 13px;
+  text-align: center;
+  height: 32px;
+  padding: 0;
+  vertical-align: middle;
+  color: #111;
+  position: relative;
+}
+.mini .cal th { color: #3f3f3f; font-size: 11px; letter-spacing: .06em; }
+.mini td.out { color: #4d4d4d; }
+.mini .cal a {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  margin: 0 0 0 -2px;
+  border-radius: 50%;
+  background: #111;
+}
+.quiet { color: #3f3f3f; font-size: 16px; }
+
+dialog.month {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #fff;
+  color: #111;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.month::backdrop { background: #fff; }
+.month-frame {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding:
+    calc(18px + env(safe-area-inset-top, 0px))
+    calc(18px + env(safe-area-inset-right, 0px))
+    calc(28px + env(safe-area-inset-bottom, 0px))
+    calc(18px + env(safe-area-inset-left, 0px));
+}
+html.modal-open, html.modal-open body { overflow: hidden; }
+.month-nav {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  max-width: 40rem;
+  margin: 8px auto 18px;
+}
+.month-nav h2 {
+  margin: 0;
+  text-align: center;
+  font-weight: 300;
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.close, .prev, .next {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-family: inherit;
+  cursor: pointer;
+}
+.close {
+  display: block;
+  margin: 0 0 4px auto;
+  padding: 0 2px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #111;
+}
+.prev, .next { font-size: 22px; font-weight: 300; }
+.grid-scroll { overflow-x: auto; max-width: 40rem; margin: 0 auto; }
+.month .cal {
+  width: 100%;
+  min-width: 308px;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.month .cal th, .month .cal td {
+  height: 44px;
+  min-width: 44px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 400;
+  font-size: 16px;
+  position: relative;
+}
+.month .cal th { color: #3f3f3f; font-size: 12px; height: 32px; }
+.month td.out { color: #4d4d4d; }
+.month .cal a {
+  display: flex;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.month .dot { width: 5px; height: 5px; bottom: 5px; margin-left: -2.5px; }
+.month-list { max-width: 66ch; margin: 36px auto 0; font-size: 20px; }
+.month-list h3 { margin: 1.5rem 0 .3rem; }
+.month-list ul { list-style: none; margin: 0; padding: 0; }
+.month-list li { margin: 0 0 1.15rem; }
+.month-list a {
+  color: #111;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
+.month-list a:hover { color: #3f3f3f; }
+.month-list p { margin: .35rem 0 0; }
+
+.sample-banner {
+  max-width: 66ch;
+  margin: 0 0 1.5rem;
+  padding: 12px 14px;
+  border: 1px solid #111;
+}
+
+@media (max-width: 800px) {
+  .now-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.home main { opacity: 1; }
+}
