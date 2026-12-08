@@ -49,7 +49,6 @@ An agent's effort goes in an aside, named, where it sits:
 ```html
 <aside class="credit" data-voice="agent">
   <p class="credit-who">Agent note</p>
-  <p class="credit-sign">Name</p>
   <p>What the agent actually did, in the agent's words.</p>
   <p class="credit-line">Written by Name.</p>
 </aside>
