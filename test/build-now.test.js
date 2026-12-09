@@ -269,6 +269,40 @@ A sentence.
   }
 });
 
+test("a stack title puts the whole picture above the words", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-stack-"));
+  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "now/2026/12/17/stacked");
+  write(path.join(dir, "note.png"), "png");
+  write(path.join(dir, "index.md"), `---
+title: Stacked
+subtitle: Above the words.
+date: 2026-12-17
+image: note.png
+---
+![the whole note](note.png "stack")
+
+A sentence under the picture.
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const src = "/now/2026/12/17/stacked/note.png";
+  assert.match(page, new RegExp('<img class="stack" src="' + src + '" alt="the whole note">'));
+  assert.match(page, /<p>A sentence under the picture\.<\/p>/);
+  assert.doesNotMatch(page, /float-|class="figure"|class="frame"|class="behind"|style="|title="stack"/);
+  const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
+  const stackAt = css.indexOf(".prose img.stack");
+  assert.ok(stackAt >= 0);
+  const stackRule = css.slice(stackAt, css.indexOf("}", stackAt) + 1);
+  assert.match(stackRule, /width:\s*100%/);
+  assert.match(stackRule, /height:\s*auto/);
+  assert.doesNotMatch(stackRule, /object-fit|aspect-ratio|float:\s*(?:left|right)|border:/);
+  const figureAt = css.indexOf(".figure img");
+  const figureRule = css.slice(figureAt, css.indexOf("}", figureAt) + 1);
+  assert.doesNotMatch(figureRule, /object-fit|aspect-ratio/);
+});
+
 test("an image title can place it on the left, the right, in a frame, or behind the words", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-places-"));
