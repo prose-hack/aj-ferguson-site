@@ -124,7 +124,7 @@ function imageSrc(url, ctx) {
 
 function imagePlace(title) {
   const name = String(title || "").trim().toLowerCase();
-  if (name === "left" || name === "right" || name === "frame" || name === "behind") return name;
+  if (name === "left" || name === "right" || name === "frame" || name === "behind" || name === "stack") return name;
   return "";
 }
 
@@ -136,6 +136,7 @@ function imageTag(image, ctx) {
     : place === "right" ? "float-right"
     : place === "behind" ? "behind"
     : place === "frame" ? "frame"
+    : place === "stack" ? "stack"
     : "";
   return "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + escapeHtml(src) + '" alt="' + escapeHtml(image.text) + '">';
 }
@@ -335,6 +336,7 @@ function shareImageIsPlaced(bodyHtml, image) {
   return bodyHtml.includes('class="float-right" src="' + src + '"')
     || bodyHtml.includes('class="float-left" src="' + src + '"')
     || bodyHtml.includes('class="behind" src="' + src + '"')
+    || bodyHtml.includes('class="stack" src="' + src + '"')
     || bodyHtml.includes('<figure class="frame"><img src="' + src + '"');
 }
 
