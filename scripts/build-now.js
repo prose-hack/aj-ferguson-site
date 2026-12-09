@@ -256,7 +256,7 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>" + escapeHtml(post.title) + " — AJ Ferguson</title>\n"
     + '<meta name="description" content="' + escapeHtml(post.subtitle) + '">\n'
-    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
@@ -307,7 +307,7 @@ function renderIndex(posts) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>Now — AJ Ferguson</title>\n"
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
-    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'

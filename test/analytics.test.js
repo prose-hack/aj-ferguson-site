@@ -73,6 +73,7 @@ test("GoatCounter's count.js keeps the toggle and forwards the query string", ()
   const own = fs.readFileSync(path.join(root, "assets/analytics.js"), "utf8");
   assert.doesNotMatch(own, /document\.cookie/);
   assert.doesNotMatch(own, /localStorage/);
+  assert.doesNotMatch(own, /sessionStorage/);
   assert.doesNotMatch(own, /setItem\(/);
 
   const on = analytics.countSettings(goat, {}, here);
@@ -107,6 +108,45 @@ test("scroll and engaged milestones fire once", () => {
   assert.deepEqual(analytics.nextEngaged(30, {}), [30]);
   assert.deepEqual(analytics.nextEngaged(120, { 30: true, 60: true }), [120]);
   assert.deepEqual(analytics.nextEngaged(300, {}), [30, 60, 120, 300]);
+});
+
+test("a same-origin referrer is a hop and any other referrer is an entry", () => {
+  assert.equal(
+    analytics.hopPath("https://aj-ferguson.com/now/", "https://aj-ferguson.com/now/house-rules/"),
+    "hop:/now/>/now/house-rules/"
+  );
+  assert.equal(
+    analytics.hopPath("https://aj-ferguson.com/now/?utm_source=promo", "https://aj-ferguson.com/"),
+    "hop:/now/>/"
+  );
+  assert.equal(analytics.hopPath("", "https://aj-ferguson.com/now/"), "hop:(entry)>/now/");
+  assert.equal(
+    analytics.hopPath("https://news.ycombinator.com/item", "https://aj-ferguson.com/now/"),
+    "hop:(entry)>/now/"
+  );
+  assert.equal(
+    analytics.hopPath("http://aj-ferguson.com/now/", "https://aj-ferguson.com/"),
+    "hop:(entry)>/"
+  );
+  const vars = analytics.goatcounterVars({
+    name: "hop",
+    props: {
+      referrer: "https://aj-ferguson.com/now/",
+      page: "https://aj-ferguson.com/now/2026/12/08/house-rules/"
+    }
+  });
+  assert.deepEqual(vars, {
+    event: true,
+    path: "hop:/now/>/now/2026/12/08/house-rules/",
+    title: "hop:/now/>/now/2026/12/08/house-rules/"
+  });
+  assert.equal(vars.q, undefined);
+  assert.equal(analytics.countSettings(goat, { doNotTrack: "1" }, here).no_onload, true);
+  assert.equal(analytics.countSettings(goat, { globalPrivacyControl: true }, here).endpoint, undefined);
+  assert.equal(analytics.requestFor(umami, {
+    name: "hop",
+    props: { referrer: "", page: "https://aj-ferguson.com/now/" }
+  }, { hostname: "aj-ferguson.com" }, { doNotTrack: "yes" }), null);
 });
 
 test("clicks become rss, outbound, or nav paths", () => {
