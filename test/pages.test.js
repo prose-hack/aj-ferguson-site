@@ -109,6 +109,7 @@ test("the feed carries House Rules and not the samples", () => {
 test("pages are static, locked down, and readable", () => {
   const pages = [
     "index.html",
+    "404.html",
     "now/index.html",
     "now/2026/12/08/house-rules/index.html"
   ];
@@ -137,7 +138,14 @@ test("pages are static, locked down, and readable", () => {
     assert.ok(scripts.length > 0, file);
     for (const tag of scripts) assert.match(tag, /\ssrc=/, tag);
     assert.doesNotMatch(html, /\sstyle="/, file);
+    assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, file);
+    assert.match(html, /<script src="\/assets\/count\.js"><\/script>/, file);
+    assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("/assets/count.js"), file);
+    assert.match(html, /This site counts visits without cookies and ignores Do Not Track browsers\./, file);
+    assert.doesNotMatch(html, /src="[^"]*gc\.zgo\.at|cloud\.umami\.is\/script/, file);
   }
+  assert.match(read("404.html"), /class="page missing"/);
+  assert.doesNotMatch(read("admin/index.html"), /analytics\.js|\/assets\/count\.js/);
   assert.match(read("index.html"), /Knowledge, made ready for people and AI/);
   assert.equal(read("CNAME").trim(), "aj-ferguson.com");
 });

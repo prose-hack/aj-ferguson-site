@@ -6,7 +6,7 @@
 <title>Now — AJ Ferguson</title>
 <meta name="description" content="Notes from AJ Ferguson.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at https://cloud.umami.is https://api-gateway.umami.dev; upgrade-insecure-requests">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">
 <meta property="og:title" content="Now — AJ Ferguson">
@@ -48,8 +48,11 @@
 </div>
 <p class="feed column"><a href="/feed.xml">Feed</a></p>
 </main>
+<footer class="colophon"><p>This site counts visits without cookies and ignores Do Not Track browsers.</p></footer>
 <dialog id="month" class="month" aria-labelledby="month-title"></dialog>
 <script src="/assets/menu.js"></script>
 <script src="/assets/calendar.js"></script>
+<script src="/assets/analytics.js"></script>
+<script src="/assets/count.js"></script>
 </body>
 </html>
