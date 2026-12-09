@@ -202,6 +202,139 @@ A sentence.
   assert.throws(() => buildNow({ root }), /date/i);
 });
 
+test("a bare filename share image resolves when the file sits in the post folder", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-local-image-"));
+  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "now/2026/12/09/tunneling-sideways");
+  write(path.join(dir, "pasted-image-1796848631569.png"), "png");
+  write(path.join(dir, "index.md"), `---
+title: Tunneling Sideways
+subtitle: A sketch.
+date: 2026-12-09
+image: pasted-image-1796848631569.png
+---
+![Torn paper on a web of nodes](pasted-image-1796848631569.png "right")
+
+A sentence beside the sketch.
+`);
+  buildNow({ root });
+  const posts = JSON.parse(fs.readFileSync(path.join(root, "posts.json"), "utf8"));
+  const sitePath = "/now/2026/12/09/tunneling-sideways/pasted-image-1796848631569.png";
+  assert.equal(posts.posts[0].image, sitePath);
+  const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.match(page, new RegExp('<img class="float-right" src="' + sitePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" alt="Torn paper on a web of nodes">'));
+  assert.match(page, /<p>A sentence beside the sketch\.<\/p>/);
+  assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*pasted-image/);
+  assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/now\/2026\/12\/09\/tunneling-sideways\/pasted-image-1796848631569\.png"/);
+  assert.doesNotMatch(page, /\sstyle="|title="right"/);
+  const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
+  assert.match(css, /\.prose img\.float-right[\s\S]*float:\s*right/);
+  assert.match(css, /\.prose img\.float-right[\s\S]*margin(?:-left)?:[^;]*;/);
+  assert.match(css, /max-width:\s*4[0-5]%/);
+  assert.match(css, /@media \(max-width:\s*640px\)[\s\S]*float-right[\s\S]*float:\s*none/);
+  assert.match(css, /\.prose::after[\s\S]*clear:\s*both/);
+});
+
+test("a bare filename that is not in the post folder is refused", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-missing-image-"));
+  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "now/2026/12/12/missing/index.md"), `---
+title: Missing
+subtitle: No.
+date: 2026-12-12
+image: not-here.png
+---
+A sentence.
+`);
+  assert.throws(() => buildNow({ root }), /image/i);
+});
+
+test("a share image that leaves the post folder or the site is refused", () => {
+  const { buildNow } = load();
+  for (const image of ["../secret.png", "foo/bar.png", "https://evil.test/a.jpg", "javascript:alert(1)", "not a file.png"]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-bad-image-"));
+    write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+    write(path.join(root, "now/2026/12/13/bad/index.md"), `---
+title: Bad
+subtitle: No.
+date: 2026-12-13
+image: ${image}
+---
+A sentence.
+`);
+    write(path.join(root, "secret.png"), "nope");
+    assert.throws(() => buildNow({ root }), /image/i, image);
+  }
+});
+
+test("an image title can place it on the left, the right, in a frame, or behind the words", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-places-"));
+  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "now/2026/12/15/places");
+  write(path.join(dir, "note.png"), "png");
+  write(path.join(dir, "index.md"), `---
+title: Places
+subtitle: Four ways.
+date: 2026-12-15
+image: note.png
+---
+![on the left](note.png "left")
+
+Words sit on the right of this one.
+
+![in a frame](note.png "frame")
+
+![behind the words](note.png "Behind")
+
+The sentence stays in front.
+
+![not a place](/assets/images/painted-door.jpg "left extra")
+
+![remote](https://evil.test/x.jpg "behind")
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const src = "/now/2026/12/15/places/note.png";
+  assert.match(page, new RegExp('<img class="float-left" src="' + src + '" alt="on the left">'));
+  assert.match(page, /<figure class="frame"><img src="[^"]*note\.png" alt="in a frame"><\/figure>/);
+  assert.match(page, /<img class="behind" src="[^"]*note\.png" alt="behind the words">/);
+  assert.match(page, /<div class="prose voice-author has-behind"/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="not a place"><\/figure>/);
+  assert.doesNotMatch(page, /title="(?:left|right|frame|behind|left extra)"|\sstyle="|evil\.test|javascript:/i);
+  assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*note\.png"/);
+  const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
+  assert.match(css, /\.prose img\.float-left[\s\S]*float:\s*left/);
+  assert.match(css, /\.prose figure\.frame[\s\S]*border:\s*1px solid #111/);
+  assert.match(css, /\.prose img\.behind[\s\S]*position:\s*absolute/);
+  assert.match(css, /@media \(max-width:\s*640px\)[\s\S]*float-left[\s\S]*float:\s*none/);
+});
+
+test("only the title right floats an image, and an off-site picture stays out", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-float-"));
+  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "now/2026/12/14/float/index.md"), `---
+title: Float
+subtitle: No.
+date: 2026-12-14
+image: /assets/images/painted-door.jpg
+---
+![the crop](/assets/images/painted-door.jpg "caption")
+
+![remote](https://evil.test/x.jpg "right")
+
+A sentence.
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(root, "now/2026/12/14/float/index.html"), "utf8");
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop"><\/figure>/);
+  assert.doesNotMatch(page, /float-right|title="caption"|evil\.test/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="Float"><\/figure>/);
+});
+
 test("an off-site share image is refused", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-image-"));

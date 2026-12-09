@@ -177,6 +177,73 @@ body.page h1 {
   margin-top: .35rem;
 }
 .prose p { margin: 0 0 1rem; }
+.prose::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.prose img.float-right,
+.prose img[title="right"] {
+  float: right;
+  width: 42%;
+  max-width: 42%;
+  height: auto;
+  margin: 0 0 0.85rem 1.15rem;
+}
+.prose img.float-left,
+.prose img[title="left"] {
+  float: left;
+  width: 42%;
+  max-width: 42%;
+  height: auto;
+  margin: 0 1.15rem 0.85rem 0;
+}
+.prose figure.frame,
+.prose img.frame,
+.prose img[title="frame"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.15rem 0 1.15rem;
+  padding: 0.45rem;
+  border: 1px solid #111;
+  background: #fff;
+}
+.prose figure.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.prose.has-behind { position: relative; }
+.prose img.behind,
+.prose img[title="behind"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.prose.has-behind::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.86);
+  pointer-events: none;
+}
+.prose.has-behind > :not(img.behind) {
+  position: relative;
+  z-index: 2;
+}
 .figure { margin: 1.4rem 0 0; }
 .figure img {
   width: 100%;
@@ -400,6 +467,19 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 
 @media (max-width: 800px) {
   .now-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .prose img.float-right,
+  .prose img.float-left,
+  .prose img[title="right"],
+  .prose img[title="left"] {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
