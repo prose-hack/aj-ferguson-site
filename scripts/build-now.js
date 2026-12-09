@@ -34,28 +34,114 @@ function safeHref(url) {
   return url;
 }
 
+function parseDestination(inside) {
+  let rest = inside.trim();
+  if (!rest || /[\n<>]/.test(rest)) return null;
+  let url = "";
+  if (rest[0] === "<") {
+    const end = rest.indexOf(">");
+    if (end < 1) return null;
+    url = rest.slice(1, end).trim();
+    rest = rest.slice(end + 1).trim();
+  } else {
+    const titleAt = rest.search(/\s+["']/);
+    if (titleAt === -1) {
+      if (/\s/.test(rest)) return null;
+      url = rest;
+      rest = "";
+    } else {
+      url = rest.slice(0, titleAt);
+      rest = rest.slice(titleAt).trim();
+    }
+  }
+  let title = "";
+  if (rest) {
+    const quote = rest[0];
+    if ((quote !== '"' && quote !== "'") || rest.length < 2 || rest[rest.length - 1] !== quote) return null;
+    if (rest.indexOf(quote, 1) !== rest.length - 1) return null;
+    title = rest.slice(1, -1);
+  }
+  if (!url || /[\s<>]/.test(url)) return null;
+  return { url: url, title: title };
+}
+
 function parseLink(src, i) {
   if (src[i] !== "[") return null;
   const close = src.indexOf("]", i + 1);
   if (close < 0 || src[close + 1] !== "(") return null;
   let depth = 1;
+  let quote = "";
   let j = close + 2;
   for (; j < src.length; j++) {
     const ch = src[j];
+    if (quote) {
+      if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      continue;
+    }
+    if (ch === "\n" || ch === "<") return null;
     if (ch === "(") depth++;
     else if (ch === ")") {
       depth--;
       if (depth === 0) break;
-    } else if (ch === " " || ch === "\n" || ch === "<") return null;
+    }
   }
-  if (depth !== 0) return null;
+  if (depth !== 0 || quote) return null;
   const text = src.slice(i + 1, close);
-  const url = src.slice(close + 2, j).trim();
-  if (text.includes("[")) return null;
-  return { text: text, url: url, end: j + 1 };
+  const dest = parseDestination(src.slice(close + 2, j));
+  if (!dest || text.includes("[")) return null;
+  return { text: text, url: dest.url, title: dest.title, end: j + 1 };
 }
 
-function renderInline(src) {
+const LOCAL_IMAGE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g|gif|webp|avif)$/i;
+
+function localImageFile(name, dir, pageUrl) {
+  if (typeof name !== "string" || !dir || !pageUrl) return null;
+  const file = name.trim();
+  if (!LOCAL_IMAGE.test(file) || file.includes("..")) return null;
+  const base = path.resolve(dir);
+  const full = path.resolve(base, file);
+  if (full !== path.join(base, file)) return null;
+  let stat;
+  try {
+    stat = fs.statSync(full);
+  } catch (err) {
+    return null;
+  }
+  if (!stat.isFile()) return null;
+  return cal.safeUrl(pageUrl.replace(/\/$/, "") + "/" + file);
+}
+
+function imageSrc(url, ctx) {
+  const site = cal.safeUrl(url);
+  if (site) return site;
+  if (!ctx) return null;
+  return localImageFile(url, ctx.dir, ctx.url);
+}
+
+function imagePlace(title) {
+  const name = String(title || "").trim().toLowerCase();
+  if (name === "left" || name === "right" || name === "frame" || name === "behind" || name === "stack") return name;
+  return "";
+}
+
+function imageTag(image, ctx) {
+  const src = imageSrc(image.url, ctx);
+  if (!src) return "";
+  const place = imagePlace(image.title);
+  const cls = place === "left" ? "float-left"
+    : place === "right" ? "float-right"
+    : place === "behind" ? "behind"
+    : place === "frame" ? "frame"
+    : place === "stack" ? "stack"
+    : "";
+  return "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + escapeHtml(src) + '" alt="' + escapeHtml(image.text) + '">';
+}
+
+function renderInline(src, ctx) {
   let out = "";
   let i = 0;
   while (i < src.length) {
@@ -70,8 +156,8 @@ function renderInline(src) {
     if (src.startsWith("![", i)) {
       const image = parseLink(src, i + 1);
       if (image) {
-        const safe = cal.safeUrl(image.url);
-        if (safe) out += '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '">';
+        const tag = imageTag(image, ctx);
+        if (tag) out += tag;
         i = image.end;
         continue;
       }
@@ -80,7 +166,7 @@ function renderInline(src) {
       const link = parseLink(src, i);
       if (link) {
         const href = safeHref(link.url);
-        const inner = renderInline(link.text);
+        const inner = renderInline(link.text, ctx);
         out += href ? '<a href="' + escapeHtml(href) + '">' + inner + "</a>" : inner;
         i = link.end;
         continue;
@@ -90,7 +176,7 @@ function renderInline(src) {
       const marker = src.slice(i, i + 2);
       const end = src.indexOf(marker, i + 2);
       if (end > i + 1) {
-        out += "<strong>" + renderInline(src.slice(i + 2, end)) + "</strong>";
+        out += "<strong>" + renderInline(src.slice(i + 2, end), ctx) + "</strong>";
         i = end + 2;
         continue;
       }
@@ -99,7 +185,7 @@ function renderInline(src) {
       const marker = src[i];
       const end = src.indexOf(marker, i + 1);
       if (end > i && src[end + 1] !== marker) {
-        out += "<em>" + renderInline(src.slice(i + 1, end)) + "</em>";
+        out += "<em>" + renderInline(src.slice(i + 1, end), ctx) + "</em>";
         i = end + 1;
         continue;
       }
@@ -110,38 +196,41 @@ function renderInline(src) {
   return out;
 }
 
-function renderBlock(block) {
+function renderBlock(block, ctx) {
   const lines = block.split("\n");
   if (lines.every((line) => /^[-*] /.test(line))) {
-    return "<ul>\n" + lines.map((line) => "<li>" + renderInline(line.slice(2)) + "</li>").join("\n") + "\n</ul>";
+    return "<ul>\n" + lines.map((line) => "<li>" + renderInline(line.slice(2), ctx) + "</li>").join("\n") + "\n</ul>";
   }
   if (lines.every((line) => /^\d+\. /.test(line))) {
-    return "<ol>\n" + lines.map((line) => "<li>" + renderInline(line.replace(/^\d+\. /, "")) + "</li>").join("\n") + "\n</ol>";
+    return "<ol>\n" + lines.map((line) => "<li>" + renderInline(line.replace(/^\d+\. /, ""), ctx) + "</li>").join("\n") + "\n</ol>";
   }
   if (lines.every((line) => /^> ?/.test(line))) {
-    const inner = renderMarkdown(lines.map((line) => line.replace(/^> ?/, "")).join("\n"));
+    const inner = renderMarkdown(lines.map((line) => line.replace(/^> ?/, "")).join("\n"), ctx);
     return "<blockquote>\n" + inner + "\n</blockquote>";
   }
   if (lines.length === 1) {
     const image = lines[0].startsWith("![") ? parseLink(lines[0], 1) : null;
     if (image && lines[0].endsWith(")") && image.end === lines[0].length) {
-      const safe = cal.safeUrl(image.url);
-      if (!safe) return "";
-      return '<figure class="figure"><img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '"></figure>';
+      const tag = imageTag(image, ctx);
+      if (!tag) return "";
+      const place = imagePlace(image.title);
+      if (place === "frame") return '<figure class="frame">' + tag.replace(' class="frame"', "") + "</figure>";
+      if (place) return tag;
+      return '<figure class="figure">' + tag + "</figure>";
     }
     const heading = /^(#{1,3}) (.+)$/.exec(lines[0]);
     if (heading) {
       const level = heading[1].length + 1;
-      return "<h" + level + ">" + renderInline(heading[2].trim()) + "</h" + level + ">";
+      return "<h" + level + ">" + renderInline(heading[2].trim(), ctx) + "</h" + level + ">";
     }
   }
-  return "<p>" + renderInline(lines.join(" ").trim()) + "</p>";
+  return "<p>" + renderInline(lines.join(" ").trim(), ctx) + "</p>";
 }
 
-function renderMarkdown(src) {
+function renderMarkdown(src, ctx) {
   const text = String(src || "").replace(/\r\n/g, "\n").trim();
   if (!text) return "";
-  return text.split(/\n{2,}/).map(renderBlock).filter(Boolean).join("\n");
+  return text.split(/\n{2,}/).map((block) => renderBlock(block, ctx)).filter(Boolean).join("\n");
 }
 
 function parseScalar(raw) {
@@ -236,15 +325,26 @@ function readNote(data, where) {
   return { body: body, credit: credit };
 }
 
-function renderNote(note) {
+function renderNote(note, ctx) {
   return '<aside class="credit" data-voice="agent">\n<p class="credit-who">Agent note</p>\n'
-    + renderMarkdown(note.body) + '\n<p class="credit-line">' + escapeHtml(note.credit) + "</p>\n</aside>";
+    + renderMarkdown(note.body, ctx) + '\n<p class="credit-line">' + escapeHtml(note.credit) + "</p>\n</aside>";
+}
+
+function shareImageIsPlaced(bodyHtml, image) {
+  if (!image) return false;
+  const src = escapeHtml(image);
+  return bodyHtml.includes('class="float-right" src="' + src + '"')
+    || bodyHtml.includes('class="float-left" src="' + src + '"')
+    || bodyHtml.includes('class="behind" src="' + src + '"')
+    || bodyHtml.includes('class="stack" src="' + src + '"')
+    || bodyHtml.includes('<figure class="frame"><img src="' + src + '"');
 }
 
 function renderPostPage(post, bodyHtml, noteHtml) {
-  const figure = post.image
+  const figure = post.image && !shareImageIsPlaced(bodyHtml, post.image)
     ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"></figure>\n'
     : "";
+  const proseClass = bodyHtml.includes('<img class="behind"') ? "prose voice-author has-behind" : "prose voice-author";
   const note = noteHtml ? "\n" + noteHtml : "";
   const ogImage = post.image ? "https://aj-ferguson.com" + post.image : "https://aj-ferguson.com/assets/og/name-card.png";
   const ogAlt = post.image ? post.title : "AJ Ferguson";
@@ -278,7 +378,7 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + '<p class="kicker"><a href="/now/">Now</a></p>\n'
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
-    + '<div class="prose voice-author" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
     + "</main>\n"
     + '<script src="/assets/menu.js"></script>\n'
     + "</body>\n</html>\n";
@@ -423,6 +523,8 @@ function loadGenerated(root, manualUrls) {
     const slug = match[4];
     const url = "/now/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
     if (manualUrls.has(url)) throw new Error(url + " is hand-written; remove its index.md");
+    const postDir = path.join(root, "now", path.dirname(rel));
+    const ctx = { dir: postDir, url: url };
     const split = splitFrontMatter(fs.readFileSync(path.join(root, "now", rel), "utf8"));
     const data = split.data;
     if (typeof data.title !== "string" || !data.title.trim()) throw new Error(url + " needs a title");
@@ -431,10 +533,9 @@ function loadGenerated(root, manualUrls) {
     if (date !== pathDate) throw new Error("folder date " + pathDate + " does not match the date field " + (date || "(empty)") + " for " + url);
     let image = null;
     if (data.image != null && data.image !== "") {
-      if (typeof data.image !== "string" || !cal.safeUrl(data.image)) {
-        throw new Error(url + " has a share image that is not a site path");
-      }
-      image = data.image;
+      const raw = typeof data.image === "string" ? data.image.trim() : "";
+      image = cal.safeUrl(raw) || localImageFile(raw, postDir, url);
+      if (!image) throw new Error(url + " has a share image that is not a site path");
     }
     const record = normalizeOne({
       date: pathDate,
@@ -450,7 +551,7 @@ function loadGenerated(root, manualUrls) {
     posts.push({
       record: record,
       html: "now" + url.slice(4) + "index.html",
-      page: renderPostPage(record, renderMarkdown(split.body), note ? renderNote(note) : "")
+      page: renderPostPage(record, renderMarkdown(split.body, ctx), note ? renderNote(note, ctx) : "")
     });
   }
   return { posts: posts, files: found };

@@ -56,7 +56,8 @@ That note is the place to capture the work: a summary, a check, a caption. It is
 `posts.json` already has room for them. The calendar does not invent players or buy buttons from that file.
 
 - `media` is `image`, `audio`, or `video`, each with a site path. In the post, use `<img>`, `<audio controls>`, or `<video controls playsinline>`. Files live in this repository. No iframes.
-- `image` on the post is the share picture. If it is `null`, the page uses `/assets/og/name-card.png`.
+- `image` on the post is the share picture. If it is `null`, the page uses `/assets/og/name-card.png`. A filename with no slash, saved beside the note, is that picture.
+- A picture on its own line takes its place from the title: `![description](photo.png "stack")`, `"left"`, `"right"`, `"frame"`, or `"behind"`. Stack is the whole picture, full width, with the words below it. Left and right sit beside the words and become full width on a narrow phone. Frame is a bordered picture in the column. Behind sits under the words.
 - `offers` is for a later shop: a title and a site path, nothing off-site. No offers are shown yet. Selling something means a page of our own, and a deliberate change to the content-security policy (`form-action` is `none` today). `renderOffer` and `renderMedia` in `assets/calendar.js` are the safe markup for that page. They refuse anything that is not a site path.
 
 A file whose `version` is not `1`, or a post with a bad date or a foreign URL, is dropped. Titles are text. They are never treated as HTML.
