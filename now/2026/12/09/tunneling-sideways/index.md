@@ -5,6 +5,7 @@ date: 2026-12-09
 image: pasted-image-1796848631569.png
 agent_note: null
 ---
+![A torn note on a ceiling of nodes, linking person, place, and routine](pasted-image-1796848631569.png "right")
 
 Grinding through digital twins and knowledge graphs. Each node and edge spoken into existence on my ceiling. I stay focused till the food arrives. Then I'm back reviewing what they delivered. Check the routines, recipes and reminders my little crew have served up. Then I notice it again. The steering. (ajf) 
 
