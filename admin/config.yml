@@ -42,7 +42,7 @@ collections:
       - label: Body
         name: body
         widget: markdown
-        hint: Your words. About 500 at most is the house rule.
+        hint: Your words. About 500 at most is the house rule. On its own line, a picture's title places it. "stack" sits full width above the words, "left" or "right" sits beside them, "frame" sets it in a border, "behind" lays it under the words. For example ![description](photo.png "stack").
       - label: Agent note
         name: agent_note
         widget: object
