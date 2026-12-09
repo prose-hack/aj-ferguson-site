@@ -31,7 +31,7 @@ python3 -m http.server 4000
 
 Open `http://127.0.0.1:4000/now/`.
 
-The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus the GoatCounter collector (`https://*.goatcounter.com` and `https://gc.zgo.at`) and, if you ever turn it on, Umami's cloud hosts.
+The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus the GoatCounter collector (`https://*.goatcounter.com` and `https://gc.zgo.at`).
 
 ## Visits
 
@@ -39,20 +39,20 @@ Public pages load two scripts from this site. `assets/count.js` is GoatCounter's
 
 Nothing is counted until two values at the top of `assets/analytics.js` are set:
 
-- `provider` — `null` or `"goatcounter"`. `"umami"` is optional. The free Umami plan has no send API, so leave it unless you already have a paid website id.
-- `siteId` — the GoatCounter site code, the `CODE` in `https://CODE.goatcounter.com`. For Umami, the website id.
+- `provider` — `null` or `"goatcounter"`.
+- `siteId` — the GoatCounter site code, the `CODE` in `https://CODE.goatcounter.com`.
 
 Leave `provider` as `null` and the collector is not called. Do Not Track and Global Privacy Control do the same. The scripts set no cookie and no visitor id.
 
-To leave your own browser out, open <https://aj-ferguson.com/#toggle-goatcounter>. That is GoatCounter's switch. Open the same address again to count this browser again. A preview on localhost is not counted. Adding `?analytics=0` skips that one view.
+To leave your own browser out, open <https://aj-ferguson.com/#toggle-goatcounter>. GoatCounter's script stores one small flag, `skipgc`, in this browser's localStorage. That is an opt-out, not a visitor id. Open the same address again to remove the flag and count this browser again. A preview on localhost is not counted. Adding `?analytics=0` skips that one view.
 
-Promo links use the query string GoatCounter already reads. `count.js` sends it as the hit's query. GoatCounter files `utm_campaign` (or `campaign`) as the campaign, and `utm_source` or `ref` as the source:
+A promo link should carry only `utm_source`, `utm_medium`, `utm_campaign`, and `ref`. Never put personal data in the link. `count.js` sends the page's whole query string with the hit.
 
 ```
 https://aj-ferguson.com/now/?utm_source=promo&utm_medium=bot&utm_campaign=spring&ref=face
 ```
 
-`utm_medium` rides along in that query string. GoatCounter's campaign widget shows the campaign and the source. Public pages use a same-origin referrer policy: this script can see the previous page on this site, and other sites still receive no referrer. A link from somewhere else is attributed by the query string.
+GoatCounter files `utm_campaign` (or `campaign`) as the campaign, and `utm_source` or `ref` as the source. Public pages use a same-origin referrer policy: this script can see the previous page on this site, and other sites still receive no referrer.
 
 GoatCounter events have no properties, so each one is a path:
 
