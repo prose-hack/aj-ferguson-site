@@ -153,7 +153,23 @@
       return props.to ? "nav:" + to : "";
     }
     if (name === "404" || name === "not_found") return "404:" + path;
+    if (name === "hop") return hopPath(props.referrer, props.page);
     return "";
+  }
+
+  function hopPath(referrer, pageUrl) {
+    var current;
+    try { current = new URL(pageUrl); }
+    catch (err) { return ""; }
+    var to = cleanPath(current.pathname || "/");
+    var from = "(entry)";
+    if (referrer) {
+      try {
+        var ref = new URL(referrer);
+        if (ref.origin === current.origin) from = cleanPath(ref.pathname || "/");
+      } catch (err) { /* an unreadable referrer is an entry */ }
+    }
+    return "hop:" + from + ">" + to;
   }
 
   function goatcounterVars(event) {
@@ -319,6 +335,8 @@
     };
     if (!collecting(ANALYTICS_CONFIG, liveSignals(win), page)) return;
 
+    emit(win, "hop", { referrer: document.referrer || "", page: win.location.href });
+
     if (ANALYTICS_CONFIG.provider === "umami") {
       emit(win, "pageview", { path: path, title: document.title });
       if (page.missing) emit(win, "404", { path: path });
@@ -391,6 +409,7 @@
     publicCsp: PUBLIC_CSP,
     countSettings: countSettings,
     eventPath: eventPath,
+    hopPath: hopPath,
     goatcounterVars: goatcounterVars,
     campaignFromSearch: campaignFromSearch,
     classifyClick: classifyClick,

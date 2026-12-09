@@ -52,7 +52,7 @@ Promo links use the query string GoatCounter already reads. `count.js` sends it 
 https://aj-ferguson.com/now/?utm_source=promo&utm_medium=bot&utm_campaign=spring&ref=face
 ```
 
-`utm_medium` rides along in that query string. GoatCounter's campaign widget shows the campaign and the source. Pages send `no-referrer`, so the previous site is usually blank. The query string is how a link is attributed.
+`utm_medium` rides along in that query string. GoatCounter's campaign widget shows the campaign and the source. Public pages use a same-origin referrer policy: this script can see the previous page on this site, and other sites still receive no referrer. A link from somewhere else is attributed by the query string.
 
 GoatCounter events have no properties, so each one is a path:
 
@@ -65,6 +65,7 @@ GoatCounter events have no properties, so each one is a path:
 | `rss:/path/` | A click on the feed. `/path/` is the page the link was on. |
 | `nav:/target-path/` | A click to another page on this site. |
 | `404:/requested-path/` | The missing page. |
+| `hop:/from/>/to/` or `hop:(entry)>/to/` | One per pageview. `/from/` is the previous page when it is on this site. An outside or empty referrer is `(entry)`. |
 
 A normal pageview is the page path itself, sent by `count.js`, with the query string attached for the campaign.
 
