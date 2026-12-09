@@ -9,9 +9,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const cal = require("../assets/calendar.js");
+const analytics = require("../assets/analytics.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const PUBLIC_CSP = analytics.publicCsp;
+const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies and ignores Do Not Track browsers.</p></footer>\n';
+const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n<script src="/assets/count.js"></script>\n';
 const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
 const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;
 
@@ -280,7 +283,9 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
     + '<div class="prose voice-author" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
     + "</main>\n"
+    + COLOPHON
     + '<script src="/assets/menu.js"></script>\n'
+    + COUNT_SCRIPTS
     + "</body>\n</html>\n";
 }
 
@@ -336,9 +341,11 @@ function renderIndex(posts) {
     + '<div class="entries column">\n' + articles + "\n</div>\n"
     + '<p class="feed column"><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
+    + COLOPHON
     + '<dialog id="month" class="month" aria-labelledby="month-title"></dialog>\n'
     + '<script src="/assets/menu.js"></script>\n'
     + '<script src="/assets/calendar.js"></script>\n'
+    + COUNT_SCRIPTS
     + "</body>\n</html>\n";
 }
 

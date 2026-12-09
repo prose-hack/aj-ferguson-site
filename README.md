@@ -31,7 +31,42 @@ python3 -m http.server 4000
 
 Open `http://127.0.0.1:4000/now/`.
 
-The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site.
+The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus the GoatCounter collector (`https://*.goatcounter.com` and `https://gc.zgo.at`) and, if you ever turn it on, Umami's cloud hosts.
+
+## Visits
+
+Public pages load two scripts from this site. `assets/count.js` is GoatCounter's own script, unchanged. `assets/analytics.js` adds the events below and must come first. `/admin/` loads neither.
+
+Nothing is counted until two values at the top of `assets/analytics.js` are set:
+
+- `provider` — `null` or `"goatcounter"`. `"umami"` is optional. The free Umami plan has no send API, so leave it unless you already have a paid website id.
+- `siteId` — the GoatCounter site code, the `CODE` in `https://CODE.goatcounter.com`. For Umami, the website id.
+
+Leave `provider` as `null` and the collector is not called. Do Not Track and Global Privacy Control do the same. The scripts set no cookie and no visitor id.
+
+To leave your own browser out, open <https://aj-ferguson.com/#toggle-goatcounter>. That is GoatCounter's switch. Open the same address again to count this browser again. A preview on localhost is not counted. Adding `?analytics=0` skips that one view.
+
+Promo links use the query string GoatCounter already reads. `count.js` sends it as the hit's query. GoatCounter files `utm_campaign` (or `campaign`) as the campaign, and `utm_source` or `ref` as the source:
+
+```
+https://aj-ferguson.com/now/?utm_source=promo&utm_medium=bot&utm_campaign=spring&ref=face
+```
+
+`utm_medium` rides along in that query string. GoatCounter's campaign widget shows the campaign and the source. Pages send `no-referrer`, so the previous site is usually blank. The query string is how a link is attributed.
+
+GoatCounter events have no properties, so each one is a path:
+
+| Path | When |
+| --- | --- |
+| `scroll-25:/path/`, `scroll-50:/path/`, `scroll-75:/path/`, `scroll-100:/path/` | Scroll depth. `/path/` is the page. |
+| `read:/path/` | The end of a post's article body. |
+| `engaged-30:/path/`, `engaged-60:/path/`, `engaged-120:/path/`, `engaged-300:/path/` | Seconds the tab was visible. |
+| `out:example.com` | A click to another site. The host only. |
+| `rss:/path/` | A click on the feed. `/path/` is the page the link was on. |
+| `nav:/target-path/` | A click to another page on this site. |
+| `404:/requested-path/` | The missing page. |
+
+A normal pageview is the page path itself, sent by `count.js`, with the query string attached for the campaign.
 
 The screen is Sveltia CMS 5.6.7 (MIT), built into `admin/cms/` so the page does not load the editor from another site. To update it later, change the version in `cms/package.json`, run `npm install` and `npm run build` in `cms/`, and commit `admin/cms/`.
 
