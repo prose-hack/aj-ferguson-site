@@ -8,9 +8,8 @@
  *
  * Nothing is sent until both of these are filled in:
  *
- *   provider   null or "goatcounter" ("umami" is optional; its free plan has no send API)
+ *   provider   null or "goatcounter"
  *   siteId     GoatCounter site code (the CODE in https://CODE.goatcounter.com)
- *              or, for Umami, the website id
  */
 (function (root, factory) {
   var api = factory();
@@ -37,7 +36,7 @@
     siteId: null
   };
 
-  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at https://cloud.umami.is https://api-gateway.umami.dev; upgrade-insecure-requests";
+  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at; upgrade-insecure-requests";
   var CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "ref"];
   var SCROLLS = { 25: 1, 50: 1, 75: 1, 100: 1 };
   var BUCKETS = [30, 60, 120, 300];
@@ -82,9 +81,6 @@
     if (provider === "goatcounter") {
       return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(id) ? id : "";
     }
-    if (provider === "umami") {
-      return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) ? id : "";
-    }
     return "";
   }
 
@@ -105,7 +101,6 @@
     if (storage) {
       try {
         if (storage.getItem("skipgc") === "t") optOut = true;
-        if (storage.getItem("umami.disabled")) optOut = true;
       } catch (err) { /* leave the visit to count.js */ }
     }
     return {
@@ -255,40 +250,6 @@
     return hit;
   }
 
-  function requestFor(config, event, context, signals) {
-    context = context || {};
-    var page = { path: (event && event.props && event.props.path) || context.path || "/", hostname: context.hostname };
-    if (!collecting(config, signals, page) || !config || config.provider !== "umami") return null;
-    if (!event) return null;
-    var props = event.props || {};
-    var path = cleanPath(props.path || context.path || "/");
-    var search = "";
-    if (event.name === "pageview" && context.search) {
-      search = context.search.charAt(0) === "?" ? context.search : "?" + context.search;
-    }
-    var payload = {
-      website: siteCode("umami", config.siteId),
-      hostname: context.hostname || "",
-      url: path + (event.name === "pageview" ? search : ""),
-      title: props.title || "",
-      referrer: ""
-    };
-    if (event.name !== "pageview") {
-      var encoded = eventPath(event.name, props);
-      if (!encoded) return null;
-      payload.name = encoded.length <= 50 ? encoded : encoded.slice(0, encoded.indexOf(":"));
-      payload.data = { path: encoded };
-    }
-    return {
-      provider: "umami",
-      method: "POST",
-      url: "https://api-gateway.umami.dev/api/send",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "event", payload: payload }),
-      credentials: "omit"
-    };
-  }
-
   function liveSignals(win) {
     var nav = win.navigator || {};
     return signalsFrom({
@@ -298,31 +259,9 @@
   }
 
   function emit(win, name, props) {
-    var event = { name: name, props: props };
-    if (ANALYTICS_CONFIG.provider === "goatcounter") {
-      var gc = win.goatcounter;
-      var vars = goatcounterVars(event);
-      if (vars && gc && typeof gc.count === "function") gc.count(vars);
-      return;
-    }
-    var nav = win.navigator || {};
-    var screen = win.screen && win.screen.width && win.screen.height ? win.screen.width + "x" + win.screen.height : "";
-    var req = requestFor(ANALYTICS_CONFIG, event, {
-      hostname: win.location.hostname,
-      language: nav.language || "",
-      screen: screen,
-      search: win.location.search || ""
-    }, liveSignals(win));
-    if (!req || typeof win.fetch !== "function") return;
-    win.fetch(req.url, {
-      method: req.method,
-      headers: req.headers,
-      body: req.body,
-      credentials: "omit",
-      keepalive: true,
-      mode: "cors",
-      cache: "no-store"
-    }).catch(function () {});
+    var gc = win.goatcounter;
+    var vars = goatcounterVars({ name: name, props: props });
+    if (vars && gc && typeof gc.count === "function") gc.count(vars);
   }
 
   function watch(win) {
@@ -336,11 +275,6 @@
     if (!collecting(ANALYTICS_CONFIG, liveSignals(win), page)) return;
 
     emit(win, "hop", { referrer: document.referrer || "", page: win.location.href });
-
-    if (ANALYTICS_CONFIG.provider === "umami") {
-      emit(win, "pageview", { path: path, title: document.title });
-      if (page.missing) emit(win, "404", { path: path });
-    }
 
     var seenScroll = {};
     function onScroll() {
@@ -417,7 +351,6 @@
     scrollPercent: scrollPercent,
     nextEngaged: nextEngaged,
     signalsFrom: signalsFrom,
-    requestFor: requestFor,
     watch: watch
   };
 });

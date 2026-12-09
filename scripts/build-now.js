@@ -13,7 +13,7 @@ const analytics = require("../assets/analytics.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = analytics.publicCsp;
-const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies and ignores Do Not Track browsers.</p></footer>\n';
+const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p></footer>\n';
 const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n<script src="/assets/count.js"></script>\n';
 const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
 const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;

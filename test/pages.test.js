@@ -141,8 +141,8 @@ test("pages are static, locked down, and readable", () => {
     assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, file);
     assert.match(html, /<script src="\/assets\/count\.js"><\/script>/, file);
     assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("/assets/count.js"), file);
-    assert.match(html, /This site counts visits without cookies and ignores Do Not Track browsers\./, file);
-    assert.doesNotMatch(html, /src="[^"]*gc\.zgo\.at|cloud\.umami\.is\/script/, file);
+    assert.match(html, /This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting\./, file);
+    assert.doesNotMatch(html, /src="[^"]*gc\.zgo\.at|umami/i, file);
   }
   assert.match(read("404.html"), /class="page missing"/);
   assert.doesNotMatch(read("admin/index.html"), /analytics\.js|\/assets\/count\.js/);

@@ -12,7 +12,7 @@ const analytics = require("../assets/analytics.js");
 const repo = path.join(__dirname, "..");
 const script = path.join(repo, "scripts/build-now.js");
 const PUBLIC_CSP = analytics.publicCsp;
-const PRIVACY = "This site counts visits without cookies and ignores Do Not Track browsers.";
+const PRIVACY = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
 
 function load() {
   assert.equal(fs.existsSync(script), true, "scripts/build-now.js is missing");
@@ -141,7 +141,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.ok(now.indexOf("/assets/analytics.js") < now.indexOf("/assets/count.js"));
   assert.match(now, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.doesNotMatch(now, /\sstyle="/);
-  assert.doesNotMatch(now, /api\.github\.com|unpkg|jsdelivr|src="https:\/\/gc\.zgo\.at|cloud\.umami\.is\/script/);
+  assert.doesNotMatch(now, /api\.github\.com|unpkg|jsdelivr|src="https:\/\/gc\.zgo\.at|umami/i);
 
   const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
   assert.ok(feed.indexOf("The Painted Door") < feed.indexOf("House Rules"));

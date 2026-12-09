@@ -9,7 +9,6 @@ const root = path.join(__dirname, "..");
 const analytics = require("../assets/analytics.js");
 
 const goat = { provider: "goatcounter", siteId: "ajferguson" };
-const umami = { provider: "umami", siteId: "123e4567-e89b-12d3-a456-426614174000" };
 const here = { path: "/now/", hostname: "aj-ferguson.com" };
 
 test("the shipped config does not enable GoatCounter", () => {
@@ -20,7 +19,7 @@ test("the shipped config does not enable GoatCounter", () => {
   assert.equal(analytics.countSettings({ provider: "goatcounter", siteId: "" }, {}, here).endpoint, undefined);
   assert.equal(analytics.countSettings({ provider: "goatcounter", siteId: "https://evil.test" }, {}, here).endpoint, undefined);
   assert.equal(analytics.countSettings({ provider: "plausible", siteId: "ajferguson" }, {}, here).endpoint, undefined);
-  assert.equal(analytics.requestFor(analytics.config, { name: "scroll", props: { depth: 25, path: "/now/" } }, here, {}), null);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "assets/analytics.js"), "utf8"), /umami|api-gateway|cloud\.umami/i);
 });
 
 test("Do Not Track and Global Privacy Control turn counting off", () => {
@@ -143,10 +142,6 @@ test("a same-origin referrer is a hop and any other referrer is an entry", () =>
   assert.equal(vars.q, undefined);
   assert.equal(analytics.countSettings(goat, { doNotTrack: "1" }, here).no_onload, true);
   assert.equal(analytics.countSettings(goat, { globalPrivacyControl: true }, here).endpoint, undefined);
-  assert.equal(analytics.requestFor(umami, {
-    name: "hop",
-    props: { referrer: "", page: "https://aj-ferguson.com/now/" }
-  }, { hostname: "aj-ferguson.com" }, { doNotTrack: "yes" }), null);
 });
 
 test("clicks become rss, outbound, or nav paths", () => {
@@ -163,23 +158,11 @@ test("clicks become rss, outbound, or nav paths", () => {
   assert.equal(analytics.classifyClick("javascript:alert(1)", page), null);
 });
 
-test("Umami is a secondary payload and reuses the same path", () => {
-  const req = analytics.requestFor(umami, { name: "scroll", props: { depth: 25, path: "/now/" } }, { hostname: "aj-ferguson.com" }, {});
-  assert.equal(req.url, "https://api-gateway.umami.dev/api/send");
-  assert.equal(req.credentials, "omit");
-  const body = JSON.parse(req.body);
-  assert.equal(body.payload.name, "scroll-25:/now/");
-  assert.equal(body.payload.data.path, "scroll-25:/now/");
-  assert.equal(body.payload.id, undefined);
-  assert.equal(analytics.requestFor(umami, { name: "scroll", props: { depth: 25, path: "/now/" } }, { hostname: "aj-ferguson.com" }, { doNotTrack: "1" }), null);
-  assert.equal(analytics.requestFor(goat, { name: "scroll", props: { depth: 25, path: "/now/" } }, here, {}), null);
-});
-
-test("the public policy allows GoatCounter and gc.zgo.at", () => {
+test("the public policy allows GoatCounter and gc.zgo.at only", () => {
   const csp = analytics.publicCsp;
   assert.match(csp, /script-src 'self' https:\/\/gc\.zgo\.at/);
   assert.match(csp, /img-src 'self' https:\/\/\*\.goatcounter\.com https:\/\/gc\.zgo\.at/);
-  assert.match(csp, /connect-src 'self' https:\/\/\*\.goatcounter\.com https:\/\/gc\.zgo\.at/);
+  assert.match(csp, /connect-src 'self' https:\/\/\*\.goatcounter\.com https:\/\/gc\.zgo\.at;/);
   assert.match(csp, /form-action 'none'/);
-  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|umami/);
 });
