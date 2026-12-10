@@ -102,6 +102,7 @@ nav small {
 }
 
 body.home {
+  position: relative;
   height: 100%;
   min-height: 100svh;
   display: flex;
@@ -311,6 +312,25 @@ body.page h1 {
 .entry time { display: block; margin-top: .45rem; }
 .feed { margin: 2rem 0 0; }
 .feed a { color: #111; }
+.colophon {
+  margin: 3rem 0 0;
+  max-width: 66ch;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #3f3f3f;
+}
+.colophon p { margin: 0; }
+body.home .colophon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 3vh, 36px);
+  max-width: none;
+  margin: 0;
+  padding: 0 7vw;
+  text-align: center;
+}
 
 .mini { width: 220px; flex: none; }
 .open-month {

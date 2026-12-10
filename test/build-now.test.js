@@ -7,10 +7,12 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const cal = require("../assets/calendar.js");
+const analytics = require("../assets/analytics.js");
 
 const repo = path.join(__dirname, "..");
 const script = path.join(repo, "scripts/build-now.js");
-const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const PUBLIC_CSP = analytics.publicCsp;
+const PRIVACY = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
 
 function load() {
   assert.equal(fs.existsSync(script), true, "scripts/build-now.js is missing");
@@ -116,7 +118,12 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.doesNotMatch(page, /\sstyle="/);
   assert.doesNotMatch(page, /onclick=|mailto:|tel:/i);
   for (const tag of page.match(/<script\b[^>]*>/gi) || []) assert.match(tag, /\ssrc=/);
-  assert.equal((page.match(/<script\b/gi) || []).length, 1);
+  assert.match(page, /<script src="\/assets\/menu\.js"><\/script>/);
+  assert.match(page, /<script src="\/assets\/analytics\.js"><\/script>/);
+  assert.match(page, /<script src="\/assets\/count\.js"><\/script>/);
+  assert.ok(page.indexOf("/assets/analytics.js") < page.indexOf("/assets/count.js"));
+  assert.match(page, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal((page.match(/<script\b/gi) || []).length, 3);
 
   const now = fs.readFileSync(path.join(root, "now/index.html"), "utf8");
   const mini = cal.renderMini(posts, 2026, 12);
@@ -129,8 +136,12 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(now, /A line with &amp; and &lt;brackets&gt;\./);
   assert.match(now, /How this blog works\./);
   assert.match(now, new RegExp(PUBLIC_CSP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(now, /<script src="\/assets\/analytics\.js"><\/script>/);
+  assert.match(now, /<script src="\/assets\/count\.js"><\/script>/);
+  assert.ok(now.indexOf("/assets/analytics.js") < now.indexOf("/assets/count.js"));
+  assert.match(now, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.doesNotMatch(now, /\sstyle="/);
-  assert.doesNotMatch(now, /api\.github\.com|unpkg|jsdelivr/);
+  assert.doesNotMatch(now, /api\.github\.com|unpkg|jsdelivr|src="https:\/\/gc\.zgo\.at|umami/i);
 
   const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
   assert.ok(feed.indexOf("The Painted Door") < feed.indexOf("House Rules"));
@@ -414,6 +425,7 @@ test("the admin page is self-hosted and the public pages keep the strict policy"
   assert.match(admin, /frame-src blob:/);
   assert.match(admin, /form-action 'none'|form-action 'self'/);
   assert.equal(fs.existsSync(path.join(repo, "admin/cms/sveltia-cms.js")), true);
+  assert.doesNotMatch(admin, /analytics\.js|\/assets\/count\.js|counts visits without cookies/);
   assert.doesNotMatch(config, /ghp_|github_pat_|token:/i);
   assert.match(config, /repo: prose-hack\/aj-ferguson-site/);
   assert.match(config, /editorial_workflow/);
@@ -421,7 +433,7 @@ test("the admin page is self-hosted and the public pages keep the strict policy"
   assert.match(config, /type: date/);
   assert.match(config, /name: agent_note/);
   assert.match(config, /\{\{year\}\}\/\{\{month\}\}\/\{\{day\}\}\/\{\{slug\}\}\/index/);
-  for (const rel of ["index.html", "now/index.html", "now/2026/12/08/house-rules/index.html"]) {
+  for (const rel of ["index.html", "404.html", "now/index.html", "now/2026/12/08/house-rules/index.html"]) {
     const html = fs.readFileSync(path.join(repo, rel), "utf8");
     assert.match(html, new RegExp(PUBLIC_CSP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), rel);
     assert.doesNotMatch(html, /api\.github\.com|unpkg|jsdelivr/, rel);
