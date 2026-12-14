@@ -7,6 +7,7 @@
 <meta name="description" content="Notes from AJ Ferguson.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">
 <meta property="og:title" content="Now — AJ Ferguson">
@@ -19,8 +20,8 @@
 <body class="page">
 <a class="skip" href="#content">Skip to content</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-<nav id="site-nav"><ul>
-<li><a href="/now/" aria-current="page">Now</a></li>
+<nav id="site-nav" inert aria-hidden="true"><ul>
+<li><a href="/now/" aria-current="true">Now</a></li>
 <li><span class="soon">Work<small>Soon</small></span></li>
 <li><span class="soon">Writing<small>Soon</small></span></li>
 <li><span class="soon">The Last Resort<small>Soon</small></span></li>
@@ -42,7 +43,6 @@
 <div class="entries column">
 <article class="entry" id="day-2026-12-09">
 <h2><a href="/now/2026/12/09/tunneling-sideways/">Tunneling Sideways</a></h2>
-<p class="sub"></p>
 <time datetime="2026-12-09">9 December 2026</time>
 </article>
 <article class="entry" id="day-2026-12-08">

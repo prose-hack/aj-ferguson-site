@@ -22,10 +22,99 @@ function write(file, text) {
   fs.writeFileSync(file, text);
 }
 
+function crc32(buf) {
+  let c = ~0;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return (~c) >>> 0;
+}
+
+function tinyPng(width, height) {
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  const type = Buffer.from("IHDR");
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([type, ihdr])), 0);
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(13, 0);
+  return Buffer.concat([sig, len, type, ihdr, crc]);
+}
+
+function tinyJpeg(width, height) {
+  const sof = Buffer.alloc(19);
+  sof[0] = 0xff;
+  sof[1] = 0xc0;
+  sof.writeUInt16BE(17, 2);
+  sof[4] = 8;
+  sof.writeUInt16BE(height, 5);
+  sof.writeUInt16BE(width, 7);
+  sof[9] = 3;
+  sof[10] = 1;
+  sof[11] = 0x11;
+  sof[12] = 0;
+  sof[13] = 2;
+  sof[14] = 0x11;
+  sof[15] = 1;
+  sof[16] = 3;
+  sof[17] = 0x11;
+  sof[18] = 1;
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), sof, Buffer.from([0xff, 0xd9])]);
+}
+
+function tinyGif(width, height) {
+  const buf = Buffer.alloc(10);
+  buf.write("GIF89a", 0, "ascii");
+  buf.writeUInt16LE(width, 6);
+  buf.writeUInt16LE(height, 8);
+  return buf;
+}
+
+function tinyWebp(width, height) {
+  const payload = Buffer.alloc(10);
+  const w = width - 1;
+  const h = height - 1;
+  payload[4] = w & 255;
+  payload[5] = (w >> 8) & 255;
+  payload[6] = (w >> 16) & 255;
+  payload[7] = h & 255;
+  payload[8] = (h >> 8) & 255;
+  payload[9] = (h >> 16) & 255;
+  const chunk = Buffer.concat([Buffer.from("VP8X"), Buffer.alloc(4), payload]);
+  chunk.writeUInt32LE(payload.length, 4);
+  const out = Buffer.concat([Buffer.from("RIFF"), Buffer.alloc(4), Buffer.from("WEBP"), chunk]);
+  out.writeUInt32LE(4 + chunk.length, 4);
+  return out;
+}
+
+function tinyAvif(width, height) {
+  function box(type, payload) {
+    const out = Buffer.alloc(8 + payload.length);
+    out.writeUInt32BE(out.length, 0);
+    out.write(type, 4, "ascii");
+    payload.copy(out, 8);
+    return out;
+  }
+  const ispe = Buffer.alloc(12);
+  ispe.writeUInt32BE(width, 4);
+  ispe.writeUInt32BE(height, 8);
+  return Buffer.concat([
+    box("ftyp", Buffer.from("avif\0\0\0\0avif", "ascii")),
+    box("ispe", ispe)
+  ]);
+}
+
+
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-build-"));
   const sentinel = "SENTINEL-HOUSE-RULES\n";
   write(path.join(root, "now/2026/12/08/house-rules/index.html"), sentinel);
+  write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
   write(path.join(root, "now/_manual.json"), JSON.stringify({
     posts: [{
       date: "2026-12-08",
@@ -96,7 +185,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, /<time datetime="2026-12-09">9 December 2026<\/time>/);
   assert.match(page, /<h1>The Painted Door<\/h1>/);
   assert.match(page, /<div class="prose voice-author" data-voice="author">/);
-  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="The Painted Door"><\/figure>/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="The Painted Door" width="48" height="32"><\/figure>/);
   assert.match(page, /<p>A paragraph with <em>care<\/em> and <strong>weight<\/strong>\.<\/p>/);
   assert.match(page, /<a href="\/now\/">the notes<\/a>/);
   assert.match(page, /<a href="https:\/\/example\.com\/notes">an outside page<\/a>/);
@@ -104,7 +193,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.doesNotMatch(page, /javascript:/i);
   assert.match(page, /<ul>\n<li>first item<\/li>\n<li>second item<\/li>\n<\/ul>/);
   assert.match(page, /<blockquote>\n<p>A quoted line<\/p>\n<\/blockquote>/);
-  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop"><\/figure>/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop" width="48" height="32"><\/figure>/);
   assert.doesNotMatch(page, /evil\.test/);
   assert.match(page, /<p>&lt;script&gt;alert\(1\)&lt;\/script&gt;<\/p>/);
   assert.doesNotMatch(page, /<script>alert/);
@@ -207,7 +296,7 @@ test("a bare filename share image resolves when the file sits in the post folder
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-local-image-"));
   write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
   const dir = path.join(root, "now/2026/12/09/tunneling-sideways");
-  write(path.join(dir, "pasted-image-1796848631569.png"), "png");
+  write(path.join(dir, "pasted-image-1796848631569.png"), tinyPng(24, 16));
   write(path.join(dir, "index.md"), `---
 title: Tunneling Sideways
 subtitle: A sketch.
@@ -223,7 +312,7 @@ A sentence beside the sketch.
   const sitePath = "/now/2026/12/09/tunneling-sideways/pasted-image-1796848631569.png";
   assert.equal(posts.posts[0].image, sitePath);
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  assert.match(page, new RegExp('<img class="float-right" src="' + sitePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" alt="Torn paper on a web of nodes">'));
+  assert.match(page, new RegExp('<img class="float-right" src="' + sitePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" alt="Torn paper on a web of nodes" width="24" height="16">'));
   assert.match(page, /<p>A sentence beside the sketch\.<\/p>/);
   assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*pasted-image/);
   assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/now\/2026\/12\/09\/tunneling-sideways\/pasted-image-1796848631569\.png"/);
@@ -274,7 +363,7 @@ test("a stack title puts the whole picture above the words", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-stack-"));
   write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
   const dir = path.join(root, "now/2026/12/17/stacked");
-  write(path.join(dir, "note.png"), "png");
+  write(path.join(dir, "note.png"), tinyPng(24, 16));
   write(path.join(dir, "index.md"), `---
 title: Stacked
 subtitle: Above the words.
@@ -288,7 +377,7 @@ A sentence under the picture.
   buildNow({ root });
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   const src = "/now/2026/12/17/stacked/note.png";
-  assert.match(page, new RegExp('<img class="stack" src="' + src + '" alt="the whole note">'));
+  assert.match(page, new RegExp('<img class="stack" src="' + src + '" alt="the whole note" width="24" height="16">'));
   assert.match(page, /<p>A sentence under the picture\.<\/p>/);
   assert.doesNotMatch(page, /float-|class="figure"|class="frame"|class="behind"|style="|title="stack"/);
   const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
@@ -308,7 +397,8 @@ test("an image title can place it on the left, the right, in a frame, or behind 
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-places-"));
   write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
   const dir = path.join(root, "now/2026/12/15/places");
-  write(path.join(dir, "note.png"), "png");
+  write(path.join(dir, "note.png"), tinyPng(24, 16));
+  write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
   write(path.join(dir, "index.md"), `---
 title: Places
 subtitle: Four ways.
@@ -332,11 +422,11 @@ The sentence stays in front.
   buildNow({ root });
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   const src = "/now/2026/12/15/places/note.png";
-  assert.match(page, new RegExp('<img class="float-left" src="' + src + '" alt="on the left">'));
-  assert.match(page, /<figure class="frame"><img src="[^"]*note\.png" alt="in a frame"><\/figure>/);
-  assert.match(page, /<img class="behind" src="[^"]*note\.png" alt="behind the words">/);
+  assert.match(page, new RegExp('<img class="float-left" src="' + src + '" alt="on the left" width="24" height="16">'));
+  assert.match(page, /<figure class="frame"><img src="[^"]*note\.png" alt="in a frame" width="24" height="16"><\/figure>/);
+  assert.match(page, /<img class="behind" src="[^"]*note\.png" alt="behind the words" width="24" height="16">/);
   assert.match(page, /<div class="prose voice-author has-behind"/);
-  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="not a place"><\/figure>/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="not a place" width="48" height="32"><\/figure>/);
   assert.doesNotMatch(page, /title="(?:left|right|frame|behind|left extra)"|\sstyle="|evil\.test|javascript:/i);
   assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*note\.png"/);
   const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
@@ -350,6 +440,7 @@ test("only the title right floats an image, and an off-site picture stays out", 
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-float-"));
   write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
   write(path.join(root, "now/2026/12/14/float/index.md"), `---
 title: Float
 subtitle: No.
@@ -364,9 +455,9 @@ A sentence.
 `);
   buildNow({ root });
   const page = fs.readFileSync(path.join(root, "now/2026/12/14/float/index.html"), "utf8");
-  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop"><\/figure>/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop" width="48" height="32"><\/figure>/);
   assert.doesNotMatch(page, /float-right|title="caption"|evil\.test/);
-  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="Float"><\/figure>/);
+  assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="Float" width="48" height="32"><\/figure>/);
 });
 
 test("an off-site share image is refused", () => {
@@ -382,6 +473,59 @@ image: https://evil.test/a.jpg
 A sentence.
 `);
   assert.throws(() => buildNow({ root }), /image/i);
+});
+
+test("an empty subtitle falls back in the description and does not leave a blank line", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-blank-sub-"));
+  write(path.join(root, "now/2026/12/11/quiet/index.md"), `---
+title: Quiet
+subtitle: ""
+date: 2026-12-11
+---
+A sentence.
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(root, "now/2026/12/11/quiet/index.html"), "utf8");
+  const desc = "A note from AJ Ferguson, 11 December 2026.";
+  assert.match(page, new RegExp('name="description" content="' + desc.replace(/\./g, "\\.") + '"'));
+  assert.match(page, new RegExp('og:description" content="' + desc.replace(/\./g, "\\.") + '"'));
+  assert.match(page, /aria-current="true"/);
+  assert.doesNotMatch(page, /aria-current="page"/);
+  assert.match(page, /rel="preload" href="\/assets\/fonts\/cormorant-garamond-400\.woff2" as="font" type="font\/woff2" crossorigin/);
+  const now = fs.readFileSync(path.join(root, "now/index.html"), "utf8");
+  assert.doesNotMatch(now, /<p class="sub">/);
+  const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
+  assert.match(feed, /<summary>A note from AJ Ferguson, 11 December 2026\.<\/summary>/);
+});
+
+test("image width and height are read from png, gif, webp, and avif headers", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-dims-"));
+  const dir = path.join(root, "now/2026/12/16/dims");
+  write(path.join(dir, "note.png"), tinyPng(24, 16));
+  write(path.join(dir, "note.gif"), tinyGif(11, 7));
+  write(path.join(dir, "note.webp"), tinyWebp(18, 9));
+  write(path.join(dir, "note.avif"), tinyAvif(30, 20));
+  write(path.join(dir, "index.md"), `---
+title: Dims
+subtitle: Measured.
+date: 2026-12-16
+---
+![png](note.png "stack")
+
+![gif](note.gif "left")
+
+![webp](note.webp "right")
+
+![avif](note.avif)
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.match(page, /<img class="stack" src="[^"]*note\.png" alt="png" width="24" height="16">/);
+  assert.match(page, /<img class="float-left" src="[^"]*note\.gif" alt="gif" width="11" height="7">/);
+  assert.match(page, /<img class="float-right" src="[^"]*note\.webp" alt="webp" width="18" height="9">/);
+  assert.match(page, /<figure class="figure"><img src="[^"]*note\.avif" alt="avif" width="30" height="20"><\/figure>/);
 });
 
 test("the live journal already matches the generator, and House Rules is not rewritten", () => {
