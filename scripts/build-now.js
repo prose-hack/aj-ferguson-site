@@ -13,6 +13,10 @@ const cal = require("../assets/calendar.js");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
 const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
+const ICONS = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
+  + '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n';
+const COLUMN_WIDTH_PX = 690;
+const smallImageNotes = new Set();
 const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
 const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;
 
@@ -266,6 +270,10 @@ function imageTag(image, ctx) {
 
 function imageSizeAttrs(src, ctx) {
   const dim = imageDimensions(src, ctx);
+  if (dim && dim.width < COLUMN_WIDTH_PX && !smallImageNotes.has(src)) {
+    smallImageNotes.add(src);
+    console.warn("Image " + src + " is " + dim.width + "px wide, narrower than the reading column (about " + COLUMN_WIDTH_PX + "px). It stays at its natural size.");
+  }
   return dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : "";
 }
 
@@ -483,6 +491,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<meta name="description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta name="referrer" content="no-referrer">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
@@ -497,9 +506,6 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
     + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
-    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content" class="post column">\n'
@@ -508,6 +514,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
     + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + '<p class="end"><a href="/now/">Back to Now</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
     + '<script src="/assets/menu.js"></script>\n'
     + "</body>\n</html>\n";
@@ -535,6 +542,7 @@ function renderIndex(posts) {
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
     + '<meta name="referrer" content="no-referrer">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
@@ -549,9 +557,6 @@ function renderIndex(posts) {
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
     + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
-    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content">\n'
@@ -689,9 +694,20 @@ function loadGenerated(root, manualUrls) {
   return { posts: posts, files: found };
 }
 
+function renderSitemap(posts) {
+  const newest = posts[0].date;
+  const entries = [{ loc: "https://aj-ferguson.com/", lastmod: newest }, { loc: "https://aj-ferguson.com/now/", lastmod: newest }]
+    .concat(posts.map((post) => ({ loc: "https://aj-ferguson.com" + post.url, lastmod: post.date })));
+  return '<?xml version="1.0" encoding="utf-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + entries.map((entry) => "  <url><loc>" + escapeHtml(entry.loc) + "</loc><lastmod>" + entry.lastmod + "</lastmod></url>").join("\n")
+    + "\n</urlset>\n";
+}
+
 function buildNow(options) {
   const root = path.resolve((options && options.root) || path.join(__dirname, ".."));
   const check = Boolean(options && options.check);
+  smallImageNotes.clear();
   const manual = loadManual(root);
   const manualUrls = new Set(manual.map((post) => post.record.url));
   const generated = loadGenerated(root, manualUrls);
@@ -702,6 +718,7 @@ function buildNow(options) {
   files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
   files.set("now/index.html", renderIndex(posts));
   files.set("feed.xml", renderFeed(posts));
+  files.set("sitemap.xml", renderSitemap(posts));
   for (const post of generated.posts) files.set(post.html, post.page);
 
   const protectedHtml = new Set(manual.map((post) => post.html));
