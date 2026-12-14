@@ -12,6 +12,7 @@ const cal = require("../assets/calendar.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
 const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
 const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;
 
@@ -23,6 +24,12 @@ function formatDate(iso) {
   const parsed = cal.parseISODate(iso);
   if (!parsed) throw new Error("bad date " + iso);
   return parsed.d + " " + MONTHS[parsed.m - 1] + " " + parsed.y;
+}
+
+function publicDescription(post) {
+  const subtitle = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
+  if (subtitle) return subtitle;
+  return "A note from AJ Ferguson, " + formatDate(post.date) + ".";
 }
 
 function safeHref(url) {
@@ -128,6 +135,121 @@ function imagePlace(title) {
   return "";
 }
 
+function imageFilePath(src, ctx) {
+  if (!ctx || !ctx.root || typeof src !== "string" || src.charAt(0) !== "/") return null;
+  const rel = src.slice(1);
+  if (!rel || rel.split("/").some((part) => part === "" || part === "." || part === "..")) return null;
+  const root = path.resolve(ctx.root);
+  const full = path.resolve(root, rel);
+  if (full !== path.join(root, rel)) return null;
+  return full;
+}
+
+function readHead(file) {
+  let fd;
+  try {
+    fd = fs.openSync(file, "r");
+    const size = fs.fstatSync(fd).size;
+    if (!size) return null;
+    const len = Math.min(size, 2 * 1024 * 1024);
+    const buf = Buffer.alloc(len);
+    const got = fs.readSync(fd, buf, 0, len, 0);
+    return got > 0 ? buf.subarray(0, got) : null;
+  } catch (err) {
+    return null;
+  } finally {
+    if (fd != null) {
+      try { fs.closeSync(fd); } catch (closeErr) { /* the read already failed */ }
+    }
+  }
+}
+
+function boundedSize(width, height) {
+  if (!Number.isInteger(width) || !Number.isInteger(height)) return null;
+  if (width < 1 || height < 1 || width > 20000 || height > 20000) return null;
+  return { width: width, height: height };
+}
+
+function pngSize(buf) {
+  if (buf.length < 24) return null;
+  if (buf[0] !== 0x89 || buf[1] !== 0x50 || buf[2] !== 0x4e || buf[3] !== 0x47) return null;
+  if (buf[4] !== 0x0d || buf[5] !== 0x0a || buf[6] !== 0x1a || buf[7] !== 0x0a) return null;
+  if (buf.toString("ascii", 12, 16) !== "IHDR") return null;
+  return boundedSize(buf.readUInt32BE(16), buf.readUInt32BE(20));
+}
+
+function gifSize(buf) {
+  if (buf.length < 10) return null;
+  const sig = buf.toString("ascii", 0, 6);
+  if (sig !== "GIF87a" && sig !== "GIF89a") return null;
+  return boundedSize(buf.readUInt16LE(6), buf.readUInt16LE(8));
+}
+
+function jpegSize(buf) {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 1 < buf.length) {
+    if (buf[i] !== 0xff) return null;
+    while (i < buf.length && buf[i] === 0xff) i++;
+    if (i >= buf.length) return null;
+    const marker = buf[i++];
+    if (marker === 0xd9 || marker === 0xda) return null;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    if (i + 1 >= buf.length) return null;
+    const len = buf.readUInt16BE(i);
+    if (len < 2 || i + len > buf.length) return null;
+    const sof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+    if (sof) {
+      if (len < 7) return null;
+      return boundedSize(buf.readUInt16BE(i + 5), buf.readUInt16BE(i + 3));
+    }
+    i += len;
+  }
+  return null;
+}
+
+function webpSize(buf) {
+  if (buf.length < 30) return null;
+  if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") return null;
+  const chunk = buf.toString("ascii", 12, 16);
+  if (chunk === "VP8X") {
+    return boundedSize(
+      1 + buf[24] + (buf[25] << 8) + (buf[26] << 16),
+      1 + buf[27] + (buf[28] << 8) + (buf[29] << 16)
+    );
+  }
+  if (chunk === "VP8 ") {
+    if (buf.length < 30 || buf[23] !== 0x9d || buf[24] !== 0x01 || buf[25] !== 0x2a) return null;
+    return boundedSize(buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff);
+  }
+  if (chunk === "VP8L") {
+    if (buf[20] !== 0x2f) return null;
+    const bits = buf.readUInt32LE(21);
+    return boundedSize((bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1);
+  }
+  return null;
+}
+
+function avifSize(buf) {
+  if (buf.length < 24 || buf.toString("ascii", 4, 8) !== "ftyp") return null;
+  const brand = buf.toString("ascii", 8, 12);
+  if (brand !== "avif" && brand !== "avis" && !buf.includes("avif")) return null;
+  for (let i = 12; i + 16 <= buf.length; i++) {
+    if (buf.toString("ascii", i, i + 4) !== "ispe") continue;
+    const size = boundedSize(buf.readUInt32BE(i + 8), buf.readUInt32BE(i + 12));
+    if (size) return size;
+  }
+  return null;
+}
+
+function imageDimensions(src, ctx) {
+  const file = imageFilePath(src, ctx);
+  if (!file) return null;
+  const buf = readHead(file);
+  if (!buf) return null;
+  return pngSize(buf) || gifSize(buf) || webpSize(buf) || jpegSize(buf) || avifSize(buf);
+}
+
 function imageTag(image, ctx) {
   const src = imageSrc(image.url, ctx);
   if (!src) return "";
@@ -138,7 +260,13 @@ function imageTag(image, ctx) {
     : place === "frame" ? "frame"
     : place === "stack" ? "stack"
     : "";
-  return "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + escapeHtml(src) + '" alt="' + escapeHtml(image.text) + '">';
+  const size = imageSizeAttrs(src, ctx);
+  return "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + escapeHtml(src) + '" alt="' + escapeHtml(image.text) + '"' + size + ">";
+}
+
+function imageSizeAttrs(src, ctx) {
+  const dim = imageDimensions(src, ctx);
+  return dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : "";
 }
 
 function renderInline(src, ctx) {
@@ -340,9 +468,9 @@ function shareImageIsPlaced(bodyHtml, image) {
     || bodyHtml.includes('<figure class="frame"><img src="' + src + '"');
 }
 
-function renderPostPage(post, bodyHtml, noteHtml) {
+function renderPostPage(post, bodyHtml, noteHtml, ctx) {
   const figure = post.image && !shareImageIsPlaced(bodyHtml, post.image)
-    ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"></figure>\n'
+    ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"' + imageSizeAttrs(post.image, ctx) + "></figure>\n"
     : "";
   const proseClass = bodyHtml.includes('<img class="behind"') ? "prose voice-author has-behind" : "prose voice-author";
   const note = noteHtml ? "\n" + noteHtml : "";
@@ -352,13 +480,14 @@ function renderPostPage(post, bodyHtml, noteHtml) {
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>" + escapeHtml(post.title) + " — AJ Ferguson</title>\n"
-    + '<meta name="description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta name="description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta name="referrer" content="no-referrer">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
     + '<meta property="og:title" content="' + escapeHtml(post.title) + '">\n'
-    + '<meta property="og:description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta property="og:description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta property="og:type" content="article">\n'
     + '<meta property="og:url" content="' + escapeHtml(pageUrl) + '">\n'
     + '<meta property="og:image" content="' + escapeHtml(ogImage) + '">\n'
@@ -366,8 +495,8 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
-    + '<nav id="site-nav"><ul>\n'
-    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
+    + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
+    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
     + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
     + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
     + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
@@ -391,9 +520,11 @@ function renderIndex(posts) {
   const articles = posts.map((post) => {
     const id = seen.has(post.date) ? "" : " id=\"day-" + post.date + "\"";
     seen.add(post.date);
+    const subtitle = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
+    const sub = subtitle ? '<p class="sub">' + escapeHtml(subtitle) + "</p>\n" : "";
     return '<article class="entry"' + id + ">\n"
       + '<h2><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + "</a></h2>\n"
-      + '<p class="sub">' + escapeHtml(post.subtitle) + "</p>\n"
+      + sub
       + '<time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time>\n"
       + "</article>";
   }).join("\n");
@@ -404,6 +535,7 @@ function renderIndex(posts) {
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
     + '<meta name="referrer" content="no-referrer">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
     + '<meta property="og:title" content="Now — AJ Ferguson">\n'
@@ -415,8 +547,8 @@ function renderIndex(posts) {
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
-    + '<nav id="site-nav"><ul>\n'
-    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
+    + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
+    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
     + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
     + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
     + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
@@ -450,7 +582,7 @@ function renderFeed(posts) {
       + '    <link href="' + escapeHtml(abs) + '"/>\n'
       + "    <id>" + escapeHtml(abs) + "</id>\n"
       + "    <updated>" + post.date + "T00:00:00Z</updated>\n"
-      + "    <summary>" + escapeHtml(post.subtitle) + "</summary>\n"
+      + "    <summary>" + escapeHtml(publicDescription(post)) + "</summary>\n"
       + "  </entry>";
   }).join("\n");
   return '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -524,7 +656,7 @@ function loadGenerated(root, manualUrls) {
     const url = "/now/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
     if (manualUrls.has(url)) throw new Error(url + " is hand-written; remove its index.md");
     const postDir = path.join(root, "now", path.dirname(rel));
-    const ctx = { dir: postDir, url: url };
+    const ctx = { dir: postDir, url: url, root: root };
     const split = splitFrontMatter(fs.readFileSync(path.join(root, "now", rel), "utf8"));
     const data = split.data;
     if (typeof data.title !== "string" || !data.title.trim()) throw new Error(url + " needs a title");
@@ -551,7 +683,7 @@ function loadGenerated(root, manualUrls) {
     posts.push({
       record: record,
       html: "now" + url.slice(4) + "index.html",
-      page: renderPostPage(record, renderMarkdown(split.body, ctx), note ? renderNote(note, ctx) : "")
+      page: renderPostPage(record, renderMarkdown(split.body, ctx), note ? renderNote(note, ctx) : "", ctx)
     });
   }
   return { posts: posts, files: found };
