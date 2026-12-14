@@ -229,10 +229,20 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(feed, /https:\/\/aj-ferguson\.com\/now\/2026\/12\/08\/house-rules\//);
   assert.doesNotMatch(feed, /<email>/);
   assert.equal(feed, againFeed(root));
+  assert.doesNotMatch(page, /class="soon"/);
+  assert.match(page, /<p class="end"><a href="\/now\/">Back to Now<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(page, /favicon\.svg/);
+  const map = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/now\/<\/loc>/);
+  assert.match(map, /painted-door/);
+  assert.match(map, /house-rules/);
+  assert.doesNotMatch(map, /admin/);
 
   const files = [
     "posts.json",
     "feed.xml",
+    "sitemap.xml",
     "now/index.html",
     "now/2026/12/09/painted-door/index.html"
   ];
@@ -384,8 +394,11 @@ A sentence under the picture.
   const stackAt = css.indexOf(".prose img.stack");
   assert.ok(stackAt >= 0);
   const stackRule = css.slice(stackAt, css.indexOf("}", stackAt) + 1);
-  assert.match(stackRule, /width:\s*100%/);
+  assert.match(stackRule, /(?:^|[^-])width:\s*auto/);
+  assert.match(stackRule, /max-width:\s*100%/);
+  assert.match(stackRule, /margin:\s*0 auto/);
   assert.match(stackRule, /height:\s*auto/);
+  assert.doesNotMatch(stackRule, /(?:^|[^-])width:\s*100%/);
   assert.doesNotMatch(stackRule, /object-fit|aspect-ratio|float:\s*(?:left|right)|border:/);
   const figureAt = css.indexOf(".figure img");
   const figureRule = css.slice(figureAt, css.indexOf("}", figureAt) + 1);
@@ -565,7 +578,7 @@ test("the admin page is self-hosted and the public pages keep the strict policy"
   assert.match(config, /type: date/);
   assert.match(config, /name: agent_note/);
   assert.match(config, /\{\{year\}\}\/\{\{month\}\}\/\{\{day\}\}\/\{\{slug\}\}\/index/);
-  for (const rel of ["index.html", "now/index.html", "now/2026/12/08/house-rules/index.html"]) {
+  for (const rel of ["index.html", "404.html", "now/index.html", "now/2026/12/08/house-rules/index.html"]) {
     const html = fs.readFileSync(path.join(repo, rel), "utf8");
     assert.match(html, new RegExp(PUBLIC_CSP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), rel);
     assert.doesNotMatch(html, /api\.github\.com|unpkg|jsdelivr/, rel);
