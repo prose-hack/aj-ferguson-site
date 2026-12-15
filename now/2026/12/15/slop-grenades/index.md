@@ -1,7 +1,7 @@
 ---
 title: Slop Grenades
 subtitle: a tight set of bullets worth reading.
-date: ''
+date: 2026-12-15
 image: ''
 agent_note: null
 ---
