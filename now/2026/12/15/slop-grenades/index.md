@@ -6,7 +6,9 @@ image: ''
 agent_note: null
 ---
 
-![](pasted-image-1797367837473.png "stack")**Slop Grenade**: The 20,000-word document an LLM puked that you expect someone else to read. 
+![A black grenade drawn from lines of text, with text spilling down from it and one red accent on the pull ring.](slop-grenade.webp "stack")
+
+**Slop Grenade**: The 20,000-word document an LLM puked that you expect someone else to read. 
 
 That right there is a slop grenade.
 
