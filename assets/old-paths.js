@@ -46,7 +46,7 @@
   function go(to) { window.location.replace(to); }
 
   // The Por la Noche PDF, at its old upload addresses.
-  if (/^\/wp-content\/uploads\/.*por[-_]la[-_]noche.*\.pdf$/i.test(lower)) return go("/publications/por-la-noche.pdf");
+  if (/^\/wp-content\/uploads\/.*por[-_]la[-_]noche.*\.pdf$/i.test(lower)) return go("/publications/pdf/por-la-noche.pdf");
   // The old CV file.
   if (/^\/wp-content\/uploads\/.*curriculum[-_]vitae.*\.pdf$/i.test(lower)) return go("/");
 

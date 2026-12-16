@@ -26,7 +26,7 @@ There’s so much going on in this story, I find something different and new eac
 
 The ballgame, which occurred on October 3rd, 1951 serves as ‘the event,’ which informs the rest of the novel, affects a number of characters, and provides an often invisible point of connection. I could say more. I could be much more specific and accurate with details, but I’m not going to be. This reductive, thumbnail sketch of the story’s concept is more interesting than the rest of the novel’s characters and events.
 
-Luckily, you can [purchase](http://www.amazon.com/Pafko-at-Wall-A-Novella/dp/0743230000) this chapter as it first appeared, as a stand-alone novella titled, “Pafko at the Wall.” First published in Harper’s Magazine, the story can be gotten on the cheap as an e-book or hardcover.
+Luckily, you can [purchase](https://www.amazon.com/Pafko-at-Wall-A-Novella/dp/0743230000)) this chapter as it first appeared, as a stand-alone novella titled, “Pafko at the Wall.” First published in Harper’s Magazine, the story can be gotten on the cheap as an e-book or hardcover.
 
 I have no idea if DeLillo was working on Underworld before “Pafko at the Wall” was published or if he was prompted to do so by the success of the novella. My gut feeling is the latter of the two is what occurred, but I haven’t seriously researched the subject. What I do know is this: I consider the chapter/novella to be an amazing pieces of fiction, one to be sought out and consumed.
 

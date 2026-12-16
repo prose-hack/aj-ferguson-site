@@ -18,7 +18,7 @@ Summer provides me with time to write. Once the semester ends, I go into overdri
 
 That didn’t happen for a full month.
 
-Sherman Alexei [counsels writers](http://www.writersdigest.com/editor-blogs/there-are-no-rules/sherman-alexies-top-10-pieces-of-advice-for-writers): “Every word on your blog is a word not in your book.” For the most part, I’ve taken that sentiment to heart. But I enjoy the challenge of coming up with concise posts about the craft of writing fiction, compelling literature worth reading, or a combination of the two. While posting regularly remains a goal, I’ve come to understand why many successful writers are so stingy with their time.
+Sherman Alexei [counsels writers](https://web.archive.org/web/20180228005924/http://www.writersdigest.com/editor-blogs/there-are-no-rules/sherman-alexies-top-10-pieces-of-advice-for-writers)): “Every word on your blog is a word not in your book.” For the most part, I’ve taken that sentiment to heart. But I enjoy the challenge of coming up with concise posts about the craft of writing fiction, compelling literature worth reading, or a combination of the two. While posting regularly remains a goal, I’ve come to understand why many successful writers are so stingy with their time.
 
 This is a recent development for me. But, the more time I set aside to write, the more I become aware of how minutes and hours spin away. And I’ve become a selfish bastard when it comes to time. This summer, I secured a quiet room for writing. As the room has no internet access, the only other potential distraction is my cell phone. I go to the room, and I write or read. While I’m happy to report I’m getting a more done, my work tempo still could use some fine-tuning. (Making it sustainable would be nice too.) Still, the time flies.
 
@@ -26,7 +26,7 @@ Time – always seems to be the enemy.
 
 An example: I begin writing with five hours on the clock then look up stunned to find only thirty minutes remains. Invariably, I feel as though I’ve just hit my stride. Likely, some of this learning how to write more efficiently, but maybe not; maybe, I’ll always be glaring at the clock. Regardless, this feeling of time slipping away reminds me of a cranky, old Harlan Ellison.
 
-On [Letters of Note](http://www.lettersofnote.com), I was amused to read Harlan Ellison’s [crotchety response](http://www.lettersofnote.com/2010/02/i-cannot-conceal-my-annoyance.html) to a member of his fan club. Ellison is a complete prick to this young fan and begins the letter by saying:
+On [Letters of Note](https://news.lettersofnote.com), I was amused to read Harlan Ellison’s [crotchety response](https://web.archive.org/web/20191113124354/http://www.lettersofnote.com/2010/02/i-cannot-conceal-my-annoyance.html)) to a member of his fan club. Ellison is a complete prick to this young fan and begins the letter by saying:
 
 “All a writer has is time and a portion of talent. Answering queries from readers eats away at the former, thus disallowing full use of the latter.”
 
@@ -36,9 +36,9 @@ The talent I bring to the table is not something I can control, but I need every
 
 But, returning to the topic of responding to fans, I found two other responses on that same website related to this topic that I found interesting. (Fair warning, there are loads of terrific letters there, and you can easily burn four of five hours browsing them when you should be writing.)
 
-Apparently, Robert Heinlein had a [multiple-choice form letter](http://www.lettersofnote.com/2009/12/just-personal-enough.html) he used to respond to inquisitive fans. It’s worth a read as the the choices are hilarious.
+Apparently, Robert Heinlein had a [multiple-choice form letter](https://web.archive.org/web/20200118122130/http://www.lettersofnote.com:80/2009/12/just-personal-enough.html)) he used to respond to inquisitive fans. It’s worth a read as the the choices are hilarious.
 
-On the other end of the spectrum, there’s this [in-depth response](http://www.lettersofnote.com/2010/01/your-pal-john-k.html) from cartoonist, John Kricfalusi, who not only wrote a long letter full of encouragement and advice but even sent back some reading material!
+On the other end of the spectrum, there’s this [in-depth response](https://web.archive.org/web/20200227183745/http://www.lettersofnote.com:80/2010/01/your-pal-john-k.html)) from cartoonist, John Kricfalusi, who not only wrote a long letter full of encouragement and advice but even sent back some reading material!
 
 Anyway, I’m headed out to write. While I have more to say here and the exercise of posting is helpful in a number of ways – I’m not sure I posess the time to commit to it.
 

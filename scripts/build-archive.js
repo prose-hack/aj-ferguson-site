@@ -107,8 +107,8 @@ function fixHref(url, maps, report) {
   const sp = sitePath(url);
   if (!sp) return url;
   if (/^\/wp-content\/uploads\/.*Por[_-]la[_-]Noche.*\.pdf$/i.test(sp.path)) {
-    report.push(url + " -> /publications/por-la-noche.pdf");
-    return "/publications/por-la-noche.pdf";
+    report.push(url + " -> /publications/pdf/por-la-noche.pdf");
+    return "/publications/pdf/por-la-noche.pdf";
   }
   if (sp.query && /^\?p=\d+$/.test(sp.query)) {
     const t = maps.shortTo.get(sp.query.slice(3));
