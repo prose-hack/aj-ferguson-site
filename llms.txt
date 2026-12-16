@@ -60,4 +60,5 @@
 ## Optional
 
 - [Feed](https://aj-ferguson.com/feed.xml): Now notes as Atom.
+- [Full text](https://aj-ferguson.com/llms-full.txt): The text of the pages, in Markdown, in one file.
 - [Sitemap](https://aj-ferguson.com/sitemap.xml): Every page, for search engines.

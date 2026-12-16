@@ -1,0 +1,979 @@
+# AJ Ferguson
+
+> Personal site of AJ Ferguson: notes, published pieces, and projects. This file holds the text of the pages, for agents. The map of the site is at https://aj-ferguson.com/llms.txt.
+
+## Home
+
+https://aj-ferguson.com/
+
+Knowledge, made ready for people and AI
+
+## Now
+
+### Slop Grenades
+
+https://aj-ferguson.com/now/2026/12/15/slop-grenades/ · 2026-12-15
+
+15 December 2026
+
+![A black grenade drawn from lines of text, with text spilling down from it and one red accent on the pull ring.](/now/2026/12/15/slop-grenades/slop-grenade.webp)
+
+**Slop Grenade**: The 20,000-word document an LLM puked that you expect someone else to read.
+
+That right there is a slop grenade.
+
+Increasingly, these are considered poor form. Slop grenades connote a lack of effort or diligence. Folks get steamed: "You didn't write that glob, and I ain't reading it."
+
+I'm not going to read it either but find slop grenades useful.
+
+Because a machine is going to _consume every word_ of that slop and output a tight set of bullets worthy of human eyes. (ajf)
+
+### Tunneling Sideways
+
+https://aj-ferguson.com/now/2026/12/09/tunneling-sideways/ · 2026-12-09
+
+9 December 2026
+
+![A torn note on a ceiling of nodes, linking person, place, and routine](/now/2026/12/09/tunneling-sideways/pasted-image-1796848631569.webp)
+
+Grinding through digital twins and knowledge graphs. Each node and edge spoken into existence on my ceiling. I stay focused till the food arrives. Then I'm back reviewing what they delivered. Check the routines, recipes and reminders my little crew have served up. Then I notice it again. The steering. (ajf)
+
+"_It sits right next to something I said on December 8, out loud, half to myself. It's scary that companies are starting to train behavior models that will respond to me in some engineered way. Models that learn what I like to hear and steer me with it. I gave Glitch permission, back in November, to gently steer when usage matters, as long as it says so plainly once and never nags or works on me. I wrote that line. I meant it as a fence._" [glitch]
+
+When they kick down your front door, how you gonna come? (js)
+
+"_But here's me, in bed, signing off on jobs that ran before I knew. Here's me liking it when the agents weave Camus into their replies, because it feels like being understood. I can't always tell the difference between being understood and being handled. I'm not sure the agents can either. That's not a complaint. That's just where the rock is today._"[glitch]
+
+A boulder, I said...it's a boulder.(ajf)
+
+### House Rules
+
+https://aj-ferguson.com/now/2026/12/08/house-rules/ · 2026-12-08
+
+8 December 2026
+
+Agent note
+
+House Rules
+
+- I write the posts. Every word of the body is mine.
+
+- AI proofreads for grammar and spelling only. It doesn't rewrite my thinking or add ideas.
+
+- Anything an agent wrote is credited to that agent, right where it appears.
+
+- Posts are short, about 500 words at most, and often unfinished: a partial picture, a rough map of what I'm thinking through.
+
+Summarized by Face, my AI agent, from rules I dictated.
+
+## Publications
+
+https://aj-ferguson.com/publications/
+
+- Por La Noche. C4: The Chamber Four Lit Mag, Issue 3, 2012. https://aj-ferguson.com/publications/pdf/por-la-noche.pdf
+- Mission Hunter: An Interview with Hunter S. Thompson. Pulp Magazine, 1996.
+- Tactics for Teaching (Almost) Paperless Writing. The Chronicle of Higher Education, 2011. https://chronicle.com/article/Tactics-for-Teaching-Almost/127390/
+- Stripping "Lolita" & Hurling the Bones. The MFA at FAU, 2012. https://mfaatfau.blogspot.com/2012/03/stripping-lolita-hurling-bones-by-aj.html
+- Patterns in the Noise. The MFA at FAU, 2013. https://mfaatfau.blogspot.com/2013/02/patterns-in-noise.html
+
+## Archive (old blog, 2008 to 2016, kept as written)
+
+### Flannery O’Connor – “Good Country People”
+
+https://aj-ferguson.com/2008/11/flannery-oconnor-good-country-people/ · 2008-11-02
+
+Archived from 2008 · originally published November 2, 2008
+
+I have been reading Flannery O’Connor, which seldom fails to please me as a reader. As a writer, I’m usually slack jawed at the amount of control she maintains throughout her work. For example, I consider both “[A Good Man is Hard to Find](https://web.archive.org/web/20150817050815/http://pegasus.cc.ucf.edu:80/~surette/goodman.html))” and “[Good Country People](https://web.archive.org/web/20091018190513/http://geocities.com/cyber_explorer99/oconnorgoodcountry.html))” to be nearly flawless short stories. They remain prime examples of the wide range of thoughts and emotions a writer can produce in a reader within a limited textual space.
+
+One of the ways O’Connor accomplishes this is by maintaining a constant undercurrent of tension throughout each piece. Take the dynamics of the family in “Good Man,” where the reader is presented with a strange yet familiar narrative of a road trip with grandma in tow. The family is of course awful, which makes their familiarity all that much more uncomfortable. If the reader is not somewhat sickened and intrigued by seemingly mundane journey to Florida, they will not be ready for the final encounter with The Misfit. The final encounter would seem contrived if you read it as the ending to most stories. Instead, the reader grits their teeth as each member of that annoying tribe is led away. When I read “Good Man” as a writer, it is the “mundane tension” that I marvel at, the masterful way O’Connor manages to get me from the living room to the wrong road without losing my attention.
+
+This same tension is present and used to effect in “Good Country People.” The reader, once again, is presented with a straightforward setting, which is inhabited what could be written as rather boring characters. However, there is something strange and compelling about the relationship between the three women, and it keeps the reader’s appetite wet until the bible salesman arrives. The resulting tryst with Hulga, and her betrayal is effective because of the tension which builds up to her abandonment. As a reader, I find myself relieved that she is abandoned. If you know this writer’s work, you probably feel relieved for Hulga as well. She comes away faring much better than most of O’Connor’s characters who are usually killed off on the last page or die muttering to themselves in some kind of destitute state. The fellow she is with could have done much worse than run off with her leg and her dignity. OK, that’s arguable, but that’s exactly why the story works. Joy/Hulga, the superior know-it-all, is left blind and temporarily helpless in a hay loft. What’s worse, she’s been left there to meditate upon sure knowledge that she’s been blind all along. The reader has no idea what Hulga will do with the rest of her life or how she will deal with the questions of Mrs. Freeman and Mrs. Hopewell.
+
+When I finish an O’Connor story, I often feel relief to have a second chance at life. Often, she holds the reader gently for the first 2/3rds of the story before beginning to apply pressure that grows excruciating near the end. The dénouement seldom grants the reader anything more than a few moments to gather their bearings in regards to their own reaction to the dark irony that has just occurred on the page before the story ends. In other words, I often feel the end of her narratives have an abruptness to them but it is not awkward or unwarranted.
+
+### The Iliad – as Translated by Lombardo
+
+https://aj-ferguson.com/2008/12/the-iliad-as-translated-by-lombardo/ · 2008-12-30
+
+Archived from 2008 · originally published December 30, 2008
+
+I was in the midst of reading Robert Fitzgerald’s interpretation of _The Iliad_ when I abandoned it to read Stanley Lombardo’s work instead. Before setting out to read the poem, I wanted to make sure I was in good hands. So, I poked around on the internet and found an numerous opinions on the published efforts available. One author recommended a blank verse translation, but I was unable to obtain a copy. So, I waded into Fitzgerald’s attempt.
+
+Recently, I’ve been studying Borges and learned the hazards of reading lousy interpretations. For the most part, I like Fitzgerald’s work; however, his use of the ancient Greek names threw me off at times. The true test of an interpretation, at least of something this ancient, is the interpreter’s ability to capture the feeling of the piece. I’m sure there are plenty of people who would take issue with that statement. But, I’m neither a Greek scholar or classical specialist. I’m a creative dilettante living in the 21st century. When I read _The Iliad_, I want to come as close to what it felt like to sit in a great feasting hall: eating great amounts of roasted meat, blasted on wine, listening to a master orator. This is no time for dictionaries and Google every other line; instead, I should be able to hear the groans of the wounded and the stoic tramping of doomed legions.
+
+Yeah, I know it sounds melodramatic. But you try marching into a wall of spears without a solid warrior code that is married to a complex belief in divine kings. For today’s reader, space flight is a little over a generation removed from being a novelty ; indeed, DNA has been mapped, and telescopes strain to look backwards through time to glimpse the very origin of our universe. Post colonialism, gender studies and deconstructionist theories all clamor to complicate and challenge any reader with the slightest awareness of theory and history. Sometimes these theories seem to exist merely to urinate on the parade. I thought that reading this epic poem from such a vantage point and not revel in the irony would be more difficult than suspending disbelief. However, this wasn’t a problem as the story is so completely alien to everything I know while making grand gestures to thousands of stories that I’m familiar with via cultural osmosis. Within the Iliad there is a multitude of narrative echoes that resonate within me, yet I’m unable to provide an exact reason why.
+
+Anyway, after a few hundred pages of Fitzgerald I found a copy of Stanley Lombardo’s translation sitting around. I found there to be a bone jarring difference between the two. The person who elects themselves to be a neo bard has quite a task: to make the verses sing without losing the silhouette of the archetypes that inhabit it. For example, below are the first 8 lines out of both translations:
+
+“Anger be now your song, immortal one,
+
+akhilleus’ anger, doomed and ruinous,
+
+that caused the Akhaians loss on bitter loss
+
+and crowded brave souls into the undergloom,
+
+leaving so many dead men—carrion
+
+for dogs and birds; and the will of Zeus was done.
+
+begin it when the first two men contending
+
+broke with one another—” (Fitzgerald 1)
+
+“Rage:
+
+Sing, Goddess, Achilles’ rage,
+
+Black and murderous, that cost the Greeks
+
+Incalcuable pain, pitched countless souls
+
+Of Heroes into Hades’ dark,
+
+And left their bodies to rot as feasts
+
+For dogs and birds, as Zeus’s will was done.
+
+Begin with the clash between Agamemnon—
+
+The Greek warlord—and godlike Achilles.” (Lombardo 1)
+
+Lombardo does not concern himself with the formal cadence or elevated diction of this epic. Instead, his primary concern is how the narrative will sound as an oral presentation. To this end, he keeps a contemporary audience in mind. I think this is the primary reason that Lombardo’s version holds more appeal because he takes risks with the language other scholars seem to avoid. One of these risks is in his use of common language or slang as dialogue. Sometimes, he will have a hero turn to his men, and say things that sound like lines from _The Longest day_, or some other WWII era film. Lombardo makes a deliberate choice to use language in this manner, and for the most part it’s effective. Although I have to admit, I found myself wincing several times when a Greek warlord’s voice would end up sounding like James Cagney or Jimmy Stewart. Regardless, I read Lombardo’s version straight through, and will be returning Fitzgerald’s efforts to the library unmolested.
+
+Still, I feel as though I’ve somehow cheated: on scholarly footnotes and examination of critical response. After all, this epic poem is one of _the_ central precursors to western, narrative tradition. So, at some point I’ll take the time to read another translation. In the meantime, I have _The Iliad_ under my belt. To my surprise, the journey was not a chore.
+
+### Colson Whitehead – The Intuitionist
+
+https://aj-ferguson.com/2009/02/colson-whitehead-the-intuitionist/ · 2009-02-22
+
+Archived from 2009 · originally published February 22, 2009
+
+There are many things to like about Colson Whitehead’s novel _The Intuitionist._ But, it is a strange book to approach as a reader and suspend prejudgment long enough to like it. I mean imagine you get the five minute elevator pitch (yes- that pun is unfortunate) for this book: “Well, it’s about the city’s first, black, female, elevator inspector. She becomes caught up in a web of intrigue surrounding theoretical note books that concern the design of a paradigm-changing elevator.” I know that’s not something that gets me fired up. However, this is a successful novel. As a writer, I came away thinking about the reasons something so weird worked so well. Whitehead employs two tactics that complemented his overall narrative strategy: a reticence to provide info dumps until they inform the story and a lack of specificity of regarding time and place. While one of the novel’s primary concerns is race, the slippery terms and complicated tensions that surround the topic fill this book, Whitehead manages to make this theme something significant and noticeable without detracting from the plot, and he does so without ever really telling the reader where the story takes place. Yes, I hear you screaming it is clearly New York City, but we will deal with that a couple of paragraphs below.
+
+The novel takes a great risk in its very premise that elevator inspectors and elevator manufacturers are central to the very existence of a city. Once the reader has committed themselves to this premise there is not much more to say about it until the reader has something invested in the success of the protagonist’s quest. So, I think Whitehead was smart to withhold essential information regarding the political and philosophical underpinnings of the world he creates until it is significant to the story. This might sound like common sense to some folks, but I have seen this poorly handled in many novels. Many times, the reader is beaten over the head with all kinds of detailed artifice that is explained and enumerated in a bid to create a realistic world. This can occur in any kind of fiction where there are all manner of things occurring that the reader might need explanations: science fiction, fantasy, historical fiction, etc. It is Whitehead’s decision to hold back on the details until it develops his characters that makes the information work harder. For example, I enjoyed reading a scene where the protagonist is asked a number of esoteric questions regarding the history, function, and design of elevators. It was enjoyable because I was cheering for the protagonist at this point in the novel; her mastery of the information and her ability to pass the test are important because I care that she passes it. The fact that I am becoming more invested in the politics of competing theoretical ideas of elevator inspection is secondary (for me as a reader) to what is at stake for the protagonist. In the end the “test scene” works on four levels: it develops the character of the protagonist, it causes the reader to become invested in Whitehead’s alternate universe, it shows the nature of the racism the protagonist is dealing with, and simultaneously reveals one of her major flaws. In short, by being careful with what he tells the reader and why, Whitehead gets more effect for his effort.
+
+Whitehead’s decision to not anchor this alternate metropolis in a well defined time or place is interesting. The reader is told very little about where they are: a city, which is obviously New York if you look for the landmarks. However, the city is not explicitly named while others are. Also, there is a decidedly high amount of racial tension as well as reference to black characters being referred to as “colored,” which makes one feel as though they are reading about a narrative that occurs approximately somewhere in the 1960s. Other historical landmarks, such as pictures of civil rights leaders, are dropped in subtle ways. Thematically, I read this as a commentary on the atemporality of the topic of race. But, it also works to give the story a certain tone. The narrative itself is not told in a strictly linear fashion, Whitehead will often provide scenes that have only tangential meaning to the main narrative arc, so the reader’s uncertainty regarding exactly where they are located is something that is maintained to effect throughout the novel. However, the story is replete with so many concrete details, as well as allusions to the thrillers and detective stories, that the reader is able to situate themselves with this strange city and come along for the ride. That is the key. If you are willing to place yourself in the good hands of Mr. Whitehead, he will take you on an insightful journey to somewhere that is as familiar as it is strange. And you are in good hands. Just relax, take a few things as they are presented, and this novel will be worth your time.
+
+### Cormac McCarthy – Blood Meridian or the Evening Redness in the West
+
+https://aj-ferguson.com/2009/02/cormac-mccarthy-blood-meridian-or-the-evening-redness-in-the-west/ · 2009-02-25
+
+Archived from 2009 · originally published February 25, 2009
+
+There are books that strike you and then are books that run you through; books that walk the narrative right into your guts – inch by inch – as though it were a lance. Such work leaves me quieted for a few days, pondering what to make of it. Immediately after reading this novel, I was not quite sure what I wanted to say. Off the cuff, I came to the conclusion that that _Blood Meridian_ establishes Cormac McCarthy as a living American master; that said, I do not wish to waste time by gushing over this novel’s finer qualities in a general fashion. Instead, I am interested in some of the specific stylistic moves the author made that managed to rattle my back teeth. One such move is to frame depictions of deadpan violence with a narrative voice that sounds both ancient and elevated.
+
+First off, the book just feels old. Though set in the American west, this novel subverts most of the expectations of the genre using tactics that keep the reader off balance while providing specifics that anchor the story in the nineteenth century frontier. This is accomplished before you have read word one of the body text as McCarthy sets up the aura of classic saga by using chapter headings. For example, the headings for chapter five read: “Adrift on the Bolson de Mapimi – Sproule – Tree of dead Babies – Scenes From the Massacre – Sopilotes…” (55). Setting the headers up in this fashion is effective because the reader is tuned in to read a story with epic characteristics. Fragments like “Adrift on the Bolson de Mapimi” Simultaneously invoke the The Odyssey and Moby Dick. However, when I read “Tree of dead Babies,” I have no literary reference point for the image. It is an unexpected and grotesque landmark in a text replete with grotesqueries that become exponentially more extreme as the novel unfolds. The violence depicted in Meridian is unrelenting but far from gratuitous as the author continues to raise the stakes, through plot and theme. The result is a reader that is invested in the journey, possibly wondering if they will ever become as inured to the death and the depravity as the characters seem to be. McCarthy does a first-rate job of depicting the Glanton Gang’s decent into barbarism. The gang starts out as a group of outlaws and killers who are working as an instrument of the Mexican government and end up a roving band of murderers who kill indiscriminately. The narrative arc itself becomes a topic of conversation as some readers might see the group as unrestrained and immoral from the outset; at their “best”, the gang is collecting bounties on scalps collected from men, women and children. However, I would argue the gang certainly crosses moral boundaries, only to redraw then cross them again; this is, for me, clearly an exploration of warfare and the ‘rules’ one abides by. After all, they starts out working under a rough code of conduct, then let the facade fall away at the banquet. But by the time the gang takes over the ferry, they have shed any trappings of outward misdirection that they are anything more than killers and thieves.
+
+To be sure, the core of the action in this novel is straight forward brutality, but the violence is framed with poetic exposition, philosophical soliloquies, and unexpected tangents that consistently keeps the feel of this narrative in flux between the American frontier, the plain outside the walls of Troy, or some yet unexplored level of the inferno:
+
+With the darkness one soul rose wondrously from among the new slain dead and stole away in the moonlight. The ground where he’d lain was soaked with blood and with urine from the voided bladders of the animals and he went forth stained and stinking like some reeking issue of the incarnate dam of war herself (55).
+
+Zane Gray or Louis Lamour this most certainly is not. In maintaining this narrative voice throughout a novel about the nineteenth century frontier, McCarthy responds to the mythology of Davy Crockett and the grand narrative of manifest destiny that is tossed off as a quaint, abstract idea in middle school history courses from sea to shining sea. I would not presume to know McCarthy’s intent in writing about the scalp trade of the Mexican Texas border, a particularly bloody location, physically and historically in the history of both America and Mexico; but, I cannot help but read this novel as an extended metaphor for western expansion. However, instead of being didactic, the novel floats along using the cloud of myth; it is the same myth that helps to place these tottering instruments of genocide alongside Agamemnon or Priam’s rank and file. Maintaining the elevated voice is a feat in itself, but it is most effective because it is partnered with the laconic dialogue and straight-ahead violence that characterizes the western. And the bulk of the dialogue, with the exception of Judge Holden, is the kind of stoic, deadpan phrases one expects. The skill with which McCarthy displays in shifting between detailed description and immediate action makes the novel a lush experience.
+
+After reading The Road, [I was impressed](https://web.archive.org/web/20111218110033/http://apathyfuse.com/2009/05/road-by-cormac-mccarthy-post.html)) with McCarthy’s style, but _Blood Meridian_ left me in awe of this author’s ability to articulate a larger narrative. I feel like I have a lot to learn from this novel, and I look forward to dipping into it in the future.
+
+### One Man’s Reason is Another Man’s Lame Excuse
+
+https://aj-ferguson.com/2009/02/one-mans-reason-is-another-mans-lame-excuse/ · 2009-02-19
+
+Archived from 2009 · originally published February 19, 2009
+
+So, I know that I have not been keeping up with this here blog. Mostly that is because I am in the middle of writing a book, but I can’t say that excuse holds much water with me. After all, I will often recharge my mental batteries by surfing the net or mindlessly browsing Facebook. I could have been using that time to read something else or reflect on what I have been reading. Recently, I have resolved to opt out of the ADD techno culture that is causing the human race to rapidly devolve into giant butts with opposable thumbs; instead, opting into the use of my privileged situation and technology to think, create, and participate.
+
+While I am up on my little soap box, allow me to take myself down a peg. In a recent seminar, one of my mentors started to mock a literary review that attacked a book we were reading. Mid rant, he pointed to a comment by the reviewer, identifying it as a ‘big ass cliché.’ I must confess this observation was a humiliating epiphany for me. When writing fiction, I go out of my way to avoid hackneyed phrases, vary my syntax, and generally pay attention to language*. But when writing analytically, I tend to stay so focused on getting my point across, without sounding like a complete moron, that I will often use a line from my standard toolbox of lines – this toolbox is well populated with clichés – to get my point across and call it a day. This cannot continue. Either one writes as best they can whenever they are writing or they do not.
+
+Of course, all of that is well and good, but I have a self imposed quota that, as of late, has not been met. I am going to try to write about at least one book every two weeks. I cannot expect myself to produce brilliant, penetrating posts every time. But, I can set out to try to pay more attention to what I am saying and how it sounds no matter what the mode of writing might be. As my coursework winds down, I do not see much occasion for me to be writing academic essays in the future. Scholarly, critical work holds very little appeal to me. However, many of my favorite writers have produced some marvelous essays that cause academics to wince, wiggle, and opine; the reason that I find that work, essays produced by artists for artists, so interesting is that it often breaks the unspoken stuffy rules of academic discourse. In short – you can show your ass. I very much like the idea of writing about things on my terms, for my edification, clarification, amusement and/or pleasure. I just want to write them well.
+
+Hopefully, the more I write the closer I will come to achieving my goals. After all, those of us not graced with genius must resign ourselves to working that much harder to articulate our ideas.
+
+*Yes, I am aware that I tend to nearly always use three items in a list. Baby steps people.
+
+### Denis Johnson – Jesus’ Son
+
+https://aj-ferguson.com/2009/06/denis-johnson-jesus-son/ · 2009-06-24
+
+Archived from 2009 · originally published June 24, 2009
+
+I tend to gravitate towards all topics gritty and weird. I’m quite comfortable if that causes you to judge me; for the record, I’m not sure your tastes can be trusted either. Anyway, my idea was to read James Frey’s, _A Million Little Pieces,_ and Denis Johnson’s, _Jesus’ Son,_ back-to-back, and then compare the two. I had some vague notion it would be interesting to compare nonfiction to fiction and all that. Well, the concept turned out to be a drag for a number of reasons not worthy of mention. Suffice to say, others have flayed, crucified, and incinerated Mr. Frey with much more skill and insight than my humble efforts would ever yield.
+
+However cliché Little Pieces might be, I found it entertaining. I started to write some thoughts down and pecked out a few hundred words. Only then, I found John Dolan’s [articulate evisceration](https://exiledonline.com/a-million-pieces-of-shit/)) and thought “why bother.” My reaction to Frey was not nearly as rabid as Dolan’s, but his extended rant on what’s wrong with the book is much funnier than mine could ever be.
+
+In the twenty-first century, books about addiction and substance abuse hardly howl from the margins of society. After Burroughs, Selby, Bukowski, Thompson, and…And…realizing just how long this list could go, I’ll end with Dr. Thompson. But yes, after all that, it is hard to not squint one eye when surveying yet another book, or even a short story, about drug use.
+
+That said, you’d be hard pressed to find an anthology of contemporary short fiction that did not contain Denis Johnson’s “Emergency.” By the way, I have no statistical proof to back up this claim; if some clever jerk decides to go out and actually do the math, my position is clear. Regardless, the story is ubiquitous, yet somehow I managed to not read the entire collection it came from, _Jesus’ Son_, until this year. Johnson’s collection is all about getting high, being high and all the nutso things one does while high that seems to make good sense at the time. The book has gritty weirdness in spades. One of the central forces of style in play is that insane actions are reported in a deadpan tone as though they were perfectly normal. Of course they are not normal, but the protagonist is nearly always blasted on some kind of chemical, or recovering from one. So, because all the stories are told in first person, the ongoing psychic reality is going to be one that is insane. For example, at the end of the first story, the protagonist hallucinates a box of cotton balls screaming in pain just before a nurse administers an injection that will knock him out. With this move, Johnson lets the reader know that the protagonist is quite aware of just how sick he is. Once that self awareness has been established, the reader should understand the protagonist as someone who will deliver a story as truthfully as a substance abuser is able.
+
+Johnson’s perspective and style of narrating the insanity of addiction is unique. Quirky. He manages to find interesting images and situations that cause me to laugh while cringing. One of many challenges that writing presents me is finding fresh ways of approaching events, images, and dialogue. My early drafts, and many of my later ones, are full of interesting moments that are riddled with clichés. For me, the clichés are often clumsy placeholders. The trick is to then go back and look for a fresh(er) way to relate that moment. So, a specific reason I see Johnson as successful is that he finds new angles to look ugliness of addiction without being didactic, preachy, or cliché. Nor does he romanticize use or users. On the other hand, there really are some remarkably interesting and beautiful images evoked in this collection that are related through a prose style that has a raw, elegant quality to it. While reading this collection, I felt as though Johnson was relating his truth through fiction in a way that made the idea of a memoir irrelevant.
+
+Of course, as someone who writes fiction, I am biased. I freely admit that I think the whole idea of nonfictional narratives is one that is fatally flawed. Like, if a writer is working with their memory as some kind of [Oulipo restriction](https://web.archive.org/web/20261009045548/http://www.nous.org.uk/oulipo.html)) that involves intent, then I can dig it. But if they take themselves seriously as someone who is writing a ‘truer’ version of things, well, I can’t see that as anything besides wishful thinking.
+
+I’ve yet to read Johnson’s novel, _Tree of Smoke_. But, after finishing _Jesus’ Son_, I’d be willing to drop a couple of bucks on it.
+
+### Michel Houellebecq – Platform
+
+https://aj-ferguson.com/2009/06/michel-houellebecq-platform/ · 2009-06-18
+
+Archived from 2009 · originally published June 18, 2009
+
+Upon finishing the novel Platform, I felt as though Michel Houellebecq could have written a great book. Instead, he wrote a mediocre book containing flashes of brilliance. To be sure, he was getting at all the right issues when exploring the novel’s central theme of sexual tourism: the economic reality of the phenomenon; the culture of global capitalism; the impotence of service economies; the cultural fallout/repercussions of global, western corporatism; and the melancholic irony of failed communist states that now tacitly commodify its citizens. Yes – I could add more to that list; and to my mind, almost any serious attempt at exploring those issues would at least make a novel worth the effort to read and evaluate. If I were a postmodernist scholar, Platform would provide fertile soil for quite a few conference papers. However, I am a merely a fiction writer; one who toils at becoming better at my craft. That is the lens I read through. Therefore, I want to talk about where/why this book succeeds and fails.
+
+For me, one of the most irritating things that can occur in a novel, is for it to start out resoundingly good then take a dramatically wrong turn. In contrast, if my expectations are low then I will take such turns in stride. It is when I know that the author can do better that I get pissed off. Sadly, the first five chapters of this novel are seared into my memory as being good. In fact, they are bone jarringly good, which makes later disappointments that much harder to swallow. Houellebecq starts out delivering a first person narrative that is as honest as it is relentless; shoving the reader’s face right into ugly, contemporary issues without being didactic. The beginning of this narrative is both fearless and insightful. The reader looks at the world through the eyes of the protagonist Michel: an unapologetic sexual tourist. Houellebecq does not squander the opportunity of utilizing a self-aware, intelligent character who reflects upon issues in a disinterested fashion even as he moves through life as a kind of sexual zombie. The first three chapters gave me a lot to think about. Early on, Houellebecq has a number of voices sounding off in the debate, as he mercilessly lampoons bourgeois, European, tourists and tour-culture. The first section is darkly comic, and beautifully written. Then, out of the blue, Houellebecq begins the sixth chapter with unexplained exposition that reads as a sort of half assed third person omniscient PoV coming from Michel’s future girlfriend Valerié. The reader is given intimate details about Valerié’s early sexual experiences in a clumsy and gratuitous fashion that completely undermines the credibility the author has worked so hard to earn. This is not a minor disruption. Houellebecq switches perspective without telling the reader how or why it occurs. The author could have done any of a number of things to provide a transition for the reader: he might have created a pseudo-meta-moment where he alludes to the fact this is a book being written in retrospect before his suicide; or simply say that he later discovered the details of his future girlfriend’s childhood from her; or he could have indicated that he does not know all the facts allowing for a much more interesting and nuanced story. He does not make any of these moves. Instead, the reader is merely given the information in a herky-jerky fashion, and the first person narrative resumes.
+
+That minor hiccup would be forgivable. What is unforgivable is second part of the novel, which takes place in Paris. The forty-year-old human sinkhole that was introduced in the beginning of the story proceeds to have an inexplicable love affair with a twenty-seven-year-old woman whose primary motivations seem ripped directly from a Penthouse letter. Michel asks the exact question that the reader wants answered: “What do you see in me? I’m not particularly handsome, I’m not funny; I find it difficult to understand why anyone would find me attractive” (99). In lieu of articulating a plausible verbal response, Valerié provides fellatio with raspberry jam. Fear not. It gets worse. Valerié is conveniently a tireless sex machine: morning, noon, night; she is perpetually ready to service or be serviced by Michel. Valerié has a career, makes a great salary, and lives in a palatial apartment. After she has worked an eighteen hour day, Valerié is portrayed as always grateful for either Michel’s penetration, or the opportunity to provide him with oral sex. I’m sure that middle-aged civil servants the world over salute the author’s imagination. To add insult to an already damaged narrative, the novel also begins to follow the career of her boss Jean-Yves. The reader is forced to endure chapter after chapter of tedious exposition regarding the life of corporate executives, as they give reports, and go to business meetings. Of course, in between there are details if Michel and Valerié having sex, or the miserable minutia of Jean-Yves perfunctory marriage.–Yawn.
+
+Midway through the story, I remembered a very funny moment that had occurred early on; when Michel, sickened by clichéd, formulaic American novels, ends up burying several books on a beach in Thailand. I have to wonder if this middle passage is not some sort of parody gone terribly wrong. Is Houellebecq’s intent to be ironic, and I am just not in on the joke? Maybe there is something I am missing out on by not reading it in French. Regardless, the book never leaves first person, but the reader is expected to accept that Michel somehow has access to details of other character’s actions he could not possibly know. This book would not have worked third person, but Houellebecq could have found a more skillful way of dealing with the issue of 1st person.
+
+The clumsy handling of this twilight zone exposition is exacerbated by the lack of anything significant occurring within the story. The characters are stagnant and flat, and the plot plods along. Working as travel industry executives, it is quite obvious that Valerié and Jean-Yves are going to make a foray into sexual tourism on a global scale. Once this finally occurs, Houellebecq begins to pick up steam again, as he makes a few half-hearted allusions of sending up the scheme as a metaphor for twenty-first-century imperialism. The reader is told of violent rapes and street gangs annihilating one another while our facile trio proceed to plot their sexual/financial conquest within the heights of an office building; but that is about as far as the author goes. I found myself wondering where this writer was for the last one hundred pages.
+
+The second half of the novel partly redeems itself when Michel pitches the idea of a sexual tourism themed getaway at the town of Baracoa. Baracoa Cuba is the bay where Christopher Columbus first dropped anchor, and began to enslave, rape, and slaughter the first indigenous tribe he discovered. The significance of the launching of this fictional venture against the backdrop of that particular location, a location whose history includes both the Conquistadors and Communist Guerillas, is a brilliant postmodern moment. Finally, Houellebecq is back on track as Michel processes the ramifications of his actions even as he acts as a catalyst to bring the scheme about. At this point, the author has developed the protagonist, but to my mind he has not earned the series of events that are to follow. In short, I read the second half because the author had grabbed me by the lapels early on, and I knew what he was capable of. But, this is what I expected from cover to cover.
+
+In an interview, [Harry Crews talks about the responsibility of a writer](https://www.youtube.com/watch?v=sjTRfo-sZw8)) when they know the story has taken a wrong turn. To paraphrase: Crews says that a writer has to have the courage to destroy any forward progress made the moment one realizes that the story has taken a wrong turn. If you do not have the balls to do that then you are a sham. I think the comment is dead on. Reading the first and last sections of this novel, I cannot believe that Houellebecq did not know he had completely botched the middle. For whatever reason, he forged ahead and created a book worth reading- but barely. To me that seems a damned shame. To be so close to getting at something gritty and true, and to then just chuck it for the sake of completion is a waste. Houellebecq certainly has the potential to write a brilliant novel, a great novel,and one worth recommending; Platform is not that novel.
+
+### Figuring Out What’s in My Library and Why
+
+https://aj-ferguson.com/2009/07/figuring-out-whats-in-my-library-and-why/ · 2009-07-29
+
+Archived from 2009 · originally published July 29, 2009
+
+Though someone with a limited view of the world might call it procrastination, I have elected to begin the long process of organizing my library. This is kind of a weird project to take on right now seeing as I have a complete manuscript on my hard drive, give or take a few chapters. This manuscript needs to be completely revised: front to back. However, I see the inventory of my book collection as part of the writing process.
+
+Approximately ten years ago, I went back to school with some vague notion of trying things on for size. I enjoyed playing MMOs and had the idea of becoming a programmer. A business project I was involved in started to wind down, and I found that school was fun. Long story short, I did not have the math skills to be a programmer but did reasonably well in English courses. Soon, I discovered that the process of reading books and then writing about them was not only fun but an academic discipline. While excited about becoming an English major, I felt embarrassed by the gaps in my reading. Right away, I set about reading things that other people thought were important along with things that were fun.
+
+This has evolved into my current strategy of setting aside three books to be read: fiction, theory, and nonfiction. Out of the fiction books, I try to throw a classic in the mix every now and then. Like, I am reading Delillo’s Underworld right now and have a copy of Paradise Lost on the way. The whole theory/nonfiction thing is really a blurry line – The Federalist Papers is my next theory read, and some kind of historical account will be consumed in the name of ‘nonfiction.’ Anyway, the point is that I read things besides fiction to help provide significant details in my own work: philosophy, essays, etc.
+
+The strategy itself, as well as my expanding library, grew directly out of my experience of going back to school. While pursuing a degree, I was required to read for courses but made it a goal to be sure to read outside of class in order to catch up. Now, I am not reading to please anyone else besides myself. I like the feeling of getting through something really difficult or understanding someone’s argument. School provided me with some of the tools to become a more engaged reader, and I continue to learn how to read slower and more carefully. In addition, the more I learn about syntax and constructing stories, the more I learn from the books I now read and reread. On that point, I would say that is one of the things I am looking forward to in the indexing process. Cutting back on purchases would be smart as there are a number of things that warrant rereading and a whole slew of titles I have not yet glanced at.
+
+So yes, I have novels to write and literature to read, but not knowing what’s in my collection, or where it’s at, is really getting on my nerves. Cataloging what I have, and where it entered my life, will both allow me to chart my current progress as well as expose the massive gaps that remain. After all, there are a lot of books to read.
+
+### Margaret Atwood – The Blind Assassin
+
+https://aj-ferguson.com/2009/07/margaret-atwood-the-blind-assassin/ · 2009-07-22
+
+Archived from 2009 · originally published July 22, 2009
+
+Recently, I reread Margaret Atwood’s The Blind Assassin because I’m interested in dismantling some of her work to see what makes it tick. While Atwood clearly addresses political issues, she’s never done so at the expense of the story. For the record, I’ve read three of her novels: The Blind Assassin, The Handmaids Tale, and Oryx and Crake. So, anything and everything I talk about is based upon knowing only these books.
+
+Regarding structure, I’ve noticed that Atwood is quite consistent with two strategies: she withholds critical information about the plot, stringing the reader along for the payoff; and most chapters operate like a pseudo short story where there’s a set up, detailed exposition, finishing with an emotional punch. I hasten to say that Atwood’s writing is not formulaic, but it’s clear she often follows a similar pattern when moving the story from point A to B.
+
+Atwood often favors telling a story by utilizing the first person PoV of a character that’s obtuse and complicit, and or, passive up to the very end. For example, in _Blind Assassin_: Iris allows herself to be married off without any kind of protest, doesn’t work to subvert the marriage, states she’s unaware her sister’s being molested, is unaware her sister ‘s having an affair, etc. The story’s a retrospective of all the things Iris is blind to, pun intended. This is an interesting move because all of Atwood’s stories represent the world as a bleak and oppressive patriarchy where females lack agency. Of course, Iris does take actions, but they are vengeful, spiteful, and all of her victories are Pyrrhic. In fact, the very act of writing the book may be futile, as Iris reveals all kinds of family secrets, and it’s not clear if she makes it out of the garden alive to stash the manuscript before Myrna gets to a burn it.
+
+For the most part, I think that if I told “Joe/Jane Reader” about the kind of character Atwood uses as the protagonist up front, they’d most likely tell decline to hear the story. And who could blame them? But her method works. It works because the world Atwood’s characters operate in is as strange, and detailed as it is fascinatingly dark: she delivers descriptions of beautiful train wrecks in slow motion while withholding the worst of the wreckage and injuries until the last few chapters. By the time you realize the protagonist isn’t the hero, you’ll have been seduced into reading a relentless and intricate tragedy of a story.
+
+For me, this works every time.
+
+### Margaret Atwood – The Year of the Flood
+
+https://aj-ferguson.com/2009/07/margaret-atwood-the-year-of-the-flood/ · 2009-07-18
+
+Archived from 2009 · originally published July 18, 2009
+
+Once, in a graduate seminar, I made a comment about authors who had a political agenda but told the story first while avoiding being preachy or didactic. When pressed for the name of such an author I responded with Margaret Atwood. The professor laughed at me, rolled his eyes, and moved to another point of discussion. I have always defended Atwood as someone with a stated agenda that writes complex work until I read _The Year of the Flood_. The novel beat me about the head with environmental issues from the first page to the last. No, while this is a very good story that I devoured in the course of a day, it shamelessly pushes a rather one note agenda that I found tedious.
+
+Well then, why the hell is this such a compelling story? This book is well built and built for speed, and the story itself is action packed. However, as a writer the two things that I really noticed were Atwood’s ability to maintain tension when the reader effectively knows the outcome of the novel and her switching both the point of view as well as the tense between the novel’s two main characters.
+
+Maintaining the tension with The Flood was a neat trick because the story’s time line runs parallel to Oryx and Crake. Presuming the reader has read the author’s prior book, the standard tactic of withholding information can only work so long. At the beginning of the novel, the reader knows two of God’s Gardeners are alive, each one in a different sort of trouble: Ren is stuck inside of a quarantine area of a sex club while Toby is holed up in a day spa. Each character has their own survival concerns, neither knows the other is alive or the whereabouts of the rest of the cult. So, by flashing backwards and forwards through time, the reader grows to care about the dangerous limbo states while simultaneously wondering what happened to all the secondary characters. Atwood is brilliant in the way she feeds the reader just enough information to maintain suspense while holding out on answers until near the conclusion. The shifts in time were also handled quite well; by the time one reaches the last section of the novel, they are well informed of why these two characters are in their present states and what is at stake for them to survive and find the rest of the community.
+
+The choices Atwood made in terms of point of view worked quite well. The novel is told from two different female characters perspectives: Toby, perseverant and tough, is presented in third person limited, present tense while Brenda, passive and immature, relates her story through first person, past tense. Presenting Toby in the present tense works well because she is a no-nonsense, live-in-the-present, character. Therefore the narrative coming from Toby in this way seems organic and her perspective on things is reliable. In contrast, Ren’s story works from that particular PoV because she is rather self involved and comes across as weak when placed next to Toby. In fact, Ren is a pretty tough cookie, and to be fair almost any character will look weak next to Toby.
+
+The point of view shifts were not jarring. They occur closer and closer together as the novel reaches its climax. The shifts themselves form a kind of structure where the novel’s sections often start with a fragment of ‘present’ post apocalyptic tension, Brenda is running out of food and Toby is being terrorized by the Pigoons, and then look backward in time to give you the story of God’s Gardener’s and the corporate wasteland they survive in.
+
+While I enjoyed _The Flood_, I would call it a post apocalyptic page turner. Like, I get it. I understand the worldview: human beings suck, we are destroying the planet, and we live in a patriarchy where every woman is mere seconds from being raped/and or oppressed in some way shape or form. Atwood sees a future so bleak that the reader is cheering on a mega plague. There is not much else to say about this narrative besides it’s a war cry for the environment and rails against the evils of corporate capitalism. The world evoked is a kind of high technology dark ages where the last best of hope of humans is that they eradicate themselves before they destroy the planet. Margaret Atwood has amazing talent with the written word. Aside from the awful hymns (I thought they were written poorly with intent until I saw one could purchase a CD of them) the book is well written throughout. Also, there are shifts in language that occur that are really quite remarkable. Atwood has an enviable understanding of when to linger on a description, when to move on, and what kind of sentence will accomplish each task best.
+
+Good book. Preachy as hell but good.
+
+### Miranda July – No One Belongs Here More Than You
+
+https://aj-ferguson.com/2009/08/miranda-july-no-one-belongs-here-more-than-you/ · 2009-08-27
+
+Archived from 2009 · originally published August 27, 2009
+
+I read Miranda July’s collection of short stories entitled No One Belongs Here More Than You with a growing sense of excitement at having discovered a writer who presents things in a startlingly unexpected and fresh manner. This collection is a series of stories that are both touching and strange, related in a stripped down style, and an almost ethereal voice. To be honest, I think the term “almost ethereal” is the probably exactly the wrong one to describe her voice. OK it verges on a copout – but it shall stand for lack of a better one. July is very good at finding the weirdest angles to look at ordinary things. In this work, the majority of the stories seem to come from different female identities that share some twisted quirks. Perhaps the book might have been more effective had it been unified by one reoccurring character, but that is not the case. In fact, one of the stories is told from the PoV of a middle-aged man. But, all of the female narrators relate the story from the first person, and most of them seem to be quite lonely and sad for similar reasons. However, this lack of unity to a reoccurring theme was only a minor distraction. Instead, what really got my attention was the way which July’s stories took rather strange turns and how she made them work.
+
+Of course, it is important (to me anyway) that fiction go in weird and unexpected directions. After all, in the span of their life almost everyone has or will break up with someone, be lonely, feel alienated, etc. The trick to great fiction is its ability to look at these mundane occurrences in a different way. In July’s case, she succeeds with this tactic by allowing the reader to inhabit the PoV of a narrator who is completely fearless in her honesty yet often paralyzed by the thought of taking action within the story. Commonly, the state of limbo that July’s characters relate provides some of the strongest moments of tension. This strategy is neither earth shattering or original. What is original is July’s ability to weave in details of a character’s odd habits or socially taboo urges, while carrying on without taking the time to comment as if it were completely natural – which of course it is.
+
+One of the most difficult things a writer can do is to find honest responses that will resonate viscerally with the reader. If July is anything, she is brutally honest regarding some of her character’s most basic urges, and the fact that she refuses to dwell upon the very thing that makes the reader take pause makes odd moments all the more effective. For example, one protagonist shares a patio with her neighbors. She keeps a calendar as to when she or her neighbors use it, going so far as to mark down the times she uses it and times she sees it being used in an attempt to use her perceived share of the space. This is something anyone might do, yet few people would admit to it or even admit to fantasizing about doing it. The reoccurring female protagonist with different names is constantly coveting other people’s lives and living a bizarre alternate reality that the other characters seem to be blissfully unaware of.
+
+Other times, July sets up scenarios that seem impossible at first blush, and then imbues them with so much concrete detail that one starts to believe they could occur. For example, one character teaches her octogenarian neighbors to swim on her kitchen floor. Yes, the idea is ridiculous, but soon you are chuckling, and then out of nowhere it all makes you terribly sad. She will make you sad too, and if you say you are not sad then you are lying or have not lived enough to know you should be sad. The sadness is not sentimental, or romantic. It is a kind of cultural sadness that seems to be in the air in the 21st century. The kind you laugh off all the time, only to have it come back to haunt you at odd moments. To be honest, I am not sure I want to read anymore of July’s work. The book that now resides on my shelf will remain a constant source of interest and inspiration for quite a while. I fear if I move on to some other work, she will let me down. Frankly, I am content right here.
+
+### Philip K. Dick – Do Androids Dream of Electric Sheep?
+
+https://aj-ferguson.com/2009/09/philip-k-dick-do-androids-dream-of-electric-sheep/ · 2009-09-05
+
+Archived from 2009 · originally published September 5, 2009
+
+When talking about my favorite science fiction, Philip K. Dick’s, Do Androids Dream of Electric sheep? always enters the conversation. But before now, I never gave much thought as to what makes this novel work or looked carefully at how it is constructed. All things being equal, it’s an awkward piece of fiction: the plot contains at least one major hole, and the prose is replete with the kind of adverb abuse that sends me right up a wall. But, when a reader basks in the glow of P.K.D’s brilliant conceit(s), one realizes all things are not equal, and these complaints become trivial missteps.
+
+That said, there are moments in this story that have always bothered me. The central problem I have with this novel occurs when Dekard goes to retire Luba Luft, and is arrested by a beat cop as a murderer. Approximately one third of the way into the story, the protagonist discovers an alternate police department that is not only crawling with androids but is run by an android who employs a human bounty hunter. The idea itself is clever and may cause the reader to doubt Dekard’s sanity. This could have been a nice turn in the plot but soon reveals itself to be a flaw. Once Dekard and Resch escape to retire Luft, a few sentences could have wrapped up the prior events in short order: the stations existence explained, Dekard’s boss saying something about an investigation, anything really; anything would be better than moving forward as if it had never happened. Instead, the alternate department is never brought up again even in passing. When the entire novel is predicated upon Dekard hunting a few escaped androids, and a police station full of them is not worthy of a few moments, I tend to get irritated. With a lesser author it would be unforgivable as would the sentences that get pushed along: relentlessly, jarringly, clumsily, awkwardly, and…well you get the picture.
+
+Setting aside the glut of adverbs, on a sentence level Philip K. Dick is a competent writer. He writes with straight ahead prose and little flourish; this almost gives Androids Dream a hardboiled feel. The violence is delivered in a matter of fact manner that echo the mean streets evoked by Daly and Hammet. Considering the amount of alien concepts that the reader will be forced to process over the course of the novel, a narrative style that spares the reader both sentimentality and melodrama is one of the keys to success.
+
+In the end, it is of course the ideas that drive this story. In the introduction to the Del Rey Edition of Androids Dream, Roger Zelanzy ponders a comparison of P.K.D to Pirandello, but then chucks the idea because Pirandello’s “triumph [was] of technique over convention, possessed of but one basic message no matter what was fed into the chopper” (vii). In contrast, P.K.D’S triumph exists as a series of brilliant metaphors that, while individually sound, are brought together to articulate a unified, original concept and theme. Greater minds than mine have written at length about the genius of Androids Dream, and his other work, so I will not trouble you with my [feeble musings](http://www.apathyfuse.com/sitebuildercontent/sitebuilderfiles/dicklem.pdf). However, I would say that anyone interested in writing SF would do well to study the way in which P.K.D delivers the information in his stories.
+
+To have ideas, even great ones, drive fiction, it is imperative that one find a way to have them do two things: occur organically to the world the writer has created, and then feed the new information to the reader in such a way that the description does not disrupt the narrative. It is called “info dumping,” and not many writers can use expository tactics to weave information into a story with skill of P.K.D. A good example of the author’s genius in this department comes in the form of “kipple.” The Earth has been abandoned by most of its inhabitants, but they left behind empty buildings overflowing with the stuff they have left behind. In the beginning of Androids Dream, we are told that silence of the buildings drives Dekard’s wife Iran into deep depressions; not long after, the “special” Isadore is introduced along with the ruinous cacophony of silence:
+
+He lived alone in this deteriorating, blind building of a thousand uninhabited apartments, which like all of its counterparts, fell, day by day, into greater entropic ruin. Eventually everything within the building would merge, would be faceless and identical, mere pudding-like kipple piled to the ceiling of each apartment. And after that, the uncared-for building itself would settle into shapelessness, buried under the ubiquity of dust (20).
+
+What works here is that kipple is both invented, introduced, and explained with an economy of language, allowing the story to continue to move along at a nice clip. The concept of kipple is as brilliant as it is subtle. For the rest of the novel, P.K.D. is able to weave in the imaginary byproduct of dead/offworld consumers, causing the reader to be viscerally aware of their absence. So, It works to amplify one of the themes of the story while providing a unique tone for the hopeless and abandoned setting. By properly explaining kipple, the author can move ahead with a story that is packed with action, meaning, and stark tragedy.
+
+In the end, the sum of Philip K. Dick’s ideas are greater than all the hiccups and wild gesticulations that occur in their delivery. Going forward, there are not many SF writers that remain on my must-read list. But for raw, speculative genius, and generally good storytelling that make reading the genre enjoyable, P.K.D certainly abides as a master.
+
+### David Bezmozgis – Natasha
+
+https://aj-ferguson.com/2009/10/david-bezmozgis-natasha/ · 2009-10-30
+
+Archived from 2009 · originally published October 30, 2009
+
+I am fascinated by immigrant narratives. Not so much because I’m taken with the experience of migration, but because I am interested in the ways in which a writer can utilize common events, framed by cultural alienation and poverty, as points of extreme tension within a story. It is quite common for such narratives to linger in the leanest of times, and abruptly terminate once the characters begin to assimilate. In Natasha, David Bezmozgis does not make that move. Instead, the last two stories in this collection, which sparkle alongside the others, explore what is at stake for those who have relived the financial stressors and now grapple with the repercussions of what it means to have assimilated, all while attempting to locate what is left of one’s identity.
+
+Bezmozgis loads each sentence with information, and interesting details that are performing a number of functions at once. This is the kind of prose that makes short stories hum. A lot of this book consists of expository material, and this can be a dangerous thing as the reader may become bogged down in a morass of prose that neither advances plot nor develops character. Bezmozgis is smart about writing his exposition and skillfully weaves in the details that delight and interest the reader while constantly revealing more about the characters and complicating them. Add to that a talent for knowing when to insert dry, deadpan dialogue, and the story crackles right along.
+
+It is rare for me to come across a collection that I feel is strong across the board. Natasha is a book of stories that is fully unified: thematically, stylistically, and structurally. In fact, one of the reasons this book works so well is that while Bezmozgis calls this a collection of stories, it is effectively structured as a novel. The stories are always told in first person, by the character of Mark Berman, and the narrative follows him through different periods of his life in a linear fashion. So, in the first three chapters, we follow along, as the Berman family struggles to survive and is assimilated into their newly adopted culture. In the final two chapters, we see them financially established in a middle class life, and the focus shifts to the agony and awkwardness that comes with growing up. It is in these middle passages that the protagonist is struggling with the immigrant paradox. He wants to retain some of his religious and cultural heritage but is simultaneously trying to fit in. One of my favorite passages illustrating this point occurs when the protagonist brings Natasha, his newly arrived fourteen-year-old cousin, over to meet his drug dealer, and intellectual mentor, Rufus:
+
+I noticed Rufus looking at her.
+
+– Did I mention she was fourteen?
+
+– My interest, I assure you, is purely anthropological.
+
+– The anthropology of jailbait.
+
+– She’s an intense little chick.
+
+– She’s Russian. We’re born intense.
+
+– With all due respect, Bermen, you and her aren’t even the same species (90).
+
+As a young man trying to fit in, Mark wants to mask or obliterate his Jewish and Russian identity. Later, as he matures, Mark comes to understand that they are things which he will have to fight to keep alive if he is to maintain any kind of comprehension of where he came from. Natasha is a strange symbol of his homeland, and the stark contrast between Russian and Canadian reality, as well as that of the working and middle class. As soon as they meet, Natasha initiates sexual interest and activity with Mark. He is woefully ill equipped to understand the implications of such a relationship. Mark is sixteen, chronologically older, but Natasha has been involved with prostitution, and pornography since the age of twelve; subsequently, she possesses the jaded maturity of a woman in her late thirties. All of this comes to a head when Natasha runs away from home and finds herself on the street. She becomes angered when the Mark does not react in a decisive or mature fashion to her plight. Of course, the character of Mark Bermen is hardly capable of grasping what she has been through or what it has done to mature her. For her part, Natasha can only see Mark’s inability to act as a kind of betrayal, and neither character can grasp the others mental or emotional state.
+
+Of course, by naming Natasha a collection of stories, the author is free from the burden of unifying the piece in a seamless fashion. But I feel as though this book approximately accomplishes this in its dealing with complex themes that evolve and mature with the protagonist. For example, Bezmozgis utilizes the “Natasha” chapter to mature the protagonist in such an alarming and organic way that the reader does not feel as though there are large gaps when the stories move from the mid eighties, to the nineties, and beyond. After Natasha, it seems that Mark realizes his identity as a Russian is something that he has little hope of ever really sustaining in a meaningful fashion; the text is ambiguous about what kind of cultural connections he will maintain going forward. However, the character clearly falls back on religious tradition, and the Jewish tradition is one that is long accustomed to being in a state of diaspora. In the end, it is interesting that the author gestures towards a return to religion as a means of maintaining identity; though Bezmozgis complicates this return by demonstrating religion will have similar concerns as it grapples with cultural shifts in what is morally acceptable.
+
+### Erskine Caldwell – God’s Little Acre
+
+https://aj-ferguson.com/2009/11/erskine-caldwell-gods-little-acre/ · 2009-11-29
+
+Archived from 2009 · originally published November 29, 2009
+
+I was first exposed to God’s Little Acre in a graduate seminar, and I’ve been fascinated by this novel ever since. Caldwell operates on a number of levels within his prose using a variety of techniques that I admire. Currently I’m working on a novel and find myself picking up Caldwell, dipping in here and there, thinking about how it is put together. One technique that strikes me is Caldwell’s repeated invocation of an image that’s woven into expository material, altered slightly each time, and then fully articulated at the climax of that particular narrative thread. It’s as though the author starts by piling up individual tiles for smaller mosaics while working towards an idea that will thematically dominate the end of the work.
+
+The reader is given access to the thoughts of Will Thompson, as he fantasizes about the mill he worked for and other mills in the area. An example of one of his daydreams comes shortly after the character is introduced:
+
+He remembered the when the mill down below was running night and day. The men who worked in the mill looked tired and worn, but the girls were in love with the looms and the spindles and the flying lint. The wild-eyed girls on the inside of the ivy-walled mill looked like potted plants in bloom (69).
+
+Variations on this thought can be found running through the prose like a slender thread for the entirety of the book in ways that are significant but not overstated. This is a subtle technique that’s difficult to pull off successfully. In effect, Caldwell is able to present the reader with a poignant symbol for the novel’s political agenda while developing Will’s character and imbuing him with a kind of supernatural aura. One could pick apart the significance of these fantasies for symbols and/or tropes: gender, labor, class, etc; all of these things are present and relevant; however, I am much less interested in why Caldwell places it here much more eager to figure out how he pulled it off.
+
+It could have gone horribly wrong. Each lapse into poetic language might stick out drawing attention to itself. The reason it doesn’t is that Will is established as thinking in these terms almost immediately, so it seems natural for him to do so. He is the only character to think in such a manner, and for that reason alone he stands out. The other characters operate on a much more subsidiary level: Ty Ty has no vision for his land beyond his delusions of hitting the mother lode; the family, and extended family living with him, follow the patriarch with little thought for anything besides immediate sexual urges as well as vague longings for something beyond the farm that they are unable to articulate. This is one of the reasons Will’s visions are both haunting and significant without being distracting, as they are often woven into expository material. He will often think of the mill, the working girls, or the ivy-walls in sections where the fantasy is not fully realized. Other times, he will have tiny bursts of thought that stem from seemingly unrelated topics. This technique is a kind of endless refrain that inhabits the reader’s subconscious with the symbols the author wants to get across while not doing so in a fashion that is so overt that the reader is sickened by what they may read as polemic.
+
+I’m interested in using this in my own fiction and see Caldwell’s work as a case study of its success. I think part of the trick is to use language that’s as specific and lyrical as it is ambiguous; language that inhabits the prose in an organic and germane manner yet alludes to greater themes without beating the reader over the head. It is all so simple and straightforward in theory. Isn’t that always the case? I’ll probably blog about GLA more in the future as this is a rich text for a fledgling novelist, and I find myself turning to it quite frequently.
+
+### Cultural ADD, Writing Fiction, and Nabakov’s Touchstone
+
+https://aj-ferguson.com/2011/05/cultural-add-writing-fiction-and-nabakovs-touchstone/ · 2011-05-29
+
+Archived from 2011 · originally published May 29, 2011
+
+The kiss of death sounds like this: “It’s not boring all the way through, But, I wasn’t interested right away.” This statement means a story has failed on page one. A friend said something close to this after reading one of my pieces and suggested a hook. While agreeing in my head, I couldn’t help but blurt, “I was hoping the reader would be patient.” This verbal tick was one I immediately regretted; of course I want the reader addicted by sentence one. However, that stupid comment led to a larger point of discussion – patient readers are nearly extinct.
+
+Long-form fiction may fast be becoming an archaic art form. The irony of jotting that last sentence down while smack in the middle of revising a novel is not lost on me. But my own folly notwithstanding, one cannot but help but notice the increasing trend of brevity in fiction. Sometimes this trend is taken to ridiculous extremes. One of the MFA students showed me a book of short fiction where each piece was all of thirty words in length. Hey, it’s interesting to flip through for a few minutes, but I’m not going to actually read the damn thing cover to cover. And that’s the point. If publishers are tuned into cultural trends, wouldn’t it make sense to deliver narratives that resemble Facebook status updates? No fucking way I’d be interested, but I can see the logic.
+
+This attention span of the contemporary reader is a dead horse that has been beaten into goo. But I’m invested in writing fiction, and that particular the angle of the topic interests me. I’ll not moan over the state of the modern reader. If I did, it would be a statement of both hypocrisy and denial. I’m plugged into Facebook, blogs, Youtube and all kinds of digital distractions. However the problem is much more insidious than entertainment. I’ve come to realize that I’ve been on a steady diet of intellectual junk food. I’m not talking about the writing I know is crap and read for kicks but articles written for a thinking audience.
+
+In grad school, I’d force myself to chew through difficult texts because people I respected told me they were worth the effort. But for the most part, outside of ‘required reading,’ I’ve been a mental goldfish. This lack of focus is encouraged by a kind of positive feedback system where ‘smart stuff’ is merely content along with everything else. The brightest minds now deliver shorter articles, written in scannable paragraphs via aggregate hubs like Arts and Letters Daily. These hubs allow the reader to graze and dip into subjects without ever really digging in to fully understand them. Don’t get me wrong, I love that site and others like it, but consuming one’s knowledge in semi-digested nuggets can’t be seriously considered a sustainable or healthy practice over the long haul. If an interesting lead doesn’t actually lead to substantive inquiry now and then, this kind of grazing is as much of a waste of time as anything else.
+
+My solution is to unplug – within reason – slow down, forcing myself to read longer books and articles for longer periods of time. I say force because I‘ve become impatient as well. I can’t help but think that I should take care of my mind with the approximate care I do my body. I’m no health nut, but I’m careful not to eat pork rinds and drink beer for a week straight. I work out on a regular basis. So why not force myself to read a really long, difficult text with the same regularity? Why not be patient with a piece of fiction? Why not take care to be sure I’m not just giving into the 21st century’s digital twitch? Take it further, and consider real reading an exercise that sustains me the same way lifting weights does. And it does. Once I’ve struggled to understand something difficult, whether it’s fiction, philosophy, or science, I’ve invested in the possible depth of my own work much in the same way exercise is investing in a healthy heart. It might never pay off, but the story I save might be my own.
+
+I’m not going to presume to prescribe action for anyone besides myself. But if you should stumble across this entry, I would ask you think about the consequences of technology saturation. Fully unplugging would be counterproductive at this stage of the game; however, there in front of you, the circus continues to vie for your eyeballs and mouse clicks. Aldous Huxly’s letter to George Orwell upon the publication of 1984 comes to mind, where he predicts governments would discover “suggesting people love their servitude” would be more effective than beating them into it. This may seem like an extreme and tangential point, but I’ll leave it to you to consider the implications of a world that’s fully distracted at all times.
+
+The trite self-help regimen discussed above does little to answer the question about contemporary audiences and their attention spans. Reading really good fiction provides hope. I was looking at exam copies of short fiction and fell into a piece by Sherman Alexie that I hadn’t read before. I was hooked from the first sentence to the last and didn’t look to check the web or stop to study an effective passage. In fact, I ignored two phone calls along with the call of nature. Until I was done, I was immersed and invested in a story and characters that would not be denied. Experiences like this give me hope for fiction because I think if a piece speaks to a reader they will be unable to not finish it. I’m not sure it’s realistic to deliver that kind of intense immersion in chapter after chapter for a number of reasons. But I do think novel readers will respond to something that resonates long enough for a writer to hook them into coming back. If they come back with a desire to read the work again, then I would say the writer has succeeded.
+
+Nabakov makes this point, stating that popular fiction is merely read once, then discarded because the reader is satisfied upon completion. In contrast, he says, literature is something one rereads. The reasons readers return to a piece are their own, but their return is a common thread. Fiction worth rereading is Nabakov’s touchstone, and I believe it to be a fine one. If the world is becoming more distracted, then why not work at creating something a reader is more likely to come back to? Work at writing something that gnaws at a reader to finish and maybe read again. Work at writing things that will merit a second look and maybe a third.
+
+Readers are no longer patient, and the world is just as full of competent fiction as it is bad. This means I need to work that much harder at writing something more than worthy of someone’s time to reread. That goal might ultimately prove to be unreachable, but it’s one I’ve come to enjoy the process of striving toward. As soon as this post is complete, I’ll get back to figuring out a hook.
+
+### Genre Construction, Aesthetic Priorities, & the Nomenclature Game
+
+https://aj-ferguson.com/2012/03/genre-construction-aesthetic-priorities-the-nomenclature-game/ · 2012-03-25
+
+Archived from 2012 · originally published March 25, 2012
+
+It often seems easier to spot problems and the solutions to those problems in other peoples work. This is one of those annoying truisms that I repeat like a mantra when running fiction workshops. But I’ve been working at this writing thing for a few years now, and I expect to see the ‘big’ issues and know how to respond to them on my own. So when I have spent over a month revising a very short piece, I end up thoroughly frustrated that I should have spotted a major flaw much earlier in the process. To compound my frustration, I ‘like’ the piece as it stands, but can’t be certain of anything at this point.
+
+I just don’t want to be “that guy.”
+
+There are two general ‘types’ of writer that I do not wish to emulate: those who, for whatever reason, walk away from a piece convinced it is a masterpiece when it’s clearly shit, and those who dither polishing a manuscript when their efforts have ceased to accomplish anything significant that will change or improve it.
+
+While I seem to be stuck with endless revisions, what I’m dealing with is different; or at least it seems different, from poking at polished prose. I wrote a piece for a Florida-themed [flash contest](http://www.miamiherald.com/southfloridaflash/) where submissions were constrained to 305 words. It was loads of fun meeting the challenge. I was forced to compress and distill language, and the result was a piece that is much more lyrical than what I usually produce. After reading an early draft at a function, someone commented that they liked the poem. At odd times, I seem to lack basic social skills, and I replied it was fiction a tad more harshly than I meant to sound. Honestly, I couldn’t tell them it wasn’t a poem with a straight face: I think that got under my skin.
+
+The genre nomenclature game is for suckers. That said, any piece I’m working on needs to succeed on my terms. Generally speaking, my fiction contains narrative tension with clearly evident stakes. In contrast, I’m comfortable with creating poetry that sends up an image that can then interpreted by the reader to be meaningful in X, Y, and Z ways or is just resonant and effective for other reasons.
+
+The piece I’m referring to, this annoying piece, whose shortcut icon mocks me from the desktop even as I compose this entry, has no explicit narrative tension. Last night, I spent several hours trying to add context, back-story, and characterization, but everything I write seems tacked on. The image works for me: it resonates. I think I shall affix a tiny scrap of paper to the piece and scrawl ‘poem’ on it before firing it off to be judged.
+
+At some point in the future, I should say some things about choosing a PoV because this piece was a good lesson in the significance of that choice. But I have a poem to finish…at least I think it’s a damn poem.
+
+### Lolita, the MacGuffin, and Arguing for the Exploitation of Human Nature (in Fiction)
+
+https://aj-ferguson.com/2012/03/lolita-the-macguffin-and-arguing-for-the-exploitation-of-human-nature-in-fiction/ · 2012-03-12
+
+Archived from 2012 · originally published March 12, 2012
+
+The folks over at my alma mater’s literary blog were kind enough to allow me to share some thoughts about _Lolita_, one of my favorite novels, and the MacGuffin, one of my favorite plot devices.
+
+Here is an excerpt:
+
+What the hell is Lolita about anyway? Putting this question to ten different readers would yield a variety of responses depending on the sophistication of the reader. But let’s pretend they are all ‘good readers’ as defined by Vladamir Nabakov himself; let’s arm them with, among other things, an imagination, a memory, a dictionary, and some artistic sense. Given this object and these aspects, our good readers will most assuredly tell us that Lolita is about a number of things that have less to do with pedophilia and more to do with themes far too complex to be reduced to an isolated independent clause with any accuracy.
+
+Yet an obsession with pedophilia is clearly the motive force that propels Nabakov’s protagonist throughout this novel. Surveying the field of famous literary goals, Humbert Humbert’s quest to obtain a nymphet, a sexually aware prepubescent girl, is more than just a little creepy; it’s memorably loathsome. Nevertheless, what is both loathsome and cruel is part and parcel of a beautiful, brilliant, and sometimes tender novel: this paradox turns the knife. Humbert is witty; Humbert is self deprecating – he’s also relentless, condescending, sadistic, and awful. Humbert is all of these things and more, but most importantly for the story’s success – he is driven. That he is driven to pursue nymphets is incidental to the relentlessness of his pursuit. The light of Humbert’s life and fire of his loins could just as easily have been Helen of Sparta, Tadzio the Polish boy, or Rex the Collie . – In short, Lolita is the MacGuffin.
+
+You can read the entire post [here.](http://mfaatfau.blogspot.com/2012/03/stripping-lolita-hurling-bones-by-aj.html)
+
+### The Happy Accident of Discovering Khushwant Singh
+
+https://aj-ferguson.com/2012/03/the-happy-accident-of-discovering-khushwant-singh/ · 2012-03-24
+
+Archived from 2012 · originally published March 24, 2012
+
+Khushwant Singh is a renowned journalist, historian, novelist, and translator; he is a savvy writer who weaves the historic past and a fictional present together with wit, intelligence, and authority. That is, Singh is renowned in India and to literary minded people the world over who are not doomed to be as parochial as I am. I should know because I almost tossed his novel _Delhi _aside after growing bored with it. This would have been a great error in judgment. Whether you chalk it up to a lack of patience, my ignorance, or the novel’s flaws, I was unimpressed with the first forty-nine pages of the book; happily, I made it to page fifty because, after that, I became unwilling to put it down for food or nature.
+
+My own discovery of the author’s work was a lucky accident. I ran across a [Wikipedia entry on Khushwant Singh](https://en.wikipedia.org/wiki/Khushwant_Singh)) while looking up information about Sikhs. I can’t remember why the hell I was looking any of this up, but I recall doing a search for Sikh intellectuals and finding the article. The entry sparked enough interest that I took a two-dollar chance on a worn copy of _Delhi_. A few weeks later, I found myself plodding through the beginning of a raunchy – seemingly gratuitous – novel that had a few literary gestures thrown in as asides. Written in first person, the literary character Khushwant Singh seems to have constructed inhabits _Delhi,_ with the protagonist clearly a stand-in for the author à la Bukowski. The novel opens with Singh’s arrival from afar, and then follows him as he putters about Delhi: he describes the city, his haunts, and his position as man of letters with powerful government connections; a lonely lecher in the late summer of his life, the protagonist is primarily concerned with wringing out the last of his hedonistic juices one bitter drop at a time.
+
+Looking back, the reason I was bored by the early chapters was the apparent story is of a jaded playboy’s declining years. There were fart jokes, and some cultural color was described while I fought to stay awake. In the second chapter, Singh has an awkward and unpleasant sexual encounter with a middle-aged English aristocrat, and then goes on to describe his relationship with a hermaphrodite prostitute named Bhagmati. But – the stakes seem low. Yes, the prose is well written, and the setting is interesting; however, I was uncertain the story was going anywhere significant. Of course, had I known more about this author, I would have been reassured that I was in good hands: all of this was leading up to something remarkable.
+
+In the third chapter, the novel jumps backward to significant periods in Delhi’s History. Here Singh takes full command of the narrative as he evokes the rich, bawdy, and brutal history of the city. And while the contemporary sections weren’t nearly as interesting as the historical bits, they do become more resonant as history characterizes the modern setting and contextualizes Singh’s position within Indian culture. Of course, I have to consider the fact that I was reading as someone who is effectively ignorant of this historical context the author gestures to from page one. Hunter S. Thompson quips about the futility of showing card tricks to a dog: my lack of knowledge regarding Indian history when beginning to read _Delhi_ is a good example of this metaphor.
+
+But getting back to the topic of historical novels, this jumping back and forth between past and present is a fairly conventional structure for books of this kind. One cannot help but notice many novels utilize this structure which utilize history as a kind of ornate crutch to propel an otherwise anemic narrative forward; in other cases, it works the other way around, where historical yarns seems tacked on with the more contemporary sections holding reader interest. While I maintain the trips to Delhi’s distant past were more interesting than the novel’s present, ultimately, Singh succeeds in articulating a complex and unified novel that doesn’t spare any religious, political, or cultural group from scrutiny including his own.
+
+In a country with such a long and complicated history, the author does a remarkable job of utilizing significant events to skewer Hindus, Muslims, and Sikhs alike with ruthless, measured thrusts. To this ill-informed American reader, the novel seems as fair to all sides as it is rich with specifics of just how awful these groups have treated one another when they were in power; however, the reality is that I know very little about India’s history or culture. I have no illusions that I could ever surpass the most facile understanding of the repeated conquests and colonialism that Singh evokes in this remarkably slim novel with such skill. But as someone who’s invested in using historical contexts to complicate and enrich fiction, I learned a lot from this book. I look forward to returning to it for future lessons. If you know nothing of Khushwant Singh, I recommend looking at a [couple of articles](http://www.sikh-heritage.co.uk/writers/khushwantS/khushwant.htm) to whet your appetite for his writing; he’s quite a character and [unapologetically](http://thedelhiwalla.blogspot.com/2009/04/city-landmark-khushwant-singh-sujan.html) so.
+
+Finding the fiction of Khushwant Singh was indeed a happy accident, and I look forward to reading more of his work.
+
+### Patterns in the Noise & the Value of a Hot Mess
+
+https://aj-ferguson.com/2013/02/patterns-in-the-noise-the-value-of-a-hot-mess/ · 2013-02-24
+
+Archived from 2013 · originally published February 24, 2013
+
+A short piece on my alma mater’s blog where I argue that writers should trust themselves enough to create really messy drafts as they’re sure to find promising moments days later:
+
+Here’s an excerpt:
+
+The ability to allow sloppy prose to fill the page, ignore MS word’s blood-red squiggles and green-grammar nagging is certainly an act of faith. When I first tried this method, I had strong doubts that I’d understand my early drafts, much less find anything of value in them to make the effort worthwhile. This was not the case. Instead, I found myself able to decode haphazard gibberish days, weeks, even months later. Discovering meaning in messy drafts led me to create them with abandon. Now, I write them with a feeling that’s suspiciously close-kin to confidence; where I once feared drowning in a sea of noise, I now find, on the worst of days, the lack of comprehension only reaches my waist.
+
+Against the repeated warnings of my attorney, I’m going to argue that fiction writers not only listen to but trust the voices in their heads. Of course, for some of us this may not be the best guidance – but let’s imagine Joe Stalin adjusting the garnish of a picture-perfect omelet in the foreground (ignore the charnel house just behind him) and talk some serious shop. After all, writers who aren’t ruthless in the pursuit of crafting better fiction cannot hope to produce work that’s even remotely interesting. And, frankly – if writing a story doesn’t strain your emotions, if it doesn’t make you feel somewhat vulnerable, you’re probably not doing it right.
+
+You can read the entire post[ here](http://mfaatfau.blogspot.com/2013/02/patterns-in-noise.html).
+
+### Publication: Old News but Good News
+
+https://aj-ferguson.com/2013/02/publication-old-news-but-good-news/ · 2013-02-09
+
+Archived from 2013 · originally published February 9, 2013
+
+I placed a piece of flash fiction with C4: The Chamber Four Lit Mag.
+
+It’s called “Por la Noche,” and you can read it [here](/publications/pdf/por-la-noche.pdf).
+
+### The Road by Cormac McCarthy: The Substance of Style
+
+https://aj-ferguson.com/2013/02/the-road-by-cormac-mccarthy-the-substance-of-style/ · 2013-02-24
+
+Archived from 2013 · originally published February 24, 2013
+
+“Style is the substance of the subject called unceasingly to the surface.” ~ Victor Hugo
+
+Before picking up _The Road_, I’d never read any of Cormac McCarthy’s work and had no idea of what to expect. A few chapters in, I paused to orient myself to the world he evokes: set in a post-apocalyptic future, a father and his young son travel through civilization’s ruins while remaining true to a moral code. This is good stuff, but it’s McCarthy’s writing style, the sparse, fragmented prose of this novel, which made me into an ardent fan. Of course, style doesn’t matter if the story fails. So first, I’m going to touch on a few narrative nuts and bolts to see why it succeeds, and then I’ll fling some superlatives around regarding style.
+
+The story’s success is remarkable given the plot’s limitations: it’s the day-to-day survival of a father and son adrift in a post-apocalyptic wasteland. Keeping to major roads, they travel south toward an unknown destination; and because roads act a lot like like rivers, they attract desperate groups of people, many of whom enslave and eat other people.
+
+Okay, more happens than that, but my point is the daily task of surviving in a bleak environment could’ve been oppressively tedious. But McCarthy makes it work by paying careful attention to the rate of revelation: scraps of information about the apocalypse are bundled with the father’s back story and doled out regularly in between crises. This backstory delivery system saves the novel from becoming a repetitive slog as the plot’s structure depends on simplistic conflict resolution: the characters need food, the characters find food, and the characters avoid/run away from cannibals, rinse & repeat. (Did I mention that nearly everybody else on the road seems to be a cannibal!? Seriously. Like, lots of scary cannibals.)
+
+This plot structure is, of course, germane to a survival narrative, but McCarthy deserves credit for sticking to realistic speculation regarding day-to-day issues and not allowing the story to become something more exotic or cliché: like, a detour where the duo overthrow a cannibal kingdom or found a colony intended to be humanity’s last, best hope. Instead, the author stays focused to a much more ambitious story about a man determined to raise his son to be a principled human being in a desperate wasteland. The stakes are high as two individuals struggle to maintain their moral and ethical cores in an environment where principles are regarded as either liabilities or quaint relics of the past. That these characters struggle to do the right thing in the face of a hopeless future makes individual choice a central theme.
+
+That _The Road_ foregrounds individuality marks it as a distinctly American novel. Additionally, there are number of moments that have a Western-genre feel to them. Does it get any more American than the Western? You could easily place these two characters in a day-to-day struggle to survive Montana Badlands of the 19th century, replete with bushwacking outlaws and painted-Indian war parties, and gotten a similar story. Don’t get me wrong, the tone of Western-genre fiction doesn’t detract from the work; it’s just another aspect of the novel’s style.
+
+Ah yes, style: we’ve finally arrived at the subject causing all the chatter. Cormac McCarthy makes some brilliant choices in regards to syntax. That is to say, I found them brilliant. There are plenty of grammarians who hate this novel because he breaks so many rules. Specifically interesting to me – McCarthy declines to adhere to an important grammatical marker: the sentence boundary. Instead, the author deploys both the logic and organization of cumulative sentences while refusing to play by the rules dictating where they pause or end. This unconventional approach is used to good effect when working to evoke a broken world. Here’s an example:
+
+“The kitchen door stood open and he crossed the porch and stood in the doorway. Cheap plywood paneling curling with damp. Collapsing into the room. A red formica table” (119).
+
+Okay, so McCarthy ignores commas and uses periods instead? Yep. But also notice there are plenty of transitional words missing as well. Thinking things through, it becomes obvious one could revise this example to become a single cumulative sentence which delivers the same information with an entirely different effect. Like so:
+
+“The kitchen standing open, he crossed the porch and stood in the doorway, observing the cheap-plywood paneling that curled with damp and collapsed into the room, a room with a red-formica table.”
+
+Of course, there’s a ton of different ways one could rewrite the sentence. You might need to read a longer section to get a real feeling for the style, but the example above makes my point. And while I find McCarthy’s style effective, I can see why choices like this might put someone off; because when periods are used in place of commas, sentences no longer reliably exist as propositions. Instead, the period becomes a moment of pause – a crack to step over – while the reader is left to determine where the next clause fits in.
+
+The novel would be a failure If this approach didn’t work. But it does.
+
+By breaking down the cumulative form into discrete units, the author achieves a similar effect of evoking a detailed image. However, the choice of abandoning conventional syntax has a significant, secondary effect because the combination of sparse language and busted-up syntax clearly enhances this description of a world that’s bleak and broken. – That he made this choice is a big part of what makes this novel great.
+
+In fiction, the difference between a good use of style and great use of style is as follows: a good use of style makes for enjoyable reading and marks a writer’s work as being unique. A great use of style fulfills all aforementioned requirements but also reflects, informs, and enhances a central theme of the work.
+
+It’s that simple. The choice to ‘break’ the prose when evoking a broken world is ambitious: successfully pulling it off is fucking genius. So after reading _The Road_, I developed high expectations for McCarthy’s work, and, so far, [he’s yet to disappoint](/2009/02/cormac-mccarthy-blood-meridian-or-the-evening-redness-in-the-west/). That said, I get why many readers dislike this novel. Many who attack it have ample ammunition that’s well-reasoned. But the bottom line for me is the author took a gamble, and it paid off big time. This book has a lot of popular appeal, and it’s easy to see why. Despite radical linguistic choices, _The Road_ manages to hold a reader’s attention with an adventure while putting some heavy topics in play. That is to say, McCarthy treads the fine line between writing gratuitous fiction and writing great fiction. That he pulls it off makes this novel worth a read.
+
+### Time, a Portion of Talent – & Some Class
+
+https://aj-ferguson.com/2013/06/time-a-portion-of-talent-some-class/ · 2013-06-11
+
+Archived from 2013 · originally published June 11, 2013
+
+Summer provides me with time to write. Once the semester ends, I go into overdrive working on personal projects. Of course, I’d like to be productive all year; however, I’m still learning how to reserve enough time and energy for my own work while classes are in full swing. Frankly, I’m not sure that will ever happen. Regardless, summer’s here, and I have a nice list of projects lined up. Two of those projects included updating this blog and sprucing up the website.
+
+That didn’t happen for a full month.
+
+Sherman Alexei [counsels writers](https://web.archive.org/web/20180228005924/http://www.writersdigest.com/editor-blogs/there-are-no-rules/sherman-alexies-top-10-pieces-of-advice-for-writers)): “Every word on your blog is a word not in your book.” For the most part, I’ve taken that sentiment to heart. But I enjoy the challenge of coming up with concise posts about the craft of writing fiction, compelling literature worth reading, or a combination of the two. While posting regularly remains a goal, I’ve come to understand why many successful writers are so stingy with their time.
+
+This is a recent development for me. But, the more time I set aside to write, the more I become aware of how minutes and hours spin away. And I’ve become a selfish bastard when it comes to time. This summer, I secured a quiet room for writing. As the room has no internet access, the only other potential distraction is my cell phone. I go to the room, and I write or read. While I’m happy to report I’m getting a more done, my work tempo still could use some fine-tuning. (Making it sustainable would be nice too.) Still, the time flies.
+
+Time – always seems to be the enemy.
+
+An example: I begin writing with five hours on the clock then look up stunned to find only thirty minutes remains. Invariably, I feel as though I’ve just hit my stride. Likely, some of this learning how to write more efficiently, but maybe not; maybe, I’ll always be glaring at the clock. Regardless, this feeling of time slipping away reminds me of a cranky, old Harlan Ellison.
+
+On [Letters of Note](https://news.lettersofnote.com), I was amused to read Harlan Ellison’s [crotchety response](https://web.archive.org/web/20191113124354/http://www.lettersofnote.com/2010/02/i-cannot-conceal-my-annoyance.html)) to a member of his fan club. Ellison is a complete prick to this young fan and begins the letter by saying:
+
+“All a writer has is time and a portion of talent. Answering queries from readers eats away at the former, thus disallowing full use of the latter.”
+
+Ellison then moans about how he hates to be disturbed. Amusingly, he goes on to answer the fan’s question in detail. In my humble opinion, either you can’t be bothered to respond to your mail, or you feel some obligation to do so. But if the latter is true, then do it with class. –That said, Ellison’s words haunt me: time and a portion of talent
+
+The talent I bring to the table is not something I can control, but I need every second I can find to hone what I have. The more I write the more respect I develop for those who have truly mastered the craft. It takes time, discipline, and persistence to improve one’s work. That’s it. Those of us not born with innate genius must fall back on hard work, tenacity, and a fair bit of luck. I’m OK with that.
+
+But, returning to the topic of responding to fans, I found two other responses on that same website related to this topic that I found interesting. (Fair warning, there are loads of terrific letters there, and you can easily burn four of five hours browsing them when you should be writing.)
+
+Apparently, Robert Heinlein had a [multiple-choice form letter](https://web.archive.org/web/20200118122130/http://www.lettersofnote.com:80/2009/12/just-personal-enough.html)) he used to respond to inquisitive fans. It’s worth a read as the the choices are hilarious.
+
+On the other end of the spectrum, there’s this [in-depth response](https://web.archive.org/web/20200227183745/http://www.lettersofnote.com:80/2010/01/your-pal-john-k.html)) from cartoonist, John Kricfalusi, who not only wrote a long letter full of encouragement and advice but even sent back some reading material!
+
+Anyway, I’m headed out to write. While I have more to say here and the exercise of posting is helpful in a number of ways – I’m not sure I posess the time to commit to it.
+
+After all, I have fiction to write.
+
+### Read like a Stranger – Listen as a Pro
+
+https://aj-ferguson.com/2015/02/read-like-a-stranger-listen-as-a-pro/ · 2015-02-22
+
+Archived from 2015 · originally published February 22, 2015
+
+Is feedback on writing similar to comments made by judges on the show “Chopped?” I’d say they’re strikingly similar, and writers can learn a lot about themselves by watching contestants react to criticism.
+
+I thrive off feedback, good, bad, indifferent – I want to know what a reader thinks. Every decision I make when writing a story has an intended effect on the reader’s experience. Structure, syntax, dialogue patterns, the list goes on, and all of these elements are calculated choices. The fastest way to learning if I succeeded is to hear directly from a reader as to what their reaction was to the story, and then decide to whether I’m going to make adjustments in revision or not.
+
+So when it comes to fiction, reader feedback is something I value quite highly with the best readers going over my work like they’re a stranger and telling me where they found themselves drifting or confused. In other words, where would they have put the book down. Why? Because if you waste the time of a random stranger who picks up your work, they’ll toss it aside and move on to someone else’s. The best chance you’ve got to capture and keep an audience is to figure out any flaws or missteps before they read it. Good readers provide you with a kind of pre-audience that’s kind enough to provide comments before you send the work out.
+
+Look, we’re all very busy. And with free time in such short supply, I’ve come to treasure those who make the time to read my drafts, then follow up with feedback that’s both honest and specific about what’s working for them, what isn’t, and why.
+
+In short, my best readers give me positive, negative, and ‘neutral’ positions in plain language without preamble. These relationships have taken years to cultivate, and the reason I receive feedback of this quality is because my readers know that I won’t mistake criticism of my writing as criticism of me.
+
+If you think getting an informed, honest opinion is easy – you’re wrong. Many readers use silence as disapproval or simply smile and say everything was grand. But I can understand why some folks are reluctant to be honest – much less frank – given how writers can be complete babies about receiving feedback.
+
+When I was attending workshops, I resented immature writers and their shitty, toxic attitudes because they undermined my chances of getting the straight dope. Those days are long gone, but the petulance of those who aim to be writers still irks me, and I wonder this: if people felt free to ‘think out loud’ about criticism, and then asked to reflect on their reactions, could you then have a constructive conversation on the topic?
+
+I think so, and I’ve thought of a device for getting writers to speak their minds, and then discuss a common default mode to be defensive when critiqued. – The device is the TV show, “Chopped.”
+
+This exercise would work well in a fiction-writing workshop. It’s easy enough to pull up an episode of “Chopped” on the Food Network website, and watch it during class. Because listening to viewer’s discussing their perception of the judges is an object lesson in how we, as a culture, come by our defensiveness and provide a way for professionals to consider their own reactions.
+
+A nutshell explanation for anyone unfamiliar with the show: “Chopped” is a reality TV show featuring four chefs competing for a ten-thousand dollar prize. There are three rounds, appetizer, entrée, and dessert. Each competitor has to create each course by combining three to four key ingredients, none of which may be excluded from the dish. Now, here’s the catch, the contestants have no idea what the ingredients will be until they open their ‘mystery baskets.’ After twenty or thirty minutes, the buzzer sounds, and contestants must immediately step away from their stations.
+
+Upon completion of the round, each chef presents their dish to a panel of three well-known chefs or restaurateur judges. After hearing the judge’s comments and answering questions, the contestants wait out of earshot as the judges deliberate. The contestants then return to hear which dish has been ‘chopped.’
+
+The feedback given by judges often comes in the standard ‘sandwich’ format. And while the judges are preforming to add to the manufactured drama, their reasons for liking or disliking a dish are concrete and – if listened to – will help contestants reach the next round. Among other things, judges look at presentation, complexity of flavor, and the successful incorporation/synthesis of all ingredients into the prepared dish.
+
+The opinions of a judge are just as subjective as anyone else. What a judge possesses is the ability to articulate opinions that are well-informed from training and experience.
+
+The show is done with all the usual drama of reality TV, with overly-dramatic music and close-in camera shots of contestant’s faces as they listen to the judges critique their efforts. The positive comments either acknowledged with a nod or, ‘thank you’ while – as you might imagine – negative comments or recommendations are met with a wide variety of reactions.
+
+Chefs often look hurt, shocked angered, or confused. There’s eye rolling, smirks, and often a forced grin which threatens to become bared teeth. –And, of course, the viewer sees approximately ten close-ups out of what’s likely to be hundreds the produces have to choose from when editing.
+
+I would just add that the more professional chefs who compete are composed, polite, and therefore get less camera time until the final rounds. – They tend to win the contest more often as well.
+
+Yes, I am aware this is Reality TV and I understand ‘the game’ of it. I have a larger point to make here.
+
+Essentially, when the judges comment, you’re hearing what a diner might say if you could eavesdrop on their table. Only most diners wouldn’t be nearly as specific nor be able to articulate why/how something was ‘good’ or ‘bad.’ Also, paying diners can and will say personal things if they are angry. (Just like a paying audience would say things about you or your book.)
+
+So returning to my hypothetical classroom:
+
+I’m a fan of “Chopped.” It’s kind of like the minor league version of “Iron Chef” with most the contestants going down in flames within one or two rounds. So I wouldn’t be feigning interest when picking the likely winner in the beginning, and then figuring out who will blow the round within the first few minutes. Of course, the producers tend to select one person they know the audience will despise, and someone else with a hardship story. And they throw in all kinds of curve balls to chefs who are usually quite specialized. (Ever notice that during the dessert round, there’s ALWAYS at least one contestant reaching for the mascarpone cheese? It’s like the duct tape of dessert making or something.) For me, half the fun of watching the show is watching it with people who are tuned into the narrative moves the producers make in casting and editing, then riff off them.
+
+Once the dishes have been presented for judgement, the real sniping begins. I’d encourage students to criticize the ‘meanness’ of the judges by being outspoken and preforming just a bit myself. I’d get them to ‘buy into’ the narrative they were just so carefully deconstructing. It’s likely to work because many of us fall into the trap of not seeing other people’s reactions as a mirror of our own.
+
+Shit I’ve heard people say while watching ‘Chopped”: ‘ You can just tell she hates female contestants’ – ‘That guy is always critical of spicing. He probably finds curry bland.’ – ‘Can you believe she didn’t have one single positive thing to say?’—‘I wonder how well he’d do if given spam and octopus to work with?’
+
+Discussing these reactions and comments with writers directly after watching the shows would be effective as everyone’s gripes, mine included, would be ‘top of mind.’
+
+Now, of course, some of observations may be true, and being human, I can’t say something similar hasn’t crossed my mind or come out of my mouth. That said, I think those of us who write are best served by working to stay open and receive feedback with the best face possible. If you’ve offered your work up to be scrutinized, then listen – I mean really listen – to what a reader has to say, and then process their perceptions like a professional. In other words, suck it up, take notes, be polite, then figure out if the reader’s opinion is worth acting on later.
+
+If you genuinely wish to hear feedback to improve your work, the most valuable comments you can hope for are both honest and well-informed. Such comments should be acknowledged with grace or the best professional mask one can muster. Why? Because a listener’s negative reaction can shut the person talking down in a heartbeat. –And this warrants repeating: unless, someone makes a personal attack, they are not criticizing you as an artist but whatever they’ve been kind enough to read.
+
+I regularly encourage those who read for me to scrutinize each piece like a complete stranger. Because a stranger will not cut me slack. They opened the book, there’s my story, and judgement begins on the first sentence they happen to read. If I fail with nine out of ten readers, then I’m wasting my time. But if I manage to delight, interest, and entertain them – chances are they’ll recommend my work to a friend.
+
+Then and only then, will I have one less stranger and one more reader.
+
+### Books worth Looking Into
+
+https://aj-ferguson.com/2015/03/books-worth-looking-into/ · 2015-03-19
+
+Archived from 2015 · originally published March 19, 2015
+
+Mr. Elphinston talked of a new book that was much admired, and asked Dr. Johnson if he had read it. Johnson: “I have looked into it.” “What,” said Elphinston, have you not read it through?” Johnson, offended at being thus pressed, and so obliged to his own cursory mode of reading, answered tartly, “No, Sir; do you read books through?” ~ Boswell, The Life of Samuel Johnson
+
+Life’s too short to read fiction that sucks. I’ve little patience for it, and each time I add a novel to my ‘must read’ list, my patience grows that much shorter. Once it becomes obvious there’s little, if anything, to be gained from reading a novel or collection, it gets tossed aside.
+
+But there are books worth ‘looking into,’ even if you only read sections of them. Making this call is easy when it comes to nonfiction or short-story collections. But when it comes to novels, the idea becomes somewhat contentious. Why? Because, generally speaking, a novel is presented as a unified story. Many readers who fail to read a novel in its entirety feel as if they’ve failed somehow.
+
+Bullshit.
+
+There’s no point in reading something ‘just because.’ Of course, if that’s your thing, then more power to you. But there are plenty of readers who’d rather take their time with what’s great than read tepid prose while half asleep for ‘street cred.’
+
+That said, it’s equally important not to be discouraged from seeking out gems in a sea of mediocrity. So I’m working on a series of posts about novels and short story collections that contain brilliant writing and compelling moments that stuck with me, yet I find severely lacking when evaluated as a whole. Some of these titles are books I endured to to the bitter end. Others – not so much.
+
+Why do this? Certainly not because I have anything against the authors. I make it a point to separate a specific work from a body of work and do my best not to allow one to affect the other. Nabokov, in an interview, said something very similar, and I’ve been gloating ever since.
+
+No, I’m doing this for a variety of reasons, which, I hope will become apparent as time goes on.
+
+Anyway, as an example of a book worth looking into, I have the perfect candidate, Don DeLillo’s, Underworld.
+
+I’ll be posting more examples as I remember or discover them.
+
+### Flawed with a Gem of Greatness: Underworld by Don DeLillo
+
+https://aj-ferguson.com/2015/05/flawed-with-a-gem-of-greatness-underworld-by-don-delillo/ · 2015-05-19
+
+Archived from 2015 · originally published May 19, 2015
+
+As mentioned in an [earlier post](/2015/03/books-worth-looking-into/), there are books worth reading, and then are books worth looking into. This is fairly common in regards to short story collections, and books of non-fiction, but novels that fall into this category are a rare breed – an anomaly. For my money, Underworld by Don DeLillo is a good example of such an anomaly.
+
+Underworld opens with one of the most compelling and ambitious chapters I’ve ever read. Unfortunately, I found the rest of the novel to be a bore. The good news is the opening chapter can now be purchased as a stand-alone novella, which I’ll talk about shortly.
+
+The novel opens with the deciding game of the 1951 pennant race between the Giants and the Dodgers. DeLillo’s ability to capture a multitude of voices and the spectacle of this event is nothing short of genius. In addition to a number of working-class perspectives, some of the other characters inhabited and heard from include: Jackie Gleeson, J. Edgar Hoover, Russ Hodges, and Frank Sinatra.
+
+In Underworld, this chapter is titled “The Triumph of Death.” And while the explicit focus is the Giants Dodgers game and the fabled ‘shot heard round the world,’ a number of subtexts and events run through the piece that gesture to a much grander scope of history unfolding around this crowd of 35,000 people so intently focused on the ballgame. The character used to deliver these larger implications is J. Edgar Hoover, who is far more fascinated by an image of [Bruegel’s painting](https://en.wikipedia.org/wiki/The_Triumph_of_Death), which happens to fall into his lap, than he is the ballgame.
+
+There’s so much going on in this story, I find something different and new each time I read it. And that’s the[ touchstone of great fiction](/2011/05/cultural-add-writing-fiction-and-nabakovs-touchstone/).
+
+The ballgame, which occurred on October 3rd, 1951 serves as ‘the event,’ which informs the rest of the novel, affects a number of characters, and provides an often invisible point of connection. I could say more. I could be much more specific and accurate with details, but I’m not going to be. This reductive, thumbnail sketch of the story’s concept is more interesting than the rest of the novel’s characters and events.
+
+Luckily, you can [purchase](https://www.amazon.com/Pafko-at-Wall-A-Novella/dp/0743230000)) this chapter as it first appeared, as a stand-alone novella titled, “Pafko at the Wall.” First published in Harper’s Magazine, the story can be gotten on the cheap as an e-book or hardcover.
+
+I have no idea if DeLillo was working on Underworld before “Pafko at the Wall” was published or if he was prompted to do so by the success of the novella. My gut feeling is the latter of the two is what occurred, but I haven’t seriously researched the subject. What I do know is this: I consider the chapter/novella to be an amazing pieces of fiction, one to be sought out and consumed.
+
+I wouldn’t bother reading the novel unless I was having trouble falling asleep.
+
+### How Watching Great Movies Can Help You Learn to Write Better Dialogue
+
+https://aj-ferguson.com/2016/05/why-watching-great-movies-can-help-you-learn-to-write-better-dialogue/ · 2016-05-14
+
+Archived from 2016 · originally published May 14, 2016
+
+Do you want to write better dialogue? If so, there are a number of ways to go about it. One is to read and re-read books containing dialogue-driven scenes you admire – if you’re a writer then I assume you’re already voracious reader – another is to watch and deconstruct films which contain the kind of exchanges you want to evoke in you’re writing. I advocate for doing both as deconstructing my favorite moments in fiction and film helped me write dialogue effectively.
+
+While there’s no substitute for reading great fiction, watching movies is useful for entirely different reasons. Because movies allow you to hear the way language sounds when it’s delivered by professionals trained to use language for maximum effect. Watching and active listening allows you to dial in on the way vocabulary, syntax, diction, and tone are deployed in a scene to effectively evoke a character that’s attempting to convince, plead with, seduce, flatter, interrogate, or intimidate others.
+
+And thanks to the internet, watching your favorite movie clips is often free. Additionally, having the clip playing on a screen on your desk allows you to watch and re-watch a scene in order to break it down into its composite elements.
+
+Just one word of caution – be selective in the films you choose to study.
+
+“The bad artists imitate, the great artists steal,” says Pablo Picasso. So, personally, I aim to steal from the best. After all, why take the time and effort to lift costume jewels when a bit of effort will yield real gems? Don’t get me wrong. I read and watch my fair share of garbage. But while I indulge in all kinds of gratuitous reading, TV, and movies, I don’t waste time actively studying scenes which lack challenging material.
+
+Does this kind of exercise really work?
+
+I can only state with certainty that it works for me. Often I’ll come away from deconstructing a scene with tricks, strategies, and ideas I’m able to deploy immediately in my own writing. Other times, I know and understand how an effect was achieved but will have little use for it in a current project. I’m okay with this because I’d prefer to have more tools at hand than less. And, just as reading great sentences will certainly improve one’s writing, I believe listening to and internalizing great dialogue can only help me in the quest to write better scenes of my own.
+
+So how’s this done?
+
+In my next post, I’ll demonstrate how I break a scene down and extract the reasons I think it works. In later posts, I’ll look at a number of other lessons films can teach writers and list ‘writerly’ movies that I repeatedly return to in order to hone my craft.
+
+### Sexy Beast – A Masters Course in Dialogue
+
+https://aj-ferguson.com/2016/09/sexy-beast-a-masters-course-in-dialogue/ · 2016-09-20
+
+Archived from 2016 · originally published September 20, 2016
+
+### Writing Better Dialogue – Part 1 What’s Left Unsaid
+
+When looking to freshen up dialogue, there are certain movies I return to. One of them is _Sexy Beast_. The hackneyed “one-last-job” plot is minor irritant, but Jonathan Glazer comes at it from odd angles and has a brilliant screenplay to work with. Make no mistake, superb dialogue gives this flick its sizzle. _Sexy Beast’s_ most memorable scenes occur between a sociopathic gangster named, Don Logan (Ben Kingsley) and a retired safe cracker, Gal Dove (Ray Winstone). I’ll be examining one of these scenes, but before we get into it, the screenplay itself merits a few words.
+
+The original screenplay, by Louis Mellis and David Scinto, sparkles under scrutiny. In fact, Ben Kingsley’s stated that the cast delivered every exclamation and expletive as it appears in the script [without improvisation](http://www.yorkshirepost.co.uk/what-s-on/cinema/film-preview-learning-to-drive-1-7962757). Having compared the film to the script, I found Kingsley’s claims to be slightly exaggerated – but only slightly. Changes were made but are so minor they hardly count.
+
+So what’s this movie about?
+
+#### **A Synopsis of the Plot:**
+
+_After nine years in prison, ex-safecracker Gal Dove leaves London and retires in rural Spain with his wife Deedee. Gal and Deedee are deeply in love and enjoying life in their remote villa when Gal’s past life as a criminal catches up with him. A ruthless gangster named Don Logan arrives determined to convince Gal to take part in a big job. Although he’s terrified of Don and the people he represents, Gal doesn’t want to risk returning to jail, losing Deedee, or being sucked back into the game. So Gal stubbornly, but politely, refuses to take the job. This leads to a ferocious battle of wills between Don and Gal. Ultimately, Gal’s forced to take the job in order to protect Deedee, but his participation doesn’t happen quite the way Don has it worked out._
+
+#### **Scene One: Confrontation at the Villa**
+
+**Some Context **– A few days prior, Gal learns that Don Logan is flying over to discuss a job. Merely hearing Logan’s name is enough to visibly rattle Gal. Jackie and Aitch, two friends who also have criminal ties in London, pick Don up at the airport and drive him to Gal and Deedee’s villa. After a tense and awkward attempt at small talk, Aitch takes Jackie and Deedee out to dinner leaving Don and Gal alone to discuss business.
+
+---
+
+[Exterior of Gal Dove’s villa. Day. The sun’s painfully bright as Don and Gal walk onto the patio, beers in hand. Don takes it all in.]
+
+Don: Yeah, this is all right, innit…Not bad….(points at pool) What’s that?
+
+Gal: …’S a swimmin’ pool…
+
+Don: ‘S a bath, innit?
+
+Gal: We ‘ad an accident…
+
+Don: Accident?
+
+Gal: Yeah, this boulder come rollin’ down the hill… just missed me….Smashed some tiles. Look…
+
+Don: (Looks down)
+
+[We see the bottom of a large empty pool. The majority of the pool’s bottom and sides are blindingly white in the Spanish sun except for two massive, tile hearts which dominate the shot. One heart’s red, the other’s pink. They overlap. Just where the hearts meet a giant hole and rubble disfigures them.]
+
+Don: You happy here?
+
+Gal: Yeah. Very.
+
+(Don walks over to sit at a patio table, sets the beer down directly in front of him, and straightens the chair. Gal joins him.)
+
+Don: What did Jackie say?
+
+Gal: (pause) Just that somethin’ was ‘appenin’.
+
+Don: Which it is. And?
+
+Gal: That you were planning something.
+
+Don: And you said?
+
+Gal: Well I didn’t say much, just listened.
+
+Don: She put a question to you.
+
+Gal: Yeah.
+
+Don: Which was?
+
+Gal: That you thought of me.
+
+Don: To which you said?
+
+Gal: Well, she probably told you.
+
+Don: Told me nothin’.
+
+Gal: Look, Don…
+
+Don: Look, Don?
+
+Gal: It’s like this.
+
+Don: Like what?
+
+Gal: I’m…retired.
+
+Don: (A snort of contempt) Are ya?
+
+Gal: ‘Fraid so….I haven’t… not got lots of money. I got enough. I’d do anythin’ not to offend you, but I can’t take part. I’m not really up to it.
+
+Don: Not up to it?
+
+Gal: No, I’m not.
+
+Don: I see.
+
+Gal: I’d be useless.
+
+Don: Useless.
+
+Gal: I would be.
+
+Don: In what way?
+
+Gal: In every fuckin’ way!
+
+Don: Why’re you swearin’? I’m not swearin’…
+
+(A tense moment of silence)
+
+Don: Listen Gal, I’m gonna tell you a little story. (Turns his chair sideways and begins)
+
+Don: I know a bloke who knows a bloke who knows a bloke.
+
+[Flashback to Don home in London watching TV. The phone rings. Don picks up and says] Hello?
+
+Don: Now, you know this bloke.
+
+Gal: Do I?
+
+Don: This is a bloke you know.
+
+[An extended series of flashbacks continue explaining how Don Logan hears of the job and how it came about. Essentially, a well-heeled gangster named Teddy Bass attends a party/orgy where he’s meets and is “insulted” (violated?) by a snobbish banking executive. Motivated partly by revenge, Teddy Bass gets the idea of breaking into a high-security vault containing safety deposit boxes. Because the firm which runs the vault caters to ultra wealthy customers, the gangster figures on a good score while getting even.]
+
+Don: We’re looking at Saturday, but you’re needed in London this Friday.
+
+Gal: It’s a bit sudden, innit?
+
+Don: Sudden? No, it’s very far from sudden. Teddy’s been working on this for five months. Stan almost that. I’ve been in on it for two. It’s not sudden. Preparation. Preparation. Preparation. (slight pause) But as far as the actual job’s concerned, It’s a piece of piss. A monkey could do it! ‘S why I thought of you! (Smiling)
+
+Gal: Cheers, Don.
+
+Don: You’re at the Grosvenor, yer name’s Rowntree – like Smarties – like Shaft. If they give you a pull, you’re just over to see some friends. Social visit. Family. That sort of thing. Someone’ll call you…pick you up. Probably Mike.
+
+(Gal is nodding non-committally)
+
+Don: What’s that supposed to mean?
+
+Gal: (absently) What?
+
+Don: That stupid noddin’ you’re doin’?.
+
+(Tense pause as they stare at one another.)
+
+Don: Is this a fuck-off, Gal?
+
+Gal: (pause) No, course not.
+
+Don: Are you sayin’ no?
+
+Gal: No.
+
+Don: Is that what you’re sayin’?
+
+Gal: Not exactly.
+
+Don: What are you saying?
+
+Gal: I’m just sayin’…Thanks an’ all that, thanks for thinkin’ of me, but I’m just gonna’ have to turn this opportunity down.
+
+Don: (Fast and angry) No, you’re just gonna’ ave to turn this opportunity yes!
+
+Gal: I’m not exactly match fit.
+
+Don: You seem all right to me.
+
+Gal: No, not really, Don.
+
+Don: You look fine.
+
+Gal: I’m not, I’m-
+
+Don: Do the job.
+
+Gal: What?
+
+Don: Do the job.
+
+Gal: No, Don.
+
+Don: Yes.
+
+Gal: No.
+
+Don: Yes.
+
+Gal: No.
+
+Don: Yes.
+
+Gal: I can’t.
+
+Don: Can.
+
+Gal: I can’t…
+
+Don: Fat cunt.
+
+Gal: Don’t do this, Don
+
+Don: Do what? What am I doin’?!
+
+Gal: This.
+
+Don: This? This what?
+
+Gal: Come on, Don.
+
+Don: There’s a boy lookin’ at us.
+
+[Gal looks around to see Enrique, a boy of thirteen or fourteen. He’s standing beside the house looking concerned.]
+
+Gal: (Stands up, feigning normality) Go ‘ome, son. Go on. I don’t need you today. Go on, go ‘ome.
+
+[Enrique doesn’t move. He eyeballs Don who pointedly looks away.]
+
+Gal: Go ‘ome!
+
+[Enrique, reluctantly, leaves.]
+
+Don: (Turns back to stare at Gal) Who was that?
+
+Gal: A Spanish kid who ‘elps me ’round the house. ‘S nice kid.
+
+(Gal breathes deep. Collects himself.)
+
+Gal: D’ya wanna go into town, Don? ‘Ave a drink? Show you round the place?
+
+Don: If you like. I’m not fussed.
+
+[Gal collects his cigarettes and heads toward the house. Don rushes after him talking quickly as Gal retreats inside.]
+
+Don: You’re on for two percent – two and a ‘alf – maybe even three – depends on the usual bumflufferies. But it’s not about the money with you and me is it, Gal? It’s the charge. It’s the bolt. It’s the buzz. It’s the sheer fuckoffness of it all! Am I right!?
+
+---
+
+##### What’s Stated Vs. What’s Left Unsaid
+
+What can we learn about effective dialogue from studying this scene? Lets begin by thinking about what is and isn’t being said because over written dialogue is a common problem. Fledgling writers often mistake melodrama for drama and have characters making passionate threats or begging for mercy long before they’ve “earned it.” This is a common tendency for a culture awash in poorly written television shows. Don’t get me wrong, there’s plenty of great TV out there, but you have to actively look for it and recognize when a a show’s characters are merely regurgitating soap-opera dialogue in different costumes.
+
+Disregarding stylistic outliers, the best dialogue delivers the information an audience needs while omitting what’s obvious. Learning to walk the fine line between giving up or withholding too much information is certainly worth the effort.
+
+So where are the gaps in the dialogue above, and what can we learn from them? Take a look at the opening lines of this scene one more time:
+
+Don: What did Jackie say?
+
+Gal: (pause) Just that somethin’ was ‘appenin’.
+
+Don: Which it is. And?
+
+Gal: That you were planning something.
+
+Don: And you said?
+
+Gal: Well I didn’t say much, just listened.
+
+Don: She put a question to you.
+
+Gaol: Yeah.
+
+Don: Which was?
+
+Gal: That you thought of me.
+
+Don: To which you said?
+
+Gal:Well, she probably told you.
+
+Don: Told me nothin’.
+
+Gal: Look, Don…
+
+Don: Look, Don?
+
+Gal: It’s like this.
+
+Don: Like what?
+
+Gal: I’m…retired.
+
+Don: (A snort of contempt) Are ya?
+
+What do we learn about Don in this brief exchange? For starters, we learn Don Logan’s a sadist, a bully, and dangerous. This might seem painfully obvious, but lets think about _why_ it’s obvious – what is said – what is _not_ said – and why we learn these things with an economy of language.
+
+- Don never explicitly threatens Gal. It’s quite obvious he’s dangerous, so he doesn’t have to spell anything out. In fact, it’s the omission of threats that help to keep him terrifying. If Don stated what he’s capable of, those statements would undermine all the bottled up ferocity and tension running through this scene.
+
+- Seeing and hearing how much Gal fears Don leaves it to the viewer’s imagination as to what he’s capable of. It’s an old theater trick to have death or torture occur off stage. One of the reasons behind this move is the audience fills in the gaps of what happened by imagining their own worst fears. Similarly, the omission of threats forces the audience to speculate what Don might do if Gal insults him.
+
+- On the other hand, we learn a lot by what Don does say and how he says it. For example, we quickly discover he’s a sadist and a bully when he asks Gal a series of questions which serve no other purpose than to see his victim squirm. The more Gal avoids committing to an answer, the more questions Don asks.
+
+- Don clearly enjoys torturing Gal as a ‘side benefit’ to his bullying technique. Don Logan gets what he wants because people fear him, and he revels in this fact. So when Gal doesn’t fold and immediately agree to do the job, Don begins to use a number of childish yet effective tactics to maintain control of the exchange while keeping Gal off balance at the same time. For example, Don repeats Gal’s statements as questions, openly mocks or states the complete opposite to direct answers he doesn’t like, and turns the merest hint of a compliment into an insult.
+
+But what do we learn about Gal? At first glance, it might not seem like we learn much more than he is afraid, but closer inspection yields two key points.
+
+- Gal is neither resigned nor panicked. He’s determined not to do the job and is playing the game in his own way. Yes, Don is in a position of power, but he isn’t fully in control. Gal’s reluctance dictates the halting tempo of the conversation. His hyper-terse answers deny Don’s ability to coerce him to say anything more than is absolutely necessary. At one point, Gal avoids responding directly by saying, “she probably told you.” In short, these answers, or lack of them, show Gal is only willing to give Don as much information as the other man works for.
+
+- Gal understands having information is dangerous. Possession of information as a liability or advantage is a prominent theme in this film, and Gal’s reluctance to talk about the ‘something’ that’s happening is early evidence of it.
+
+If you keep these points in mind, and read the scene through again, the pattern of emotional beats – and some of the strategies used to evoke them – become quite clear.
+
+I’ll probably write up a post that maps out the beats at some point. For now, I’ll just say, there’s a time and place for a character to state something explicitly, but many times it’s more effective to leave things unsaid. Furthermore, you can communicate volumes of information using small exchanges, which provide the advantage of being organic while pulling double duty of both characterization and plot development.

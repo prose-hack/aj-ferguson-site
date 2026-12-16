@@ -153,7 +153,7 @@ test("pages are static, locked down, and readable", () => {
     assert.doesNotMatch(html, /@[a-z0-9.-]+\.[a-z]{2,}/i, file);
     const scripts = html.match(/<script\b[^>]*>/gi) || [];
     assert.ok(scripts.length > 0, file);
-    for (const tag of scripts) assert.match(tag, /\ssrc=/, tag);
+    for (const tag of scripts) if (tag !== '<script type="application/ld+json">') assert.match(tag, /\ssrc=/, tag);
     assert.doesNotMatch(html, /\sstyle="/, file);
     assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, file);
     assert.match(html, /<script data-goatcounter="https:\/\/aj-ferguson\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/, file);

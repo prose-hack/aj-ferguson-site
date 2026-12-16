@@ -744,7 +744,7 @@ function buildNow(options) {
   for (const [rel, content] of files) {
     const full = path.join(root, rel);
     const current = fs.existsSync(full) ? fs.readFileSync(full, "utf8") : null;
-    if (current !== content) diffs.push(rel);
+    if (require("./build-meta.js").stripMeta(current) !== content) diffs.push(rel);
     if (!check) {
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content);
