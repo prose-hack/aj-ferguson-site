@@ -206,13 +206,13 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/assets\/images\/painted-door\.jpg"/);
   assert.doesNotMatch(page, /\sstyle="/);
   assert.doesNotMatch(page, /onclick=|mailto:|tel:/i);
-  for (const tag of page.match(/<script\b[^>]*>/gi) || []) assert.match(tag, /\ssrc=/);
+  for (const tag of page.match(/<script\b[^>]*>/gi) || []) if (tag !== '<script type="application/ld+json">') assert.match(tag, /\ssrc=/);
   assert.match(page, /<script src="\/assets\/menu\.js"><\/script>/);
   assert.match(page, /<script src="\/assets\/analytics\.js"><\/script>/);
   assert.match(page, /<script data-goatcounter="https:\/\/aj-ferguson\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/);
   assert.ok(page.indexOf("/assets/analytics.js") < page.indexOf("gc.zgo.at/count.js"));
   assert.match(page, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  assert.equal((page.match(/<script\b/gi) || []).length, 3);
+  assert.equal((page.match(/<script\b/gi) || []).length, 4);
 
   const now = fs.readFileSync(path.join(root, "now/index.html"), "utf8");
   const mini = cal.renderMini(posts, 2026, 12);

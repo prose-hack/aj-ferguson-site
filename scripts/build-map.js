@@ -289,7 +289,7 @@ function renderLlms(sections, posts, pubs, root) {
     }
     lines.push("");
   }
-  lines.push("## Optional", "", "- [Feed](" + SITE + "/feed.xml): Now notes as Atom.", "- [Sitemap](" + SITE + "/sitemap.xml): Every page, for search engines.", "");
+  lines.push("## Optional", "", "- [Feed](" + SITE + "/feed.xml): Now notes as Atom.", "- [Full text](" + SITE + "/llms-full.txt): The text of the pages, in Markdown, in one file.", "- [Sitemap](" + SITE + "/sitemap.xml): Every page, for search engines.", "");
   return lines.join("\n");
 }
 
@@ -376,7 +376,7 @@ function buildMap(options) {
   for (const [rel, content] of files) {
     const full = path.join(root, rel);
     const current = fs.existsSync(full) ? fs.readFileSync(full, "utf8") : null;
-    if (current !== content) diffs.push(rel);
+    if (require("./build-meta.js").stripMeta(current) !== content) diffs.push(rel);
     if (!check) {
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content);
@@ -384,7 +384,9 @@ function buildMap(options) {
     }
   }
   if (check && diffs.length) throw new Error("generated site map files differ:\n" + diffs.join("\n"));
-  return { written: written, diffs: diffs };
+  // Discoverability metadata (canonical, cards, JSON-LD, rel=me, microformats) and llms-full.txt.
+  const meta = require("./build-meta.js").buildMeta({ root: root, check: check });
+  return { written: written.concat(meta.written), diffs: diffs.concat(meta.diffs) };
 }
 
 if (require.main === module) {
