@@ -1,15 +1,14 @@
 /*
  * Extra visit events for GoatCounter.
  *
- * assets/count.js is GoatCounter's own script, unmodified. It sends the
- * pageview, forwards the query string (utm_campaign, utm_source, ref), and
- * honors https://aj-ferguson.com/#toggle-goatcounter. This file only adds
- * events. Load it first so window.goatcounter is set before count.js runs.
+ * The page loads GoatCounter's count.js from https://gc.zgo.at/count.js,
+ * with data-goatcounter="https://aj-ferguson.goatcounter.com/count".
+ * That script sends the pageview, forwards the query string, and honors
+ * https://aj-ferguson.com/#toggle-goatcounter. This file only adds events.
+ * Load it first so window.goatcounter is set before count.js runs.
  *
- * Nothing is sent until both of these are filled in:
- *
- *   provider   null or "goatcounter"
- *   siteId     GoatCounter site code (the CODE in https://CODE.goatcounter.com)
+ *   provider   "goatcounter"
+ *   siteId     aj-ferguson
  */
 (function (root, factory) {
   var api = factory();
@@ -32,11 +31,11 @@
   "use strict";
 
   var ANALYTICS_CONFIG = {
-    provider: null,
-    siteId: null
+    provider: "goatcounter",
+    siteId: "aj-ferguson"
   };
 
-  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://*.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://*.goatcounter.com https://gc.zgo.at; upgrade-insecure-requests";
+  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at; upgrade-insecure-requests";
   var CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "ref"];
   var SCROLLS = { 25: 1, 50: 1, 75: 1, 100: 1 };
   var BUCKETS = [30, 60, 120, 300];

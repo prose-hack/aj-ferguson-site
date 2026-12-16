@@ -31,18 +31,18 @@ python3 -m http.server 4000
 
 Open `http://127.0.0.1:4000/now/`.
 
-The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus the GoatCounter collector (`https://*.goatcounter.com` and `https://gc.zgo.at`).
+The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus `https://gc.zgo.at` and `https://aj-ferguson.goatcounter.com`.
 
 ## Visits
 
-Public pages load two scripts from this site. `assets/count.js` is GoatCounter's own script, unchanged. `assets/analytics.js` adds the events below and must come first. `/admin/` loads neither.
+Public pages load `assets/analytics.js` and then GoatCounter's count.js from `https://gc.zgo.at/count.js`, with `data-goatcounter="https://aj-ferguson.goatcounter.com/count"`. `assets/analytics.js` adds the events below and must come first. `/admin/` loads neither.
 
-Nothing is counted until two values at the top of `assets/analytics.js` are set:
+The two values at the top of `assets/analytics.js` are set:
 
-- `provider` — `null` or `"goatcounter"`.
-- `siteId` — the GoatCounter site code, the `CODE` in `https://CODE.goatcounter.com`.
+- `provider` — `"goatcounter"`.
+- `siteId` — `aj-ferguson`, the code in `https://aj-ferguson.goatcounter.com`.
 
-Leave `provider` as `null` and the collector is not called. Do Not Track and Global Privacy Control do the same. The scripts set no cookie and no visitor id.
+Set `provider` back to `null` and the collector is not called. Do Not Track and Global Privacy Control do the same. The scripts set no cookie and no visitor id.
 
 To leave your own browser out, open <https://aj-ferguson.com/#toggle-goatcounter>. GoatCounter's script stores one small flag, `skipgc`, in this browser's localStorage. That is an opt-out, not a visitor id. Open the same address again to remove the flag and count this browser again. A preview on localhost is not counted. Adding `?analytics=0` skips that one view.
 
@@ -92,7 +92,8 @@ That note is the place to capture the work: a summary, a check, a caption. It is
 `posts.json` already has room for them. The calendar does not invent players or buy buttons from that file.
 
 - `media` is `image`, `audio`, or `video`, each with a site path. In the post, use `<img>`, `<audio controls>`, or `<video controls playsinline>`. Files live in this repository. No iframes.
-- `image` on the post is the share picture. If it is `null`, the page uses `/assets/og/name-card.png`.
+- `image` on the post is the share picture. If it is `null`, the page uses `/assets/og/name-card.png`. A filename with no slash, saved beside the note, is that picture.
+- A picture on its own line takes its place from the title: `![description](photo.png "stack")`, `"left"`, `"right"`, `"frame"`, or `"behind"`. Stack is the whole picture, full width, with the words below it. Left and right sit beside the words and become full width on a narrow phone. Frame is a bordered picture in the column. Behind sits under the words.
 - `offers` is for a later shop: a title and a site path, nothing off-site. No offers are shown yet. Selling something means a page of our own, and a deliberate change to the content-security policy (`form-action` is `none` today). `renderOffer` and `renderMedia` in `assets/calendar.js` are the safe markup for that page. They refuse anything that is not a site path.
 
 A file whose `version` is not `1`, or a post with a bad date or a foreign URL, is dropped. Titles are text. They are never treated as HTML.

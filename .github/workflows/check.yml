@@ -36,7 +36,7 @@ jobs:
         if: github.actor != 'github-actions[bot]'
         run: |
           set -eu
-          git add -- posts.json feed.xml now/index.html
+          git add -- posts.json feed.xml now/index.html sitemap.xml
           git add -- now
           if git diff --cached --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"

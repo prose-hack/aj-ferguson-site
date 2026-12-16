@@ -11,9 +11,10 @@ const analytics = require("../assets/analytics.js");
 const goat = { provider: "goatcounter", siteId: "ajferguson" };
 const here = { path: "/now/", hostname: "aj-ferguson.com" };
 
-test("the shipped config does not enable GoatCounter", () => {
-  assert.deepEqual(analytics.config, { provider: null, siteId: null });
-  const off = analytics.countSettings(analytics.config, {}, here);
+test("the shipped config counts aj-ferguson and a blank config stays off", () => {
+  assert.deepEqual(analytics.config, { provider: "goatcounter", siteId: "aj-ferguson" });
+  assert.equal(analytics.countSettings(analytics.config, {}, here).endpoint, "https://aj-ferguson.goatcounter.com/count");
+  const off = analytics.countSettings({ provider: null, siteId: null }, {}, here);
   assert.equal(off.no_onload, true);
   assert.equal(off.endpoint, undefined);
   assert.equal(analytics.countSettings({ provider: "goatcounter", siteId: "" }, {}, here).endpoint, undefined);
@@ -161,8 +162,9 @@ test("clicks become rss, outbound, or nav paths", () => {
 test("the public policy allows GoatCounter and gc.zgo.at only", () => {
   const csp = analytics.publicCsp;
   assert.match(csp, /script-src 'self' https:\/\/gc\.zgo\.at/);
-  assert.match(csp, /img-src 'self' https:\/\/\*\.goatcounter\.com https:\/\/gc\.zgo\.at/);
-  assert.match(csp, /connect-src 'self' https:\/\/\*\.goatcounter\.com https:\/\/gc\.zgo\.at;/);
+  assert.match(csp, /img-src 'self' https:\/\/aj-ferguson\.goatcounter\.com https:\/\/gc\.zgo\.at/);
+  assert.match(csp, /connect-src 'self' https:\/\/aj-ferguson\.goatcounter\.com https:\/\/gc\.zgo\.at;/);
+  assert.doesNotMatch(csp, /\*\.goatcounter\.com/);
   assert.match(csp, /form-action 'none'/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|umami/);
 });

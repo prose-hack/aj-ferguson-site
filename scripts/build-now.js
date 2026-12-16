@@ -14,7 +14,13 @@ const analytics = require("../assets/analytics.js");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = analytics.publicCsp;
 const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p></footer>\n';
-const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n<script src="/assets/count.js"></script>\n';
+const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n'
+  + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n';
+const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
+const ICONS = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
+  + '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n';
+const COLUMN_WIDTH_PX = 690;
+const smallImageNotes = new Set();
 const MD_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.md$/;
 const HTML_RE = /^(\d{4})\/(\d{2})\/(\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)\/index\.html$/;
 
@@ -28,6 +34,12 @@ function formatDate(iso) {
   return parsed.d + " " + MONTHS[parsed.m - 1] + " " + parsed.y;
 }
 
+function publicDescription(post) {
+  const subtitle = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
+  if (subtitle) return subtitle;
+  return "A note from AJ Ferguson, " + formatDate(post.date) + ".";
+}
+
 function safeHref(url) {
   const local = cal.safeUrl(url);
   if (local) return local;
@@ -37,28 +49,239 @@ function safeHref(url) {
   return url;
 }
 
+function parseDestination(inside) {
+  let rest = inside.trim();
+  if (!rest || /[\n<>]/.test(rest)) return null;
+  let url = "";
+  if (rest[0] === "<") {
+    const end = rest.indexOf(">");
+    if (end < 1) return null;
+    url = rest.slice(1, end).trim();
+    rest = rest.slice(end + 1).trim();
+  } else {
+    const titleAt = rest.search(/\s+["']/);
+    if (titleAt === -1) {
+      if (/\s/.test(rest)) return null;
+      url = rest;
+      rest = "";
+    } else {
+      url = rest.slice(0, titleAt);
+      rest = rest.slice(titleAt).trim();
+    }
+  }
+  let title = "";
+  if (rest) {
+    const quote = rest[0];
+    if ((quote !== '"' && quote !== "'") || rest.length < 2 || rest[rest.length - 1] !== quote) return null;
+    if (rest.indexOf(quote, 1) !== rest.length - 1) return null;
+    title = rest.slice(1, -1);
+  }
+  if (!url || /[\s<>]/.test(url)) return null;
+  return { url: url, title: title };
+}
+
 function parseLink(src, i) {
   if (src[i] !== "[") return null;
   const close = src.indexOf("]", i + 1);
   if (close < 0 || src[close + 1] !== "(") return null;
   let depth = 1;
+  let quote = "";
   let j = close + 2;
   for (; j < src.length; j++) {
     const ch = src[j];
+    if (quote) {
+      if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      continue;
+    }
+    if (ch === "\n" || ch === "<") return null;
     if (ch === "(") depth++;
     else if (ch === ")") {
       depth--;
       if (depth === 0) break;
-    } else if (ch === " " || ch === "\n" || ch === "<") return null;
+    }
   }
-  if (depth !== 0) return null;
+  if (depth !== 0 || quote) return null;
   const text = src.slice(i + 1, close);
-  const url = src.slice(close + 2, j).trim();
-  if (text.includes("[")) return null;
-  return { text: text, url: url, end: j + 1 };
+  const dest = parseDestination(src.slice(close + 2, j));
+  if (!dest || text.includes("[")) return null;
+  return { text: text, url: dest.url, title: dest.title, end: j + 1 };
 }
 
-function renderInline(src) {
+const LOCAL_IMAGE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g|gif|webp|avif)$/i;
+
+function localImageFile(name, dir, pageUrl) {
+  if (typeof name !== "string" || !dir || !pageUrl) return null;
+  const file = name.trim();
+  if (!LOCAL_IMAGE.test(file) || file.includes("..")) return null;
+  const base = path.resolve(dir);
+  const full = path.resolve(base, file);
+  if (full !== path.join(base, file)) return null;
+  let stat;
+  try {
+    stat = fs.statSync(full);
+  } catch (err) {
+    return null;
+  }
+  if (!stat.isFile()) return null;
+  return cal.safeUrl(pageUrl.replace(/\/$/, "") + "/" + file);
+}
+
+function imageSrc(url, ctx) {
+  const site = cal.safeUrl(url);
+  if (site) return site;
+  if (!ctx) return null;
+  return localImageFile(url, ctx.dir, ctx.url);
+}
+
+function imagePlace(title) {
+  const name = String(title || "").trim().toLowerCase();
+  if (name === "left" || name === "right" || name === "frame" || name === "behind" || name === "stack") return name;
+  return "";
+}
+
+function imageFilePath(src, ctx) {
+  if (!ctx || !ctx.root || typeof src !== "string" || src.charAt(0) !== "/") return null;
+  const rel = src.slice(1);
+  if (!rel || rel.split("/").some((part) => part === "" || part === "." || part === "..")) return null;
+  const root = path.resolve(ctx.root);
+  const full = path.resolve(root, rel);
+  if (full !== path.join(root, rel)) return null;
+  return full;
+}
+
+function readHead(file) {
+  let fd;
+  try {
+    fd = fs.openSync(file, "r");
+    const size = fs.fstatSync(fd).size;
+    if (!size) return null;
+    const len = Math.min(size, 2 * 1024 * 1024);
+    const buf = Buffer.alloc(len);
+    const got = fs.readSync(fd, buf, 0, len, 0);
+    return got > 0 ? buf.subarray(0, got) : null;
+  } catch (err) {
+    return null;
+  } finally {
+    if (fd != null) {
+      try { fs.closeSync(fd); } catch (closeErr) { /* the read already failed */ }
+    }
+  }
+}
+
+function boundedSize(width, height) {
+  if (!Number.isInteger(width) || !Number.isInteger(height)) return null;
+  if (width < 1 || height < 1 || width > 20000 || height > 20000) return null;
+  return { width: width, height: height };
+}
+
+function pngSize(buf) {
+  if (buf.length < 24) return null;
+  if (buf[0] !== 0x89 || buf[1] !== 0x50 || buf[2] !== 0x4e || buf[3] !== 0x47) return null;
+  if (buf[4] !== 0x0d || buf[5] !== 0x0a || buf[6] !== 0x1a || buf[7] !== 0x0a) return null;
+  if (buf.toString("ascii", 12, 16) !== "IHDR") return null;
+  return boundedSize(buf.readUInt32BE(16), buf.readUInt32BE(20));
+}
+
+function gifSize(buf) {
+  if (buf.length < 10) return null;
+  const sig = buf.toString("ascii", 0, 6);
+  if (sig !== "GIF87a" && sig !== "GIF89a") return null;
+  return boundedSize(buf.readUInt16LE(6), buf.readUInt16LE(8));
+}
+
+function jpegSize(buf) {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 1 < buf.length) {
+    if (buf[i] !== 0xff) return null;
+    while (i < buf.length && buf[i] === 0xff) i++;
+    if (i >= buf.length) return null;
+    const marker = buf[i++];
+    if (marker === 0xd9 || marker === 0xda) return null;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    if (i + 1 >= buf.length) return null;
+    const len = buf.readUInt16BE(i);
+    if (len < 2 || i + len > buf.length) return null;
+    const sof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+    if (sof) {
+      if (len < 7) return null;
+      return boundedSize(buf.readUInt16BE(i + 5), buf.readUInt16BE(i + 3));
+    }
+    i += len;
+  }
+  return null;
+}
+
+function webpSize(buf) {
+  if (buf.length < 30) return null;
+  if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") return null;
+  const chunk = buf.toString("ascii", 12, 16);
+  if (chunk === "VP8X") {
+    return boundedSize(
+      1 + buf[24] + (buf[25] << 8) + (buf[26] << 16),
+      1 + buf[27] + (buf[28] << 8) + (buf[29] << 16)
+    );
+  }
+  if (chunk === "VP8 ") {
+    if (buf.length < 30 || buf[23] !== 0x9d || buf[24] !== 0x01 || buf[25] !== 0x2a) return null;
+    return boundedSize(buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff);
+  }
+  if (chunk === "VP8L") {
+    if (buf[20] !== 0x2f) return null;
+    const bits = buf.readUInt32LE(21);
+    return boundedSize((bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1);
+  }
+  return null;
+}
+
+function avifSize(buf) {
+  if (buf.length < 24 || buf.toString("ascii", 4, 8) !== "ftyp") return null;
+  const brand = buf.toString("ascii", 8, 12);
+  if (brand !== "avif" && brand !== "avis" && !buf.includes("avif")) return null;
+  for (let i = 12; i + 16 <= buf.length; i++) {
+    if (buf.toString("ascii", i, i + 4) !== "ispe") continue;
+    const size = boundedSize(buf.readUInt32BE(i + 8), buf.readUInt32BE(i + 12));
+    if (size) return size;
+  }
+  return null;
+}
+
+function imageDimensions(src, ctx) {
+  const file = imageFilePath(src, ctx);
+  if (!file) return null;
+  const buf = readHead(file);
+  if (!buf) return null;
+  return pngSize(buf) || gifSize(buf) || webpSize(buf) || jpegSize(buf) || avifSize(buf);
+}
+
+function imageTag(image, ctx) {
+  const src = imageSrc(image.url, ctx);
+  if (!src) return "";
+  const place = imagePlace(image.title);
+  const cls = place === "left" ? "float-left"
+    : place === "right" ? "float-right"
+    : place === "behind" ? "behind"
+    : place === "frame" ? "frame"
+    : place === "stack" ? "stack"
+    : "";
+  const size = imageSizeAttrs(src, ctx);
+  return "<img" + (cls ? ' class="' + cls + '"' : "") + ' src="' + escapeHtml(src) + '" alt="' + escapeHtml(image.text) + '"' + size + ">";
+}
+
+function imageSizeAttrs(src, ctx) {
+  const dim = imageDimensions(src, ctx);
+  if (dim && dim.width < COLUMN_WIDTH_PX && !smallImageNotes.has(src)) {
+    smallImageNotes.add(src);
+    console.warn("Image " + src + " is " + dim.width + "px wide, narrower than the reading column (about " + COLUMN_WIDTH_PX + "px). It stays at its natural size.");
+  }
+  return dim ? ' width="' + dim.width + '" height="' + dim.height + '"' : "";
+}
+
+function renderInline(src, ctx) {
   let out = "";
   let i = 0;
   while (i < src.length) {
@@ -73,8 +296,8 @@ function renderInline(src) {
     if (src.startsWith("![", i)) {
       const image = parseLink(src, i + 1);
       if (image) {
-        const safe = cal.safeUrl(image.url);
-        if (safe) out += '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '">';
+        const tag = imageTag(image, ctx);
+        if (tag) out += tag;
         i = image.end;
         continue;
       }
@@ -83,7 +306,7 @@ function renderInline(src) {
       const link = parseLink(src, i);
       if (link) {
         const href = safeHref(link.url);
-        const inner = renderInline(link.text);
+        const inner = renderInline(link.text, ctx);
         out += href ? '<a href="' + escapeHtml(href) + '">' + inner + "</a>" : inner;
         i = link.end;
         continue;
@@ -93,7 +316,7 @@ function renderInline(src) {
       const marker = src.slice(i, i + 2);
       const end = src.indexOf(marker, i + 2);
       if (end > i + 1) {
-        out += "<strong>" + renderInline(src.slice(i + 2, end)) + "</strong>";
+        out += "<strong>" + renderInline(src.slice(i + 2, end), ctx) + "</strong>";
         i = end + 2;
         continue;
       }
@@ -102,7 +325,7 @@ function renderInline(src) {
       const marker = src[i];
       const end = src.indexOf(marker, i + 1);
       if (end > i && src[end + 1] !== marker) {
-        out += "<em>" + renderInline(src.slice(i + 1, end)) + "</em>";
+        out += "<em>" + renderInline(src.slice(i + 1, end), ctx) + "</em>";
         i = end + 1;
         continue;
       }
@@ -113,38 +336,41 @@ function renderInline(src) {
   return out;
 }
 
-function renderBlock(block) {
+function renderBlock(block, ctx) {
   const lines = block.split("\n");
   if (lines.every((line) => /^[-*] /.test(line))) {
-    return "<ul>\n" + lines.map((line) => "<li>" + renderInline(line.slice(2)) + "</li>").join("\n") + "\n</ul>";
+    return "<ul>\n" + lines.map((line) => "<li>" + renderInline(line.slice(2), ctx) + "</li>").join("\n") + "\n</ul>";
   }
   if (lines.every((line) => /^\d+\. /.test(line))) {
-    return "<ol>\n" + lines.map((line) => "<li>" + renderInline(line.replace(/^\d+\. /, "")) + "</li>").join("\n") + "\n</ol>";
+    return "<ol>\n" + lines.map((line) => "<li>" + renderInline(line.replace(/^\d+\. /, ""), ctx) + "</li>").join("\n") + "\n</ol>";
   }
   if (lines.every((line) => /^> ?/.test(line))) {
-    const inner = renderMarkdown(lines.map((line) => line.replace(/^> ?/, "")).join("\n"));
+    const inner = renderMarkdown(lines.map((line) => line.replace(/^> ?/, "")).join("\n"), ctx);
     return "<blockquote>\n" + inner + "\n</blockquote>";
   }
   if (lines.length === 1) {
     const image = lines[0].startsWith("![") ? parseLink(lines[0], 1) : null;
     if (image && lines[0].endsWith(")") && image.end === lines[0].length) {
-      const safe = cal.safeUrl(image.url);
-      if (!safe) return "";
-      return '<figure class="figure"><img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(image.text) + '"></figure>';
+      const tag = imageTag(image, ctx);
+      if (!tag) return "";
+      const place = imagePlace(image.title);
+      if (place === "frame") return '<figure class="frame">' + tag.replace(' class="frame"', "") + "</figure>";
+      if (place) return tag;
+      return '<figure class="figure">' + tag + "</figure>";
     }
     const heading = /^(#{1,3}) (.+)$/.exec(lines[0]);
     if (heading) {
       const level = heading[1].length + 1;
-      return "<h" + level + ">" + renderInline(heading[2].trim()) + "</h" + level + ">";
+      return "<h" + level + ">" + renderInline(heading[2].trim(), ctx) + "</h" + level + ">";
     }
   }
-  return "<p>" + renderInline(lines.join(" ").trim()) + "</p>";
+  return "<p>" + renderInline(lines.join(" ").trim(), ctx) + "</p>";
 }
 
-function renderMarkdown(src) {
+function renderMarkdown(src, ctx) {
   const text = String(src || "").replace(/\r\n/g, "\n").trim();
   if (!text) return "";
-  return text.split(/\n{2,}/).map(renderBlock).filter(Boolean).join("\n");
+  return text.split(/\n{2,}/).map((block) => renderBlock(block, ctx)).filter(Boolean).join("\n");
 }
 
 function parseScalar(raw) {
@@ -239,15 +465,26 @@ function readNote(data, where) {
   return { body: body, credit: credit };
 }
 
-function renderNote(note) {
+function renderNote(note, ctx) {
   return '<aside class="credit" data-voice="agent">\n<p class="credit-who">Agent note</p>\n'
-    + renderMarkdown(note.body) + '\n<p class="credit-line">' + escapeHtml(note.credit) + "</p>\n</aside>";
+    + renderMarkdown(note.body, ctx) + '\n<p class="credit-line">' + escapeHtml(note.credit) + "</p>\n</aside>";
 }
 
-function renderPostPage(post, bodyHtml, noteHtml) {
-  const figure = post.image
-    ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"></figure>\n'
+function shareImageIsPlaced(bodyHtml, image) {
+  if (!image) return false;
+  const src = escapeHtml(image);
+  return bodyHtml.includes('class="float-right" src="' + src + '"')
+    || bodyHtml.includes('class="float-left" src="' + src + '"')
+    || bodyHtml.includes('class="behind" src="' + src + '"')
+    || bodyHtml.includes('class="stack" src="' + src + '"')
+    || bodyHtml.includes('<figure class="frame"><img src="' + src + '"');
+}
+
+function renderPostPage(post, bodyHtml, noteHtml, ctx) {
+  const figure = post.image && !shareImageIsPlaced(bodyHtml, post.image)
+    ? '<figure class="figure"><img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '"' + imageSizeAttrs(post.image, ctx) + "></figure>\n"
     : "";
+  const proseClass = bodyHtml.includes('<img class="behind"') ? "prose voice-author has-behind" : "prose voice-author";
   const note = noteHtml ? "\n" + noteHtml : "";
   const ogImage = post.image ? "https://aj-ferguson.com" + post.image : "https://aj-ferguson.com/assets/og/name-card.png";
   const ogAlt = post.image ? post.title : "AJ Ferguson";
@@ -255,13 +492,15 @@ function renderPostPage(post, bodyHtml, noteHtml) {
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>" + escapeHtml(post.title) + " — AJ Ferguson</title>\n"
-    + '<meta name="description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta name="description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + ICONS
+    + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
     + '<meta property="og:title" content="' + escapeHtml(post.title) + '">\n'
-    + '<meta property="og:description" content="' + escapeHtml(post.subtitle) + '">\n'
+    + '<meta property="og:description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta property="og:type" content="article">\n'
     + '<meta property="og:url" content="' + escapeHtml(pageUrl) + '">\n'
     + '<meta property="og:image" content="' + escapeHtml(ogImage) + '">\n'
@@ -269,11 +508,8 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
-    + '<nav id="site-nav"><ul>\n'
-    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
-    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
+    + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
+    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content" class="post column">\n'
@@ -281,7 +517,8 @@ function renderPostPage(post, bodyHtml, noteHtml) {
     + '<p class="kicker"><a href="/now/">Now</a></p>\n'
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
-    + '<div class="prose voice-author" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + '<p class="end"><a href="/now/">Back to Now</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
     + COLOPHON
     + '<script src="/assets/menu.js"></script>\n'
@@ -296,9 +533,11 @@ function renderIndex(posts) {
   const articles = posts.map((post) => {
     const id = seen.has(post.date) ? "" : " id=\"day-" + post.date + "\"";
     seen.add(post.date);
+    const subtitle = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
+    const sub = subtitle ? '<p class="sub">' + escapeHtml(subtitle) + "</p>\n" : "";
     return '<article class="entry"' + id + ">\n"
       + '<h2><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + "</a></h2>\n"
-      + '<p class="sub">' + escapeHtml(post.subtitle) + "</p>\n"
+      + sub
       + '<time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time>\n"
       + "</article>";
   }).join("\n");
@@ -309,6 +548,8 @@ function renderIndex(posts) {
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
     + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + ICONS
+    + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
     + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
     + '<meta property="og:title" content="Now — AJ Ferguson">\n'
@@ -320,11 +561,8 @@ function renderIndex(posts) {
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
-    + '<nav id="site-nav"><ul>\n'
-    + '<li><a href="/now/" aria-current="page">Now</a></li>\n'
-    + '<li><span class="soon">Work<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">Writing<small>Soon</small></span></li>\n'
-    + '<li><span class="soon">The Last Resort<small>Soon</small></span></li>\n'
+    + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
+    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content">\n'
@@ -357,7 +595,7 @@ function renderFeed(posts) {
       + '    <link href="' + escapeHtml(abs) + '"/>\n'
       + "    <id>" + escapeHtml(abs) + "</id>\n"
       + "    <updated>" + post.date + "T00:00:00Z</updated>\n"
-      + "    <summary>" + escapeHtml(post.subtitle) + "</summary>\n"
+      + "    <summary>" + escapeHtml(publicDescription(post)) + "</summary>\n"
       + "  </entry>";
   }).join("\n");
   return '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -430,6 +668,8 @@ function loadGenerated(root, manualUrls) {
     const slug = match[4];
     const url = "/now/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
     if (manualUrls.has(url)) throw new Error(url + " is hand-written; remove its index.md");
+    const postDir = path.join(root, "now", path.dirname(rel));
+    const ctx = { dir: postDir, url: url, root: root };
     const split = splitFrontMatter(fs.readFileSync(path.join(root, "now", rel), "utf8"));
     const data = split.data;
     if (typeof data.title !== "string" || !data.title.trim()) throw new Error(url + " needs a title");
@@ -438,10 +678,9 @@ function loadGenerated(root, manualUrls) {
     if (date !== pathDate) throw new Error("folder date " + pathDate + " does not match the date field " + (date || "(empty)") + " for " + url);
     let image = null;
     if (data.image != null && data.image !== "") {
-      if (typeof data.image !== "string" || !cal.safeUrl(data.image)) {
-        throw new Error(url + " has a share image that is not a site path");
-      }
-      image = data.image;
+      const raw = typeof data.image === "string" ? data.image.trim() : "";
+      image = cal.safeUrl(raw) || localImageFile(raw, postDir, url);
+      if (!image) throw new Error(url + " has a share image that is not a site path");
     }
     const record = normalizeOne({
       date: pathDate,
@@ -457,15 +696,26 @@ function loadGenerated(root, manualUrls) {
     posts.push({
       record: record,
       html: "now" + url.slice(4) + "index.html",
-      page: renderPostPage(record, renderMarkdown(split.body), note ? renderNote(note) : "")
+      page: renderPostPage(record, renderMarkdown(split.body, ctx), note ? renderNote(note, ctx) : "", ctx)
     });
   }
   return { posts: posts, files: found };
 }
 
+function renderSitemap(posts) {
+  const newest = posts[0].date;
+  const entries = [{ loc: "https://aj-ferguson.com/", lastmod: newest }, { loc: "https://aj-ferguson.com/now/", lastmod: newest }]
+    .concat(posts.map((post) => ({ loc: "https://aj-ferguson.com" + post.url, lastmod: post.date })));
+  return '<?xml version="1.0" encoding="utf-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + entries.map((entry) => "  <url><loc>" + escapeHtml(entry.loc) + "</loc><lastmod>" + entry.lastmod + "</lastmod></url>").join("\n")
+    + "\n</urlset>\n";
+}
+
 function buildNow(options) {
   const root = path.resolve((options && options.root) || path.join(__dirname, ".."));
   const check = Boolean(options && options.check);
+  smallImageNotes.clear();
   const manual = loadManual(root);
   const manualUrls = new Set(manual.map((post) => post.record.url));
   const generated = loadGenerated(root, manualUrls);
@@ -476,6 +726,7 @@ function buildNow(options) {
   files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
   files.set("now/index.html", renderIndex(posts));
   files.set("feed.xml", renderFeed(posts));
+  files.set("sitemap.xml", renderSitemap(posts));
   for (const post of generated.posts) files.set(post.html, post.page);
 
   const protectedHtml = new Set(manual.map((post) => post.html));

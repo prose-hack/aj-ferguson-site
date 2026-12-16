@@ -78,7 +78,6 @@ test("House Rules is the credited note, with no draft placeholder", () => {
     "AI proofreads for grammar and spelling only. It doesn't rewrite my thinking or add ideas.",
     "Anything an agent wrote is credited to that agent, right where it appears.",
     "Posts are short, about 500 words at most, and often unfinished: a partial picture, a rough map of what I'm thinking through.",
-    "Shipping something small beats polishing forever.",
     "Summarized by Face, my AI agent, from rules I dictated."
   ];
   for (const line of rules) {
@@ -93,6 +92,8 @@ test("House Rules is the credited note, with no draft placeholder", () => {
   assert.doesNotMatch(aside, /credit-sign|>Face</);
   assert.match(aside, /class="credit-line">Summarized by Face/);
   assert.match(post, /content="How this blog works\."/);
+  assert.match(post, /aria-current="true"/);
+  assert.doesNotMatch(post, /aria-current="page"/);
   assert.match(post, /og:image" content="https:\/\/aj-ferguson.com\/assets\/og\/name-card\.png"/);
 });
 
@@ -111,7 +112,9 @@ test("pages are static, locked down, and readable", () => {
     "index.html",
     "404.html",
     "now/index.html",
-    "now/2026/12/08/house-rules/index.html"
+    "now/2026/12/08/house-rules/index.html",
+    "now/2026/12/09/tunneling-sideways/index.html",
+    "now/2026/12/15/slop-grenades/index.html"
   ];
   const css = read("assets/site.css");
   for (const hex of ["#111", "#111111", "#3f3f3f", "#4d4d4d"]) {
@@ -121,14 +124,28 @@ test("pages are static, locked down, and readable", () => {
   assert.ok(contrastOnWhite("#3f3f3f") >= 4.5);
   assert.ok(contrastOnWhite("#4d4d4d") >= 4.5);
   assert.match(css, /\.prose, \.entry \.sub[\s\S]*font-weight: 400;/);
-  assert.match(css, /font-size: 20px;/);
+  assert.match(css, /\.prose, \.entry \.sub[\s\S]*font-size: 22px;/);
   assert.match(css, /max-width: 66ch;/);
+  assert.match(css, /body\.page main\.column \{\s*max-width: 66ch;/);
+  assert.ok(contrastOnWhite("#5c5c5c") >= 4.5);
+  assert.match(css, /\.tag \{[^}]*color: #5c5c5c;/);
+  assert.match(css, /\.tag \{[^}]*font-size: clamp\(13px, 1\.2vw, 14px\);/);
+  assert.match(css, /nav a:hover \{[^}]*text-decoration: underline;/);
+  assert.doesNotMatch(css, /nav a:hover \{ color: #8a8a8a/);
+  assert.match(css, /nav \{[^}]*visibility: hidden;/);
+  assert.match(css, /font-style:\s*italic[\s\S]*cormorant-garamond-400-italic\.woff2/);
+  assert.match(css, /body\.page \.post h1 \{\s*margin-bottom: 0\.65em;/);
   assert.match(css, /height: 100dvh;/);
   assert.match(css, /env\(safe-area-inset-top/);
   assert.match(css, /\.month \.cal td \{\s*height: 44px;/);
   assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic/);
   for (const file of pages) {
     const html = read(file);
+    assert.match(html, /<nav id="site-nav" inert aria-hidden="true">/, file);
+    assert.doesNotMatch(html, /class="soon"/, file);
+    assert.match(html, /rel="icon" href="\/assets\/favicon\.svg"/, file);
+    assert.match(html, /rel="apple-touch-icon" href="\/assets\/apple-touch-icon\.png"/, file);
+    assert.match(html, /rel="preload" href="\/assets\/fonts\/cormorant-garamond-400\.woff2" as="font" type="font\/woff2" crossorigin/, file);
     assert.match(html, /Content-Security-Policy/, file);
     assert.match(html, /form-action 'none'/, file);
     assert.match(html, /script-src 'self'/, file);
@@ -139,13 +156,36 @@ test("pages are static, locked down, and readable", () => {
     for (const tag of scripts) assert.match(tag, /\ssrc=/, tag);
     assert.doesNotMatch(html, /\sstyle="/, file);
     assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, file);
-    assert.match(html, /<script src="\/assets\/count\.js"><\/script>/, file);
-    assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("/assets/count.js"), file);
+    assert.match(html, /<script data-goatcounter="https:\/\/aj-ferguson\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/, file);
+    assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("gc.zgo.at/count.js"), file);
     assert.match(html, /This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting\./, file);
-    assert.doesNotMatch(html, /src="[^"]*gc\.zgo\.at|umami/i, file);
+    assert.doesNotMatch(html, /umami/i, file);
   }
   assert.match(read("404.html"), /class="page missing"/);
   assert.doesNotMatch(read("admin/index.html"), /analytics\.js|\/assets\/count\.js/);
   assert.match(read("index.html"), /Knowledge, made ready for people and AI/);
+  assert.match(read("index.html"), /cormorant-garamond-300\.woff2/);
+  assert.doesNotMatch(read("now/index.html"), /cormorant-garamond-300/);
+  const sideways = read("now/2026/12/09/tunneling-sideways/index.html");
+  assert.match(sideways, /name="description" content="A note from AJ Ferguson, 9 December 2026\."/);
+  assert.match(sideways, /og:description" content="A note from AJ Ferguson, 9 December 2026\."/);
+  assert.match(sideways, /pasted-image-1796848631569\.webp" alt="[^"]*" width="329" height="286"/);
+  assert.doesNotMatch(sideways, /pasted-image-1796848631569\.png/);
+  assert.match(sideways, /<p class="end"><a href="\/now\/">Back to Now<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(read("now/2026/12/08/house-rules/index.html"), /Back to Now/);
+  assert.match(read("404.html"), /name="robots" content="noindex"/);
+  assert.match(read("404.html"), /<h1>That page isn't here\.<\/h1>/);
+  assert.match(read("404.html"), /<a href="\/">Home<\/a><a href="\/now\/">Now<\/a>/);
+  const map = read("sitemap.xml");
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/now\/<\/loc>/);
+  assert.match(map, /house-rules/);
+  assert.match(map, /tunneling-sideways/);
+  assert.doesNotMatch(map, /\/admin\//);
+  const robots = read("robots.txt");
+  assert.match(robots, /Allow: \//);
+  assert.match(robots, /Disallow: \/admin\//);
+  assert.doesNotMatch(read("now/index.html"), /<p class="sub"><\/p>/);
+  assert.match(read("feed.xml"), /<summary>A note from AJ Ferguson, 9 December 2026\.<\/summary>/);
   assert.equal(read("CNAME").trim(), "aj-ferguson.com");
 });
