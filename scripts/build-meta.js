@@ -169,7 +169,7 @@ function applyMeta(html, rel, root, pubs) {
       const work = { "@type": "CreativeWork", name: item.title, author: personRef() };
       if (item.year) work.datePublished = String(item.year);
       if (item.outlet) work.publisher = { "@type": "Organization", name: item.outlet };
-      if (item.url) work.url = item.url;
+      if (item.url) work.url = /^\//.test(item.url) ? SITE + item.url : item.url;
       return { "@type": "ListItem", position: i + 1, item: work };
     });
     block += jsonLd({
@@ -250,7 +250,7 @@ function renderLlmsFull(root, pages, pubs) {
   if (pubs) {
     lines.push("## Publications", "", SITE + "/publications/", "");
     for (const g of pubs.groups) for (const item of g.items) {
-      lines.push("- " + item.title + ". " + item.outlet + ", " + item.year + "." + (item.url ? " " + item.url : ""));
+      lines.push("- " + item.title + ". " + item.outlet + ", " + item.year + "." + (item.url ? " " + (/^\//.test(item.url) ? SITE + item.url : item.url) : ""));
     }
     lines.push("");
   }
