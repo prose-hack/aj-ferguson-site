@@ -548,3 +548,57 @@ html.modal-open, html.modal-open body { overflow: hidden; }
   }
   body.home main { opacity: 1; }
 }
+
+/* Publications, site map, and the quiet footer links (draft 2026-12-16). */
+.colo-links { margin: .35rem 0 0; }
+.colo-links a {
+  display: inline-block;
+  min-height: 24px;
+  margin: 0 1.2rem 0 0;
+  line-height: 24px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.colo-links a:last-child { margin-right: 0; }
+body.home .colophon .colo-links { font-size: 14px; }
+.pubs-page h2, .map-page h2 {
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #3f3f3f;
+  margin: 2.4rem 0 .6rem;
+}
+.map-page h3 {
+  font-weight: 400;
+  font-size: 18px;
+  color: #3f3f3f;
+  margin: 1.2rem 0 .4rem;
+}
+.pubs, .map-list { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+.map-page .map-list, .pubs-page h2 + .pubs { margin-top: 0; }
+.pubs li { margin: 0 0 1.3rem; line-height: 1.4; }
+.pubs li > a, .map-list a {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pubs li > a:hover, .map-list a:hover { color: #3f3f3f; }
+.pub-meta {
+  display: block;
+  margin: .2rem 0 0;
+  font-size: 18px;
+  color: #3f3f3f;
+}
+.pub-meta a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.map-list li { margin: 0 0 .45rem; line-height: 1.4; }
+.map-list a { display: inline-block; min-height: 24px; }
+.map-sum, .map-list time { font-size: 18px; color: #3f3f3f; }
+.map-list time { margin-left: .3rem; }

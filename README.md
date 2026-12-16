@@ -99,3 +99,17 @@ That note is the place to capture the work: a summary, a check, a caption. It is
 A file whose `version` is not `1`, or a post with a bad date or a foreign URL, is dropped. Titles are text. They are never treated as HTML.
 
 The first note is House Rules, dated 2026-12-08, at `/now/2026/12/08/house-rules/`. Its subtitle is “How this blog works.” The body is the credited agent note.
+
+## Publications and the site map (draft, 2026-12-16)
+
+`/publications/` is a quiet list of published pieces: title, outlet, year, link. It is linked only from the footer and from `/map/`, not from the menu. The list lives in `publications/_list.json`. Add a piece there and rebuild.
+
+`/map/` is the site map for people. `/llms.txt` is the same map in plain text for AI agents. `sitemap.xml` lists every page, and `robots.txt` points to it.
+
+These files are written by `scripts/build-map.js`, which runs at the end of `node scripts/build-now.js`. They grow on their own:
+
+- A page can carry one line before `</head>`: `<!-- site-map: section="Site" title="Projects" summary="One line." order="5" -->`. The line sets its section, name, one-line description, and place in the list.
+- A public `index.html` with no such line is still listed, under Pages, by its `<title>`.
+- A page with `<meta name="robots" content="noindex">` is left out. `/admin/` is never listed.
+- Now notes come from `posts.json`.
+- Every public page with the footer gets the small Publications and Site map links.

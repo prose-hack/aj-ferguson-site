@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "groups": [
+    {
+      "name": "",
+      "items": [
+        {
+          "title": "Por La Noche",
+          "outlet": "C4: The Chamber Four Lit Mag, Issue 3",
+          "year": "2012",
+          "url": "https://web.archive.org/web/20130610041714/http://mag.chamberfour.com/issue3/ferguson.html",
+          "files": [
+            {
+              "label": "PDF",
+              "url": "/publications/por-la-noche.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mission Hunter: An Interview with Hunter S. Thompson",
+          "outlet": "Pulp Magazine",
+          "year": "1995",
+          "url": "",
+          "note": "Year per LinkedIn."
+        },
+        {
+          "title": "Tactics for Teaching (Almost) Paperless Writing",
+          "outlet": "The Chronicle of Higher Education",
+          "year": "2011",
+          "url": "https://chronicle.com/article/Tactics-for-Teaching-Almost/127390/"
+        }
+      ]
+    },
+    {
+      "name": "Guest posts",
+      "items": [
+        {
+          "title": "Stripping \"Lolita\" & Hurling the Bones",
+          "outlet": "The MFA at FAU",
+          "year": "2012",
+          "url": "https://mfaatfau.blogspot.com/2012/03/stripping-lolita-hurling-bones-by-aj.html"
+        },
+        {
+          "title": "Patterns in the Noise",
+          "outlet": "The MFA at FAU",
+          "year": "2013",
+          "url": "https://mfaatfau.blogspot.com/2013/02/patterns-in-noise.html"
+        }
+      ]
+    }
+  ]
+}

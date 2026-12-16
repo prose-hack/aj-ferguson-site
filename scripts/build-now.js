@@ -13,7 +13,7 @@ const analytics = require("../assets/analytics.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = analytics.publicCsp;
-const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p></footer>\n';
+const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p></footer>\n';
 const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n'
   + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n';
 const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
@@ -558,6 +558,7 @@ function renderIndex(posts) {
     + '<meta property="og:url" content="https://aj-ferguson.com/now/">\n'
     + '<meta property="og:image" content="https://aj-ferguson.com/assets/og/name-card.png">\n'
     + '<meta property="og:image:alt" content="AJ Ferguson">\n'
+    + '<!-- site-map: section="Now" title="Now" summary="Short notes, newest first." order="1" -->\n'
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
@@ -726,7 +727,7 @@ function buildNow(options) {
   files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
   files.set("now/index.html", renderIndex(posts));
   files.set("feed.xml", renderFeed(posts));
-  files.set("sitemap.xml", renderSitemap(posts));
+  // sitemap.xml is written by scripts/build-map.js, which lists every page.
   for (const post of generated.posts) files.set(post.html, post.page);
 
   const protectedHtml = new Set(manual.map((post) => post.html));
@@ -757,7 +758,10 @@ function buildNow(options) {
     }
   }
   if (check && diffs.length) throw new Error("generated files differ:\n" + diffs.join("\n"));
-  return { written: written, removed: check ? [] : removed };
+  // The publications page, site map, llms.txt, sitemap.xml, and footer links
+  // are rebuilt from the pages themselves (scripts/build-map.js).
+  const map = require("./build-map.js").buildMap({ root: root, check: check });
+  return { written: written.concat(map.written), removed: check ? [] : removed };
 }
 
 function main() {
