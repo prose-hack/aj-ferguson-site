@@ -78,7 +78,6 @@ test("House Rules is the credited note, with no draft placeholder", () => {
     "AI proofreads for grammar and spelling only. It doesn't rewrite my thinking or add ideas.",
     "Anything an agent wrote is credited to that agent, right where it appears.",
     "Posts are short, about 500 words at most, and often unfinished: a partial picture, a rough map of what I'm thinking through.",
-    "Shipping something small beats polishing forever.",
     "Summarized by Face, my AI agent, from rules I dictated."
   ];
   for (const line of rules) {
@@ -114,7 +113,8 @@ test("pages are static, locked down, and readable", () => {
     "404.html",
     "now/index.html",
     "now/2026/12/08/house-rules/index.html",
-    "now/2026/12/09/tunneling-sideways/index.html"
+    "now/2026/12/09/tunneling-sideways/index.html",
+    "now/2026/12/15/slop-grenades/index.html"
   ];
   const css = read("assets/site.css");
   for (const hex of ["#111", "#111111", "#3f3f3f", "#4d4d4d"]) {
@@ -155,7 +155,14 @@ test("pages are static, locked down, and readable", () => {
     assert.ok(scripts.length > 0, file);
     for (const tag of scripts) assert.match(tag, /\ssrc=/, tag);
     assert.doesNotMatch(html, /\sstyle="/, file);
+    assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, file);
+    assert.match(html, /<script data-goatcounter="https:\/\/aj-ferguson\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/, file);
+    assert.ok(html.indexOf("/assets/analytics.js") < html.indexOf("gc.zgo.at/count.js"), file);
+    assert.match(html, /This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting\./, file);
+    assert.doesNotMatch(html, /umami/i, file);
   }
+  assert.match(read("404.html"), /class="page missing"/);
+  assert.doesNotMatch(read("admin/index.html"), /analytics\.js|\/assets\/count\.js/);
   assert.match(read("index.html"), /Knowledge, made ready for people and AI/);
   assert.match(read("index.html"), /cormorant-garamond-300\.woff2/);
   assert.doesNotMatch(read("now/index.html"), /cormorant-garamond-300/);

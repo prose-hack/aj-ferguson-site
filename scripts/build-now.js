@@ -9,9 +9,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const cal = require("../assets/calendar.js");
+const analytics = require("../assets/analytics.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; upgrade-insecure-requests";
+const PUBLIC_CSP = analytics.publicCsp;
+const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p></footer>\n';
+const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n'
+  + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n';
 const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
 const ICONS = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
   + '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n';
@@ -489,7 +493,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>" + escapeHtml(post.title) + " — AJ Ferguson</title>\n"
     + '<meta name="description" content="' + escapeHtml(publicDescription(post)) + '">\n'
-    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + ICONS
     + PRELOAD_400
@@ -516,7 +520,9 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
     + '<p class="end"><a href="/now/">Back to Now</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
+    + COLOPHON
     + '<script src="/assets/menu.js"></script>\n'
+    + COUNT_SCRIPTS
     + "</body>\n</html>\n";
 }
 
@@ -540,7 +546,7 @@ function renderIndex(posts) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + "<title>Now — AJ Ferguson</title>\n"
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
-    + '<meta name="referrer" content="no-referrer">\n'
+    + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + ICONS
     + PRELOAD_400
@@ -573,9 +579,11 @@ function renderIndex(posts) {
     + '<div class="entries column">\n' + articles + "\n</div>\n"
     + '<p class="feed column"><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
+    + COLOPHON
     + '<dialog id="month" class="month" aria-labelledby="month-title"></dialog>\n'
     + '<script src="/assets/menu.js"></script>\n'
     + '<script src="/assets/calendar.js"></script>\n'
+    + COUNT_SCRIPTS
     + "</body>\n</html>\n";
 }
 
