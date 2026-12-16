@@ -26,7 +26,7 @@ const PUBLIC_CSP = analytics.publicCsp;
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
 const COLOPHON_TEXT = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
 const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>';
-const SECTION_ORDER = ["Site", "Now", "Pages"];
+const SECTION_ORDER = ["Site", "Now", "Publications", "Archive", "Pages"];
 
 function escapeHtml(value) {
   return String(value)
@@ -197,7 +197,7 @@ function linkAttrs(url) {
   return /^https:\/\//.test(url) ? ' rel="noreferrer noopener"' : "";
 }
 
-function renderPublications(pubs) {
+function renderPublications(pubs, root) {
   const groups = pubs.groups.map((group) => {
     const items = group.items.map((item) => {
       const title = item.url
@@ -216,7 +216,7 @@ function renderPublications(pubs) {
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
     + "<h1>Publications</h1>\n"
     + groups + "\n"
-    + '<p class="end"><a href="/map/">Site map</a></p>\n'
+    + '<p class="end"><a href="/map/">Site map</a>' + (fs.existsSync(path.join(root, "archive/index.html")) ? '<a href="/archive/">Archive</a>' : "") + '</p>\n'
     + "</main>\n"
     + foot();
 }
@@ -325,7 +325,7 @@ function buildMap(options) {
   const pubs = loadPublications(root);
   const files = new Map();
 
-  if (pubs) files.set("publications/index.html", renderPublications(pubs));
+  if (pubs) files.set("publications/index.html", renderPublications(pubs, root));
   files.set("map/index.html", "");
 
   // Pages are discovered from what is on disk plus what this build writes.

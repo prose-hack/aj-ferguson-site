@@ -760,8 +760,10 @@ function buildNow(options) {
   if (check && diffs.length) throw new Error("generated files differ:\n" + diffs.join("\n"));
   // The publications page, site map, llms.txt, sitemap.xml, and footer links
   // are rebuilt from the pages themselves (scripts/build-map.js).
+  // The republished old blog posts, /archive/, and old-address redirects (scripts/build-archive.js).
+  const archive = require("./build-archive.js").buildArchive({ root: root, check: check });
   const map = require("./build-map.js").buildMap({ root: root, check: check });
-  return { written: written.concat(map.written), removed: check ? [] : removed };
+  return { written: written.concat(archive.written, map.written), removed: check ? [] : removed };
 }
 
 function main() {
