@@ -221,7 +221,7 @@ function renderPublications(pubs, root) {
     + foot();
 }
 
-function renderMap(sections, posts, pubs) {
+function renderMap(sections, posts, pubs, root) {
   const parts = [];
   for (const section of sections) {
     const items = section.pages.map((page) => {
@@ -245,7 +245,8 @@ function renderMap(sections, posts, pubs) {
         : escapeHtml(item.title);
       return "<li>" + t + ' <span class="map-sum">' + escapeHtml(item.outlet) + ", " + escapeHtml(item.year) + "</span></li>";
     }).join("\n");
-    parts.push('<h2>Publications</h2>\n<ul class="map-list">\n<li><a href="/publications/">Publications</a></li>\n' + pubItems + "\n</ul>");
+    const pdfItems = pdfArchive(root).map((pdf) => '<li><a href="' + escapeHtml(pdf) + '">' + escapeHtml(pdf.split("/").pop()) + '</a> <span class="map-sum">PDF</span></li>').join("\n");
+    parts.push('<h2>Publications</h2>\n<ul class="map-list">\n<li><a href="/publications/">Publications</a></li>\n' + pubItems + (pdfItems ? "\n" + pdfItems : "") + "\n</ul>");
   }
   parts.push('<h2>For machines</h2>\n<ul class="map-list">\n'
     + '<li><a href="/llms.txt">llms.txt</a> <span class="map-sum">A plain-text map for AI agents.</span></li>\n'
@@ -262,7 +263,7 @@ function renderMap(sections, posts, pubs) {
     + foot();
 }
 
-function renderLlms(sections, posts, pubs) {
+function renderLlms(sections, posts, pubs, root) {
   const lines = ["# AJ Ferguson", "", "> Personal site of AJ Ferguson: notes, published pieces, and projects.", ""];
   for (const section of sections) {
     lines.push("## " + section.name, "");
@@ -281,8 +282,9 @@ function renderLlms(sections, posts, pubs) {
   if (pubs) {
     lines.push("## Publications", "");
     lines.push("- [Publications](" + SITE + "/publications/): Published pieces by AJ Ferguson.");
+    for (const pdf of pdfArchive(root)) lines.push("- [" + pdf.split("/").pop() + "](" + SITE + pdf + "): PDF.");
     for (const item of pubs.groups.flatMap((g) => g.items)) {
-      const target = item.url || (SITE + "/publications/");
+      const target = !item.url ? SITE + "/publications/" : (item.url.charAt(0) == "/" ? SITE + item.url : item.url);
       lines.push("- [" + item.title + "](" + target + "): " + item.outlet + ", " + item.year + ".");
     }
     lines.push("");
@@ -291,7 +293,14 @@ function renderLlms(sections, posts, pubs) {
   return lines.join("\n");
 }
 
-function renderSitemap(sections, posts, pubs, newestPost) {
+// PDFs kept in publications/pdf/ (the PDF archive).
+function pdfArchive(root) {
+  const dir = path.join(root, "publications/pdf");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => /\.pdf$/i.test(f)).sort().map((f) => "/publications/pdf/" + f);
+}
+
+function renderSitemap(sections, posts, pubs, newestPost, root) {
   const entries = [];
   const seen = new Set();
   const add = (loc, lastmod) => {
@@ -304,6 +313,7 @@ function renderSitemap(sections, posts, pubs, newestPost) {
   }
   for (const post of posts) add(SITE + post.url, post.date);
   if (pubs) add(SITE + "/publications/", pubs.updated || "");
+  for (const pdf of pdfArchive(root)) add(SITE + pdf, "");
   add(SITE + "/map/", "");
   return '<?xml version="1.0" encoding="utf-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -346,9 +356,9 @@ function buildMap(options) {
   const sections = groupSections(pages);
   const newestPost = posts.length ? posts[0].date : "";
 
-  files.set("map/index.html", renderMap(sections, posts, pubs));
-  files.set("llms.txt", renderLlms(sections, posts, pubs));
-  files.set("sitemap.xml", renderSitemap(sections, posts, pubs, newestPost));
+  files.set("map/index.html", renderMap(sections, posts, pubs, root));
+  files.set("llms.txt", renderLlms(sections, posts, pubs, root));
+  files.set("sitemap.xml", renderSitemap(sections, posts, pubs, newestPost, root));
 
   // Footer links on every public page with the colophon, including pages added later.
   const htmlFiles = [];

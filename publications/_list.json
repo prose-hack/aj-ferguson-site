@@ -9,11 +9,11 @@
           "title": "Por La Noche",
           "outlet": "C4: The Chamber Four Lit Mag, Issue 3",
           "year": "2012",
-          "url": "https://web.archive.org/web/20130610041714/http://mag.chamberfour.com/issue3/ferguson.html",
+          "url": "/publications/pdf/por-la-noche.pdf",
           "files": [
             {
-              "label": "PDF",
-              "url": "/publications/por-la-noche.pdf"
+              "label": "Original issue (archived)",
+              "url": "https://web.archive.org/web/20130610041714/http://mag.chamberfour.com/issue3/ferguson.html"
             }
           ]
         },
