@@ -10,7 +10,8 @@
  *   - <link rel="alternate" type="text/markdown"> where the page has a Markdown source beside it
  *   - og:site_name and og:locale
  *   - Twitter/X card tags, copied from the page's own Open Graph tags
- *   - JSON-LD: WebSite + Person on the home page, BlogPosting on posts, CollectionPage on /publications/
+ *   - JSON-LD: WebSite + Person on the home page, BlogPosting on posts, CollectionPage on /publications/,
+ *     /now/, /archive/, and /map/
  *   - rel="me" links to AJ's own profiles, on the home page
  * In <body> it adds IndieWeb microformats classes only (h-card on the home page, h-entry on posts).
  * Nothing visible changes.
@@ -27,6 +28,7 @@ const SITE = "https://aj-ferguson.com";
 const PERSON_ID = SITE + "/#person";
 const PROFILES = ["https://www.linkedin.com/in/aj-ferguson/", "https://x.com/AJ_Ferguson"];
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
+const SECTIONS = { "/now/": "Now", "/archive/": "Archive", "/map/": "Site map" };
 const LIST_PAGES = new Set(["now/index.html", "archive/index.html", "map/index.html", "publications/index.html"]);
 const BEGIN = "<!-- meta:begin (scripts/build-meta.js) -->";
 const END = "<!-- meta:end -->";
@@ -164,6 +166,13 @@ function applyMeta(html, rel, root, pubs) {
     if (ogImage) post.image = ogImage;
     if (/<main[^>]*class="[^"]*\barchived\b/.test(out)) post.isPartOf = { "@type": "CollectionPage", name: "Archive", url: SITE + "/archive/" };
     block += jsonLd(post);
+  } else if (SECTIONS[url]) {
+    block += jsonLd({
+      "@context": "https://schema.org", "@type": "CollectionPage", name: SECTIONS[url],
+      url: SITE + url, description: decodeEntities(metaContent(head, "name", "description")),
+      isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "AJ Ferguson" },
+      author: personRef(), about: { "@id": PERSON_ID }, inLanguage: "en"
+    });
   } else if (isPubs && pubs) {
     const items = pubs.groups.flatMap((g) => g.items).map((item, i) => {
       const work = { "@type": "CreativeWork", name: item.title, author: personRef() };
@@ -232,6 +241,14 @@ function pageMarkdown(html) {
   return htmlToMarkdown(main);
 }
 
+// A link written as /now/... only works on the site itself; an agent reading llms-full.txt elsewhere needs the full address.
+function absolutize(md) {
+  return md
+    .replace(/\]\(\s*(\/(?!\/)[^)\s]*)/g, (_, p) => "](" + SITE + p)
+    .replace(/\b(href|src)=(["'])(\/(?!\/)[^"']*)\2/gi, (_, a, q, p) => a + "=" + q + SITE + p + q)
+    .replace(/^(\s{0,3}\[[^\]]+\]:\s*)(\/(?!\/)\S*)/gm, (_, lead, p) => lead + SITE + p);
+}
+
 function renderLlmsFull(root, pages, pubs) {
   const lines = ["# AJ Ferguson", "", "> Personal site of AJ Ferguson: notes, published pieces, and projects. This file holds the text of the pages, for agents. The map of the site is at " + SITE + "/llms.txt.", ""];
   const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
@@ -255,7 +272,7 @@ function renderLlmsFull(root, pages, pubs) {
     lines.push("");
   }
   section("Archive (old blog, 2008 to 2016, kept as written)", pages.filter((p) => /^\d{4}\//.test(p) && !/<title>Moved/.test(read(p))).sort());
-  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  return absolutize(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()) + "\n";
 }
 
 function buildMeta(options) {
