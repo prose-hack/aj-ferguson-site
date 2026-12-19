@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>AJ Ferguson — Now</title>
+  <title>AJ Ferguson — Smoke Test</title>
   <link href="https://aj-ferguson.com/feed.xml" rel="self"/>
-  <link href="https://aj-ferguson.com/now/"/>
+  <link href="https://aj-ferguson.com/smoke-test/"/>
   <updated>2026-12-15T00:00:00Z</updated>
-  <id>https://aj-ferguson.com/now/</id>
+  <id>https://aj-ferguson.com/smoke-test/</id>
   <author><name>AJ Ferguson</name></author>
   <entry>
     <title>Slop Grenades</title>
-    <link href="https://aj-ferguson.com/now/2026/12/15/slop-grenades/"/>
-    <id>https://aj-ferguson.com/now/2026/12/15/slop-grenades/</id>
+    <link href="https://aj-ferguson.com/smoke-test/2026/12/15/slop-grenades/"/>
+    <id>https://aj-ferguson.com/smoke-test/2026/12/15/slop-grenades/</id>
     <updated>2026-12-15T00:00:00Z</updated>
     <summary>a tight set of bullets worth reading.</summary>
   </entry>
   <entry>
     <title>Tunneling Sideways</title>
-    <link href="https://aj-ferguson.com/now/2026/12/09/tunneling-sideways/"/>
-    <id>https://aj-ferguson.com/now/2026/12/09/tunneling-sideways/</id>
+    <link href="https://aj-ferguson.com/smoke-test/2026/12/09/tunneling-sideways/"/>
+    <id>https://aj-ferguson.com/smoke-test/2026/12/09/tunneling-sideways/</id>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>A note from AJ Ferguson, 9 December 2026.</summary>
   </entry>
   <entry>
     <title>House Rules</title>
-    <link href="https://aj-ferguson.com/now/2026/12/08/house-rules/"/>
-    <id>https://aj-ferguson.com/now/2026/12/08/house-rules/</id>
+    <link href="https://aj-ferguson.com/smoke-test/2026/12/08/house-rules/"/>
+    <id>https://aj-ferguson.com/smoke-test/2026/12/08/house-rules/</id>
     <updated>2026-12-08T00:00:00Z</updated>
     <summary>How this blog works.</summary>
   </entry>

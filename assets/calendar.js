@@ -1,5 +1,5 @@
 /*
- * Now calendar. Posts are data, never markup.
+ * Smoke Test calendar. Posts are data, never markup.
  * URLs must be same-site paths. Unknown media is ignored.
  * The dialog is a native <dialog>; this file only fills it and turns the month.
  */

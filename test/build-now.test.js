@@ -115,20 +115,20 @@ function tinyAvif(width, height) {
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-build-"));
   const sentinel = "SENTINEL-HOUSE-RULES\n";
-  write(path.join(root, "now/2026/12/08/house-rules/index.html"), sentinel);
+  write(path.join(root, "smoke-test/2026/12/08/house-rules/index.html"), sentinel);
   write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
-  write(path.join(root, "now/_manual.json"), JSON.stringify({
+  write(path.join(root, "smoke-test/_manual.json"), JSON.stringify({
     posts: [{
       date: "2026-12-08",
       title: "House Rules",
       subtitle: "How this blog works.",
-      url: "/now/2026/12/08/house-rules/",
+      url: "/smoke-test/2026/12/08/house-rules/",
       image: null,
       media: [],
       offers: []
     }]
   }, null, 2) + "\n");
-  write(path.join(root, "now/2026/12/09/painted-door/index.md"), `---
+  write(path.join(root, "smoke-test/2026/12/09/painted-door/index.md"), `---
 title: "The Painted Door"
 subtitle: "A line with & and <brackets>."
 date: 2026-12-09
@@ -140,7 +140,7 @@ agent_note:
 ---
 A paragraph with *care* and **weight**.
 
-See [the notes](/now/) and [an outside page](https://example.com/notes).
+See [the notes](/smoke-test/) and [an outside page](https://example.com/notes).
 
 A bad link [click](javascript:alert(1)) stays text.
 
@@ -163,14 +163,14 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   const { root, sentinel } = fixture();
   const first = buildNow({ root });
   const again = buildNow({ root });
-  const house = path.join(root, "now/2026/12/08/house-rules/index.html");
+  const house = path.join(root, "smoke-test/2026/12/08/house-rules/index.html");
   assert.equal(fs.readFileSync(house, "utf8"), sentinel);
 
   const posts = JSON.parse(fs.readFileSync(path.join(root, "posts.json"), "utf8"));
   assert.equal(posts.version, 1);
   assert.deepEqual(posts.posts.map((post) => post.url), [
-    "/now/2026/12/09/painted-door/",
-    "/now/2026/12/08/house-rules/"
+    "/smoke-test/2026/12/09/painted-door/",
+    "/smoke-test/2026/12/08/house-rules/"
   ]);
   assert.equal(posts.posts[0].title, "The Painted Door");
   assert.equal(posts.posts[0].subtitle, "A line with & and <brackets>.");
@@ -180,7 +180,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.deepEqual(posts.posts[0].offers, []);
   assert.equal(JSON.stringify(posts, null, 2) + "\n", fs.readFileSync(path.join(root, "posts.json"), "utf8"));
 
-  const page = fs.readFileSync(path.join(root, "now/2026/12/09/painted-door/index.html"), "utf8");
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/09/painted-door/index.html"), "utf8");
   assert.match(page, new RegExp(PUBLIC_CSP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(page, /<title>The Painted Door — AJ Ferguson<\/title>/);
   assert.match(page, /content="A line with &amp; and &lt;brackets&gt;\."/);
@@ -189,7 +189,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, /<div class="prose voice-author" data-voice="author">/);
   assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="The Painted Door" width="48" height="32"><\/figure>/);
   assert.match(page, /<p>A paragraph with <em>care<\/em> and <strong>weight<\/strong>\.<\/p>/);
-  assert.match(page, /<a href="\/now\/">the notes<\/a>/);
+  assert.match(page, /<a href="\/smoke-test\/">the notes<\/a>/);
   assert.match(page, /<a href="https:\/\/example\.com\/notes">an outside page<\/a>/);
   assert.match(page, /<p>A bad link click stays text\.<\/p>/);
   assert.doesNotMatch(page, /javascript:/i);
@@ -214,7 +214,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.equal((page.match(/<script\b/gi) || []).length, 4);
 
-  const now = fs.readFileSync(path.join(root, "now/index.html"), "utf8");
+  const now = fs.readFileSync(path.join(root, "smoke-test/index.html"), "utf8");
   const mini = cal.renderMini(posts, 2026, 12);
   assert.ok(now.includes(mini));
   assert.match(now, /data-year="2026" data-month="12"/);
@@ -236,16 +236,16 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.ok(feed.indexOf("The Painted Door") < feed.indexOf("House Rules"));
   assert.match(feed, /<updated>2026-12-09T00:00:00Z<\/updated>/);
   assert.match(feed, /<summary>A line with &amp; and &lt;brackets&gt;\.<\/summary>/);
-  assert.match(feed, /https:\/\/aj-ferguson\.com\/now\/2026\/12\/09\/painted-door\//);
-  assert.match(feed, /https:\/\/aj-ferguson\.com\/now\/2026\/12\/08\/house-rules\//);
+  assert.match(feed, /https:\/\/aj-ferguson\.com\/smoke-test\/2026\/12\/09\/painted-door\//);
+  assert.match(feed, /https:\/\/aj-ferguson\.com\/smoke-test\/2026\/12\/08\/house-rules\//);
   assert.doesNotMatch(feed, /<email>/);
   assert.equal(feed, againFeed(root));
   assert.doesNotMatch(page, /class="soon"/);
-  assert.match(page, /<p class="end"><a href="\/now\/">Back to Now<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(page, /<p class="end"><a href="\/smoke-test\/">Back to Smoke Test<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
   assert.match(page, /favicon\.svg/);
   const map = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);
-  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/now\/<\/loc>/);
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/smoke-test\/<\/loc>/);
   assert.match(map, /painted-door/);
   assert.match(map, /house-rules/);
   assert.doesNotMatch(map, /admin/);
@@ -254,8 +254,8 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
     "posts.json",
     "feed.xml",
     "sitemap.xml",
-    "now/index.html",
-    "now/2026/12/09/painted-door/index.html"
+    "smoke-test/index.html",
+    "smoke-test/2026/12/09/painted-door/index.html"
   ];
   for (const rel of files) {
     assert.equal(
@@ -284,8 +284,8 @@ function againFeed(root) {
 test("an agent note with no credit line is refused", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-credit-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  write(path.join(root, "now/2026/12/10/uncredited/index.md"), `---
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/2026/12/10/uncredited/index.md"), `---
 title: Uncredited
 subtitle: No.
 date: 2026-12-10
@@ -295,14 +295,14 @@ agent_note:
 AJ's own sentence.
 `);
   assert.throws(() => buildNow({ root }), /credit/i);
-  assert.equal(fs.existsSync(path.join(root, "now/2026/12/10/uncredited/index.html")), false);
+  assert.equal(fs.existsSync(path.join(root, "smoke-test/2026/12/10/uncredited/index.html")), false);
 });
 
 test("the folder date has to match the post date", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-date-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  write(path.join(root, "now/2026/12/09/wrong-day/index.md"), `---
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/2026/12/09/wrong-day/index.md"), `---
 title: Wrong day
 subtitle: No.
 date: 2026-12-10
@@ -315,8 +315,8 @@ A sentence.
 test("a bare filename share image resolves when the file sits in the post folder", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-local-image-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  const dir = path.join(root, "now/2026/12/09/tunneling-sideways");
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "smoke-test/2026/12/09/tunneling-sideways");
   write(path.join(dir, "pasted-image-1796848631569.png"), tinyPng(24, 16));
   write(path.join(dir, "index.md"), `---
 title: Tunneling Sideways
@@ -330,13 +330,13 @@ A sentence beside the sketch.
 `);
   buildNow({ root });
   const posts = JSON.parse(fs.readFileSync(path.join(root, "posts.json"), "utf8"));
-  const sitePath = "/now/2026/12/09/tunneling-sideways/pasted-image-1796848631569.png";
+  const sitePath = "/smoke-test/2026/12/09/tunneling-sideways/pasted-image-1796848631569.png";
   assert.equal(posts.posts[0].image, sitePath);
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   assert.match(page, new RegExp('<img class="float-right" src="' + sitePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" alt="Torn paper on a web of nodes" width="24" height="16">'));
   assert.match(page, /<p>A sentence beside the sketch\.<\/p>/);
   assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*pasted-image/);
-  assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/now\/2026\/12\/09\/tunneling-sideways\/pasted-image-1796848631569\.png"/);
+  assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/smoke-test\/2026\/12\/09\/tunneling-sideways\/pasted-image-1796848631569\.png"/);
   assert.doesNotMatch(page, /\sstyle="|title="right"/);
   const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
   assert.match(css, /\.prose img\.float-right[\s\S]*float:\s*right/);
@@ -349,8 +349,8 @@ A sentence beside the sketch.
 test("a bare filename that is not in the post folder is refused", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-missing-image-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  write(path.join(root, "now/2026/12/12/missing/index.md"), `---
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/2026/12/12/missing/index.md"), `---
 title: Missing
 subtitle: No.
 date: 2026-12-12
@@ -365,8 +365,8 @@ test("a share image that leaves the post folder or the site is refused", () => {
   const { buildNow } = load();
   for (const image of ["../secret.png", "foo/bar.png", "https://evil.test/a.jpg", "javascript:alert(1)", "not a file.png"]) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-bad-image-"));
-    write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-    write(path.join(root, "now/2026/12/13/bad/index.md"), `---
+    write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+    write(path.join(root, "smoke-test/2026/12/13/bad/index.md"), `---
 title: Bad
 subtitle: No.
 date: 2026-12-13
@@ -382,8 +382,8 @@ A sentence.
 test("a stack title puts the whole picture above the words", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-stack-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  const dir = path.join(root, "now/2026/12/17/stacked");
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "smoke-test/2026/12/17/stacked");
   write(path.join(dir, "note.png"), tinyPng(24, 16));
   write(path.join(dir, "index.md"), `---
 title: Stacked
@@ -397,7 +397,7 @@ A sentence under the picture.
 `);
   buildNow({ root });
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  const src = "/now/2026/12/17/stacked/note.png";
+  const src = "/smoke-test/2026/12/17/stacked/note.png";
   assert.match(page, new RegExp('<img class="stack" src="' + src + '" alt="the whole note" width="24" height="16">'));
   assert.match(page, /<p>A sentence under the picture\.<\/p>/);
   assert.doesNotMatch(page, /float-|class="figure"|class="frame"|class="behind"|style="|title="stack"/);
@@ -419,8 +419,8 @@ A sentence under the picture.
 test("an image title can place it on the left, the right, in a frame, or behind the words", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-places-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  const dir = path.join(root, "now/2026/12/15/places");
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "smoke-test/2026/12/15/places");
   write(path.join(dir, "note.png"), tinyPng(24, 16));
   write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
   write(path.join(dir, "index.md"), `---
@@ -445,7 +445,7 @@ The sentence stays in front.
 `);
   buildNow({ root });
   const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  const src = "/now/2026/12/15/places/note.png";
+  const src = "/smoke-test/2026/12/15/places/note.png";
   assert.match(page, new RegExp('<img class="float-left" src="' + src + '" alt="on the left" width="24" height="16">'));
   assert.match(page, /<figure class="frame"><img src="[^"]*note\.png" alt="in a frame" width="24" height="16"><\/figure>/);
   assert.match(page, /<img class="behind" src="[^"]*note\.png" alt="behind the words" width="24" height="16">/);
@@ -463,9 +463,9 @@ The sentence stays in front.
 test("only the title right floats an image, and an off-site picture stays out", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-float-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
   write(path.join(root, "assets/images/painted-door.jpg"), tinyJpeg(48, 32));
-  write(path.join(root, "now/2026/12/14/float/index.md"), `---
+  write(path.join(root, "smoke-test/2026/12/14/float/index.md"), `---
 title: Float
 subtitle: No.
 date: 2026-12-14
@@ -478,7 +478,7 @@ image: /assets/images/painted-door.jpg
 A sentence.
 `);
   buildNow({ root });
-  const page = fs.readFileSync(path.join(root, "now/2026/12/14/float/index.html"), "utf8");
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/14/float/index.html"), "utf8");
   assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="the crop" width="48" height="32"><\/figure>/);
   assert.doesNotMatch(page, /float-right|title="caption"|evil\.test/);
   assert.match(page, /<figure class="figure"><img src="\/assets\/images\/painted-door\.jpg" alt="Float" width="48" height="32"><\/figure>/);
@@ -487,8 +487,8 @@ A sentence.
 test("an off-site share image is refused", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-image-"));
-  write(path.join(root, "now/_manual.json"), "{\"posts\":[]}\n");
-  write(path.join(root, "now/2026/12/11/offsite/index.md"), `---
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/2026/12/11/offsite/index.md"), `---
 title: Offsite
 subtitle: No.
 date: 2026-12-11
@@ -502,7 +502,7 @@ A sentence.
 test("an empty subtitle falls back in the description and does not leave a blank line", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-blank-sub-"));
-  write(path.join(root, "now/2026/12/11/quiet/index.md"), `---
+  write(path.join(root, "smoke-test/2026/12/11/quiet/index.md"), `---
 title: Quiet
 subtitle: ""
 date: 2026-12-11
@@ -510,14 +510,14 @@ date: 2026-12-11
 A sentence.
 `);
   buildNow({ root });
-  const page = fs.readFileSync(path.join(root, "now/2026/12/11/quiet/index.html"), "utf8");
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/11/quiet/index.html"), "utf8");
   const desc = "A note from AJ Ferguson, 11 December 2026.";
   assert.match(page, new RegExp('name="description" content="' + desc.replace(/\./g, "\\.") + '"'));
   assert.match(page, new RegExp('og:description" content="' + desc.replace(/\./g, "\\.") + '"'));
   assert.match(page, /aria-current="true"/);
   assert.doesNotMatch(page, /aria-current="page"/);
   assert.match(page, /rel="preload" href="\/assets\/fonts\/cormorant-garamond-400\.woff2" as="font" type="font\/woff2" crossorigin/);
-  const now = fs.readFileSync(path.join(root, "now/index.html"), "utf8");
+  const now = fs.readFileSync(path.join(root, "smoke-test/index.html"), "utf8");
   assert.doesNotMatch(now, /<p class="sub">/);
   const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
   assert.match(feed, /<summary>A note from AJ Ferguson, 11 December 2026\.<\/summary>/);
@@ -526,7 +526,7 @@ A sentence.
 test("image width and height are read from png, gif, webp, and avif headers", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-dims-"));
-  const dir = path.join(root, "now/2026/12/16/dims");
+  const dir = path.join(root, "smoke-test/2026/12/16/dims");
   write(path.join(dir, "note.png"), tinyPng(24, 16));
   write(path.join(dir, "note.gif"), tinyGif(11, 7));
   write(path.join(dir, "note.webp"), tinyWebp(18, 9));
@@ -554,7 +554,7 @@ date: 2026-12-16
 
 test("the live journal already matches the generator, and House Rules is not rewritten", () => {
   load();
-  const housePath = path.join(repo, "now/2026/12/08/house-rules/index.html");
+  const housePath = path.join(repo, "smoke-test/2026/12/08/house-rules/index.html");
   const before = fs.readFileSync(housePath);
   const run = spawnSync(process.execPath, [script, "--check"], { cwd: repo, encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr || run.stdout);
@@ -590,7 +590,7 @@ test("the admin page is self-hosted and the public pages keep the strict policy"
   assert.match(config, /type: date/);
   assert.match(config, /name: agent_note/);
   assert.match(config, /\{\{year\}\}\/\{\{month\}\}\/\{\{day\}\}\/\{\{slug\}\}\/index/);
-  for (const rel of ["index.html", "404.html", "now/index.html", "now/2026/12/08/house-rules/index.html", "now/2026/12/09/tunneling-sideways/index.html", "now/2026/12/15/slop-grenades/index.html"]) {
+  for (const rel of ["index.html", "404.html", "smoke-test/index.html", "smoke-test/2026/12/08/house-rules/index.html", "smoke-test/2026/12/09/tunneling-sideways/index.html", "smoke-test/2026/12/15/slop-grenades/index.html"]) {
     const html = fs.readFileSync(path.join(repo, rel), "utf8");
     assert.match(html, new RegExp(PUBLIC_CSP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), rel);
     assert.doesNotMatch(html, /api\.github\.com|unpkg|jsdelivr/, rel);

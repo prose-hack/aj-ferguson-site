@@ -8,15 +8,15 @@ https://aj-ferguson.com/
 
 Knowledge, made ready for people and AI
 
-## Now
+## Smoke Test
 
 ### Slop Grenades
 
-https://aj-ferguson.com/now/2026/12/15/slop-grenades/ · 2026-12-15
+https://aj-ferguson.com/smoke-test/2026/12/15/slop-grenades/ · 2026-12-15
 
 15 December 2026
 
-![A black grenade drawn from lines of text, with text spilling down from it and one red accent on the pull ring.](/now/2026/12/15/slop-grenades/slop-grenade.webp)
+![A black grenade drawn from lines of text, with text spilling down from it and one red accent on the pull ring.](/smoke-test/2026/12/15/slop-grenades/slop-grenade.webp)
 
 **Slop Grenade**: The 20,000-word document an LLM puked that you expect someone else to read.
 
@@ -30,11 +30,11 @@ Because a machine is going to _consume every word_ of that slop and output a tig
 
 ### Tunneling Sideways
 
-https://aj-ferguson.com/now/2026/12/09/tunneling-sideways/ · 2026-12-09
+https://aj-ferguson.com/smoke-test/2026/12/09/tunneling-sideways/ · 2026-12-09
 
 9 December 2026
 
-![A torn note on a ceiling of nodes, linking person, place, and routine](/now/2026/12/09/tunneling-sideways/pasted-image-1796848631569.webp)
+![A torn note on a ceiling of nodes, linking person, place, and routine](/smoke-test/2026/12/09/tunneling-sideways/pasted-image-1796848631569.webp)
 
 Grinding through digital twins and knowledge graphs. Each node and edge spoken into existence on my ceiling. I stay focused till the food arrives. Then I'm back reviewing what they delivered. Check the routines, recipes and reminders my little crew have served up. Then I notice it again. The steering. (ajf)
 
@@ -48,7 +48,7 @@ A boulder, I said...it's a boulder.(ajf)
 
 ### House Rules
 
-https://aj-ferguson.com/now/2026/12/08/house-rules/ · 2026-12-08
+https://aj-ferguson.com/smoke-test/2026/12/08/house-rules/ · 2026-12-08
 
 8 December 2026
 
