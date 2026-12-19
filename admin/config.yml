@@ -1,4 +1,4 @@
-# The writing screen for Now. Nothing here is a password.
+# The writing screen for Smoke Test. Nothing here is a password.
 # Sign in with a fine-grained token for this repository only.
 # The token stays in the browser. Do not put it in this file.
 
@@ -14,12 +14,12 @@ media_folder: assets/images
 public_folder: /assets/images
 
 collections:
-  - name: now
-    label: Now
+  - name: smoke-test
+    label: Smoke Test
     label_singular: Note
-    folder: now
+    folder: smoke-test
     path: "{{year}}/{{month}}/{{day}}/{{slug}}/index"
-    preview_path: "/now/{{year}}/{{month}}/{{day}}/{{slug}}/"
+    preview_path: "/smoke-test/{{year}}/{{month}}/{{day}}/{{slug}}/"
     preview_path_date_field: date
     summary: "{{title}}"
     fields:

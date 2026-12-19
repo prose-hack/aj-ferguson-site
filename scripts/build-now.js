@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * Build the Now journal from Markdown sources plus now/_manual.json.
+ * Build the Smoke Test journal from Markdown sources plus smoke-test/_manual.json.
  * House Rules stays a hand-written page. This script never rewrites it.
  * Node's own libraries only. No packages.
  */
@@ -498,7 +498,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
-    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n'
     + '<meta property="og:title" content="' + escapeHtml(post.title) + '">\n'
     + '<meta property="og:description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta property="og:type" content="article">\n'
@@ -509,16 +509,16 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
-    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
+    + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content" class="post column">\n'
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
-    + '<p class="kicker"><a href="/now/">Now</a></p>\n'
+    + '<p class="kicker"><a href="/smoke-test/">Smoke Test</a></p>\n'
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
     + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
-    + '<p class="end"><a href="/now/">Back to Now</a><a href="/feed.xml">Feed</a></p>\n'
+    + '<p class="end"><a href="/smoke-test/">Back to Smoke Test</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
     + COLOPHON
     + '<script src="/assets/menu.js"></script>\n'
@@ -544,32 +544,32 @@ function renderIndex(posts) {
   const mini = cal.renderMini({ version: 1, posts: posts }, newest.y, newest.m);
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    + "<title>Now — AJ Ferguson</title>\n"
+    + "<title>Smoke Test — AJ Ferguson</title>\n"
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
     + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
-    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
-    + '<meta property="og:title" content="Now — AJ Ferguson">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n'
+    + '<meta property="og:title" content="Smoke Test — AJ Ferguson">\n'
     + '<meta property="og:description" content="Notes from AJ Ferguson.">\n'
     + '<meta property="og:type" content="website">\n'
-    + '<meta property="og:url" content="https://aj-ferguson.com/now/">\n'
+    + '<meta property="og:url" content="https://aj-ferguson.com/smoke-test/">\n'
     + '<meta property="og:image" content="https://aj-ferguson.com/assets/og/name-card.png">\n'
     + '<meta property="og:image:alt" content="AJ Ferguson">\n'
-    + '<!-- site-map: section="Now" title="Now" summary="Short notes, newest first." order="1" -->\n'
+    + '<!-- site-map: section="Smoke Test" title="Smoke Test" summary="Short notes, newest first." order="1" -->\n'
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
-    + '<li><a href="/now/" aria-current="true">Now</a></li>\n'
+    + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content">\n'
     + '<header class="now-head">\n<div class="column">\n'
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
-    + "<h1>Now</h1>\n"
+    + "<h1>Smoke Test</h1>\n"
     + "<!-- [AJ's line, optional] -->\n"
     + "</div>\n<div class=\"mini\">\n"
     + '<button type="button" class="open-month" id="open-month" data-year="' + newest.y + '" data-month="' + newest.m
@@ -601,11 +601,11 @@ function renderFeed(posts) {
   }).join("\n");
   return '<?xml version="1.0" encoding="utf-8"?>\n'
     + '<feed xmlns="http://www.w3.org/2005/Atom">\n'
-    + "  <title>AJ Ferguson — Now</title>\n"
+    + "  <title>AJ Ferguson — Smoke Test</title>\n"
     + '  <link href="https://aj-ferguson.com/feed.xml" rel="self"/>\n'
-    + '  <link href="https://aj-ferguson.com/now/"/>\n'
+    + '  <link href="https://aj-ferguson.com/smoke-test/"/>\n'
     + "  <updated>" + posts[0].date + "T00:00:00Z</updated>\n"
-    + "  <id>https://aj-ferguson.com/now/</id>\n"
+    + "  <id>https://aj-ferguson.com/smoke-test/</id>\n"
     + "  <author><name>AJ Ferguson</name></author>\n"
     + entries + "\n"
     + "</feed>\n";
@@ -618,10 +618,10 @@ function normalizeOne(post) {
 }
 
 function htmlPathForUrl(url) {
-  if (!/^\/now\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url)) {
-    throw new Error("hand-written url is not a Now post: " + url);
+  if (!/^\/smoke-test\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url)) {
+    throw new Error("hand-written url is not a Smoke Test post: " + url);
   }
-  return "now" + url.slice(4) + "index.html";
+  return "smoke-test" + url.slice(11) + "index.html";
 }
 
 function walk(dir, prefix, found) {
@@ -636,15 +636,15 @@ function walk(dir, prefix, found) {
 }
 
 function loadManual(root) {
-  const file = path.join(root, "now/_manual.json");
+  const file = path.join(root, "smoke-test/_manual.json");
   if (!fs.existsSync(file)) return [];
   let data;
   try {
     data = JSON.parse(fs.readFileSync(file, "utf8"));
   } catch (err) {
-    throw new Error("now/_manual.json is not valid JSON");
+    throw new Error("smoke-test/_manual.json is not valid JSON");
   }
-  if (!data || !Array.isArray(data.posts)) throw new Error("now/_manual.json needs a posts array");
+  if (!data || !Array.isArray(data.posts)) throw new Error("smoke-test/_manual.json needs a posts array");
   return data.posts.map((post) => {
     const clean = normalizeOne(post);
     if (!clean) throw new Error("a hand-written post is missing a date, title, or site path");
@@ -659,19 +659,19 @@ function loadManual(root) {
 
 function loadGenerated(root, manualUrls) {
   const found = [];
-  walk(path.join(root, "now"), "", found);
+  walk(path.join(root, "smoke-test"), "", found);
   const posts = [];
   for (const rel of found) {
     if (!rel.endsWith("/index.md")) continue;
     const match = MD_RE.exec(rel);
-    if (!match) throw new Error("not a dated post: now/" + rel);
+    if (!match) throw new Error("not a dated post: smoke-test/" + rel);
     const pathDate = match[1] + "-" + match[2] + "-" + match[3];
     const slug = match[4];
-    const url = "/now/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
+    const url = "/smoke-test/" + match[1] + "/" + match[2] + "/" + match[3] + "/" + slug + "/";
     if (manualUrls.has(url)) throw new Error(url + " is hand-written; remove its index.md");
-    const postDir = path.join(root, "now", path.dirname(rel));
+    const postDir = path.join(root, "smoke-test", path.dirname(rel));
     const ctx = { dir: postDir, url: url, root: root };
-    const split = splitFrontMatter(fs.readFileSync(path.join(root, "now", rel), "utf8"));
+    const split = splitFrontMatter(fs.readFileSync(path.join(root, "smoke-test", rel), "utf8"));
     const data = split.data;
     if (typeof data.title !== "string" || !data.title.trim()) throw new Error(url + " needs a title");
     if (data.subtitle != null && typeof data.subtitle !== "string") throw new Error(url + " has a subtitle that is not text");
@@ -696,7 +696,7 @@ function loadGenerated(root, manualUrls) {
     const note = readNote(data, url);
     posts.push({
       record: record,
-      html: "now" + url.slice(4) + "index.html",
+      html: "smoke-test" + url.slice(11) + "index.html",
       page: renderPostPage(record, renderMarkdown(split.body, ctx), note ? renderNote(note, ctx) : "", ctx)
     });
   }
@@ -705,7 +705,7 @@ function loadGenerated(root, manualUrls) {
 
 function renderSitemap(posts) {
   const newest = posts[0].date;
-  const entries = [{ loc: "https://aj-ferguson.com/", lastmod: newest }, { loc: "https://aj-ferguson.com/now/", lastmod: newest }]
+  const entries = [{ loc: "https://aj-ferguson.com/", lastmod: newest }, { loc: "https://aj-ferguson.com/smoke-test/", lastmod: newest }]
     .concat(posts.map((post) => ({ loc: "https://aj-ferguson.com" + post.url, lastmod: post.date })));
   return '<?xml version="1.0" encoding="utf-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -725,7 +725,7 @@ function buildNow(options) {
   posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
   const files = new Map();
   files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
-  files.set("now/index.html", renderIndex(posts));
+  files.set("smoke-test/index.html", renderIndex(posts));
   files.set("feed.xml", renderFeed(posts));
   // sitemap.xml is written by scripts/build-map.js, which lists every page.
   for (const post of generated.posts) files.set(post.html, post.page);
@@ -734,7 +734,7 @@ function buildNow(options) {
   const removed = [];
   for (const rel of generated.files) {
     if (!HTML_RE.test(rel)) continue;
-    const fullRel = "now/" + rel;
+    const fullRel = "smoke-test/" + rel;
     if (protectedHtml.has(fullRel) || files.has(fullRel)) continue;
     removed.push(fullRel);
   }
@@ -780,7 +780,7 @@ function main() {
   }
   try {
     const result = buildNow({ root: root, check: check });
-    if (check) console.log("Now pages match.");
+    if (check) console.log("Smoke Test pages match.");
     else if (result.written.length) console.log(result.written.join("\n"));
   } catch (err) {
     console.error(err.message);

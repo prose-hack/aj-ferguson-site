@@ -22,12 +22,12 @@ function contrastOnWhite(hex) {
 test("posts.json is version 1 and contains House Rules", () => {
   const feed = JSON.parse(read("posts.json"));
   const posts = cal.normalizePosts(feed);
-  const house = posts.find((post) => post.url === "/now/2026/12/08/house-rules/");
+  const house = posts.find((post) => post.url === "/smoke-test/2026/12/08/house-rules/");
   assert.ok(house, "House Rules is present");
   assert.equal(house.title, "House Rules");
   assert.equal(house.subtitle, "How this blog works.");
   assert.equal(house.date, "2026-12-08");
-  assert.equal(house.url, "/now/2026/12/08/house-rules/");
+  assert.equal(house.url, "/smoke-test/2026/12/08/house-rules/");
   assert.equal(house.image, null);
   assert.deepEqual(house.media, []);
   assert.deepEqual(house.offers, []);
@@ -35,8 +35,8 @@ test("posts.json is version 1 and contains House Rules", () => {
   assert.doesNotMatch(read("posts.json"), /Sample:/);
 });
 
-test("the Now page lists House Rules and the newest month without JavaScript", () => {
-  const html = read("now/index.html");
+test("the Smoke Test page lists House Rules and the newest month without JavaScript", () => {
+  const html = read("smoke-test/index.html");
   const feed = JSON.parse(read("posts.json"));
   const posts = cal.normalizePosts(feed);
   const newest = posts.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))[0];
@@ -56,7 +56,7 @@ test("the Now page lists House Rules and the newest month without JavaScript", (
   assert.match(html, /\[AJ's line, optional\]/);
   assert.match(html, /<dialog id="month"/);
   assert.doesNotMatch(html, /data-posts=/);
-  assert.ok(html.indexOf("/now/2026/12/08/house-rules/") < html.lastIndexOf("/now/2026/12/08/house-rules/"));
+  assert.ok(html.indexOf("/smoke-test/2026/12/08/house-rules/") < html.lastIndexOf("/smoke-test/2026/12/08/house-rules/"));
   assert.match(html, /How this blog works\./);
   assert.match(html, />House Rules</);
   assert.doesNotMatch(html, /Draft placeholder|\[AJ's words go here\]|Rules of the Game/);
@@ -65,13 +65,13 @@ test("the Now page lists House Rules and the newest month without JavaScript", (
 
 test("samples are not in the repository or the live journal", () => {
   assert.equal(fs.existsSync(path.join(root, "samples")), false);
-  for (const file of ["posts.json", "feed.xml", "now/index.html", "index.html", "assets/calendar.js"]) {
+  for (const file of ["posts.json", "feed.xml", "smoke-test/index.html", "index.html", "assets/calendar.js"]) {
     assert.doesNotMatch(read(file), /Sample:|samples\/posts\.json|\/samples\//, file);
   }
 });
 
 test("House Rules is the credited note, with no draft placeholder", () => {
-  const post = read("now/2026/12/08/house-rules/index.html");
+  const post = read("smoke-test/2026/12/08/house-rules/index.html");
   const aside = post.slice(post.indexOf("<aside"), post.indexOf("</aside>"));
   const rules = [
     "I write the posts. Every word of the body is mine.",
@@ -101,7 +101,7 @@ test("the feed carries House Rules and not the samples", () => {
   const feed = read("feed.xml");
   assert.match(feed, /House Rules/);
   assert.match(feed, /How this blog works\./);
-  assert.match(feed, /https:\/\/aj-ferguson.com\/now\/2026\/12\/08\/house-rules\//);
+  assert.match(feed, /https:\/\/aj-ferguson.com\/smoke-test\/2026\/12\/08\/house-rules\//);
   assert.doesNotMatch(feed, /Draft placeholder|Rules of the Game/);
   assert.doesNotMatch(feed, /Sample:/);
   assert.doesNotMatch(feed, /<email>/);
@@ -111,10 +111,10 @@ test("pages are static, locked down, and readable", () => {
   const pages = [
     "index.html",
     "404.html",
-    "now/index.html",
-    "now/2026/12/08/house-rules/index.html",
-    "now/2026/12/09/tunneling-sideways/index.html",
-    "now/2026/12/15/slop-grenades/index.html"
+    "smoke-test/index.html",
+    "smoke-test/2026/12/08/house-rules/index.html",
+    "smoke-test/2026/12/09/tunneling-sideways/index.html",
+    "smoke-test/2026/12/15/slop-grenades/index.html"
   ];
   const css = read("assets/site.css");
   for (const hex of ["#111", "#111111", "#3f3f3f", "#4d4d4d"]) {
@@ -165,27 +165,44 @@ test("pages are static, locked down, and readable", () => {
   assert.doesNotMatch(read("admin/index.html"), /analytics\.js|\/assets\/count\.js/);
   assert.match(read("index.html"), /Knowledge, made ready for people and AI/);
   assert.match(read("index.html"), /cormorant-garamond-300\.woff2/);
-  assert.doesNotMatch(read("now/index.html"), /cormorant-garamond-300/);
-  const sideways = read("now/2026/12/09/tunneling-sideways/index.html");
+  assert.doesNotMatch(read("smoke-test/index.html"), /cormorant-garamond-300/);
+  const sideways = read("smoke-test/2026/12/09/tunneling-sideways/index.html");
   assert.match(sideways, /name="description" content="A note from AJ Ferguson, 9 December 2026\."/);
   assert.match(sideways, /og:description" content="A note from AJ Ferguson, 9 December 2026\."/);
   assert.match(sideways, /pasted-image-1796848631569\.webp" alt="[^"]*" width="329" height="286"/);
   assert.doesNotMatch(sideways, /pasted-image-1796848631569\.png/);
-  assert.match(sideways, /<p class="end"><a href="\/now\/">Back to Now<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
-  assert.match(read("now/2026/12/08/house-rules/index.html"), /Back to Now/);
+  assert.match(sideways, /<p class="end"><a href="\/smoke-test\/">Back to Smoke Test<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(read("smoke-test/2026/12/08/house-rules/index.html"), /Back to Smoke Test/);
   assert.match(read("404.html"), /name="robots" content="noindex"/);
   assert.match(read("404.html"), /<h1>That page isn't here\.<\/h1>/);
-  assert.match(read("404.html"), /<a href="\/">Home<\/a><a href="\/now\/">Now<\/a>/);
+  assert.match(read("404.html"), /<a href="\/">Home<\/a><a href="\/smoke-test\/">Smoke Test<\/a>/);
   const map = read("sitemap.xml");
   assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);
-  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/now\/<\/loc>/);
+  assert.match(map, /<loc>https:\/\/aj-ferguson.com\/smoke-test\/<\/loc>/);
   assert.match(map, /house-rules/);
   assert.match(map, /tunneling-sideways/);
   assert.doesNotMatch(map, /\/admin\//);
   const robots = read("robots.txt");
   assert.match(robots, /Allow: \//);
   assert.match(robots, /Disallow: \/admin\//);
-  assert.doesNotMatch(read("now/index.html"), /<p class="sub"><\/p>/);
+  assert.doesNotMatch(read("smoke-test/index.html"), /<p class="sub"><\/p>/);
   assert.match(read("feed.xml"), /<summary>A note from AJ Ferguson, 9 December 2026\.<\/summary>/);
   assert.equal(read("CNAME").trim(), "aj-ferguson.com");
+});
+
+test("old /now/ URLs redirect cleanly to /smoke-test/ and stay noindex", () => {
+  const redirects = [
+    ["now/index.html", "/smoke-test/"],
+    ["now/2026/12/08/house-rules/index.html", "/smoke-test/2026/12/08/house-rules/"],
+    ["now/2026/12/09/tunneling-sideways/index.html", "/smoke-test/2026/12/09/tunneling-sideways/"],
+    ["now/2026/12/15/slop-grenades/index.html", "/smoke-test/2026/12/15/slop-grenades/"]
+  ];
+  for (const [file, target] of redirects) {
+    const html = read(file);
+    assert.match(html, /<meta name="robots" content="noindex">/, file);
+    assert.ok(html.includes('href="https://aj-ferguson.com' + target + '"'), file);
+    assert.ok(html.includes('content="0; url=' + target + '"'), file);
+  }
+  const oldPaths = read("assets/old-paths.js");
+  assert.match(oldPaths, /\/smoke-test\//);
 });

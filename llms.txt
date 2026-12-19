@@ -8,12 +8,12 @@
 - [Publications](https://aj-ferguson.com/publications/): Published pieces, with the outlet, the year, and a link.
 - [Site map](https://aj-ferguson.com/map/): Every page on this site.
 
-## Now
+## Smoke Test
 
-- [Now](https://aj-ferguson.com/now/): Short notes, newest first.
-- [Slop Grenades](https://aj-ferguson.com/now/2026/12/15/slop-grenades/): 2026-12-15. a tight set of bullets worth reading.
-- [Tunneling Sideways](https://aj-ferguson.com/now/2026/12/09/tunneling-sideways/): 2026-12-09.
-- [House Rules](https://aj-ferguson.com/now/2026/12/08/house-rules/): 2026-12-08. How this blog works.
+- [Smoke Test](https://aj-ferguson.com/smoke-test/): Short notes, newest first.
+- [Slop Grenades](https://aj-ferguson.com/smoke-test/2026/12/15/slop-grenades/): 2026-12-15. a tight set of bullets worth reading.
+- [Tunneling Sideways](https://aj-ferguson.com/smoke-test/2026/12/09/tunneling-sideways/): 2026-12-09.
+- [House Rules](https://aj-ferguson.com/smoke-test/2026/12/08/house-rules/): 2026-12-08. How this blog works.
 
 ## Archive
 
@@ -59,6 +59,6 @@
 
 ## Optional
 
-- [Feed](https://aj-ferguson.com/feed.xml): Now notes as Atom.
+- [Feed](https://aj-ferguson.com/feed.xml): Smoke Test notes as Atom.
 - [Full text](https://aj-ferguson.com/llms-full.txt): The text of the pages, in Markdown, in one file.
 - [Sitemap](https://aj-ferguson.com/sitemap.xml): Every page, for search engines.

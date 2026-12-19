@@ -26,7 +26,7 @@ const PUBLIC_CSP = analytics.publicCsp;
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
 const COLOPHON_TEXT = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
 const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>';
-const SECTION_ORDER = ["Site", "Now", "Publications", "Archive", "Pages"];
+const SECTION_ORDER = ["Site", "Smoke Test", "Publications", "Archive", "Pages"];
 
 function escapeHtml(value) {
   return String(value)
@@ -84,7 +84,7 @@ function urlForFile(rel) {
 }
 
 function isNowPost(url) {
-  return /^\/now\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/$/.test(url);
+  return /^\/smoke-test\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/$/.test(url);
 }
 
 function loadPosts(root) {
@@ -131,7 +131,7 @@ function discoverPages(root, posts) {
       file: rel,
       url: url,
       title: title,
-      section: marker.section || (url === "/" ? "Site" : url === "/now/" ? "Now" : "Pages"),
+      section: marker.section || (url === "/" ? "Site" : url === "/smoke-test/" ? "Smoke Test" : "Pages"),
       summary: marker.summary || "",
       order: marker.order != null && marker.order !== "" ? Number(marker.order) : 100
     });
@@ -168,7 +168,7 @@ function head(title, description, url, extra) {
     + '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n'
     + '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n'
     + '<link rel="stylesheet" href="/assets/site.css">\n'
-    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n'
     + '<meta property="og:title" content="' + escapeHtml(title) + ' — AJ Ferguson">\n'
     + '<meta property="og:description" content="' + escapeHtml(description) + '">\n'
     + '<meta property="og:type" content="website">\n'
@@ -180,7 +180,7 @@ function head(title, description, url, extra) {
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
-    + '<li><a href="/now/">Now</a></li>\n'
+    + '<li><a href="/smoke-test/">Smoke Test</a></li>\n'
     + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n";
 }
@@ -229,14 +229,14 @@ function renderMap(sections, posts, pubs, root) {
       return '<li><a href="' + escapeHtml(page.url) + '">' + escapeHtml(page.title) + "</a>" + sum + "</li>";
     }).join("\n");
     parts.push("<h2>" + escapeHtml(section.name) + "</h2>\n<ul class=\"map-list\">\n" + items + "\n</ul>");
-    if (section.name === "Now" && posts.length) {
+    if (section.name === "Smoke Test" && posts.length) {
       const postItems = posts.map((post) => '<li><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + '</a> <time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + "</time></li>").join("\n");
       parts.push('<ul class="map-list map-notes">\n' + postItems + "\n</ul>");
     }
   }
-  if (!sections.some((s) => s.name === "Now")) {
+  if (!sections.some((s) => s.name === "Smoke Test")) {
     const postItems = posts.map((post) => '<li><a href="' + escapeHtml(post.url) + '">' + escapeHtml(post.title) + '</a> <time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + "</time></li>").join("\n");
-    parts.push('<h2>Now</h2>\n<ul class="map-list">\n<li><a href="/now/">Now</a></li>\n' + postItems + "\n</ul>");
+    parts.push('<h2>Smoke Test</h2>\n<ul class="map-list">\n<li><a href="/smoke-test/">Smoke Test</a></li>\n' + postItems + "\n</ul>");
   }
   if (pubs) {
     const pubItems = pubs.groups.flatMap((g) => g.items).map((item) => {
@@ -251,7 +251,7 @@ function renderMap(sections, posts, pubs, root) {
   parts.push('<h2>For machines</h2>\n<ul class="map-list">\n'
     + '<li><a href="/llms.txt">llms.txt</a> <span class="map-sum">A plain-text map for AI agents.</span></li>\n'
     + '<li><a href="/sitemap.xml">sitemap.xml</a> <span class="map-sum">The list of pages for search engines.</span></li>\n'
-    + '<li><a href="/feed.xml">Feed</a> <span class="map-sum">Now notes as Atom.</span></li>\n'
+    + '<li><a href="/feed.xml">Feed</a> <span class="map-sum">Smoke Test notes as Atom.</span></li>\n'
     + "</ul>");
   return head("Site map", "Every page on aj-ferguson.com.", "/map/",
     '<!-- site-map: section="Site" title="Site map" summary="Every page on this site." order="4" -->\n')
@@ -270,8 +270,8 @@ function renderLlms(sections, posts, pubs, root) {
     for (const page of section.pages) {
       lines.push("- [" + page.title + "](" + SITE + page.url + ")" + (page.summary ? ": " + page.summary : ""));
     }
-    if (section.name !== "Now") lines.push("");
-    if (section.name === "Now") {
+    if (section.name !== "Smoke Test") lines.push("");
+    if (section.name === "Smoke Test") {
       for (const post of posts) {
         const sub = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
         lines.push("- [" + post.title + "](" + SITE + post.url + "): " + post.date + (sub ? ". " + sub : "."));
@@ -289,7 +289,7 @@ function renderLlms(sections, posts, pubs, root) {
     }
     lines.push("");
   }
-  lines.push("## Optional", "", "- [Feed](" + SITE + "/feed.xml): Now notes as Atom.", "- [Full text](" + SITE + "/llms-full.txt): The text of the pages, in Markdown, in one file.", "- [Sitemap](" + SITE + "/sitemap.xml): Every page, for search engines.", "");
+  lines.push("## Optional", "", "- [Feed](" + SITE + "/feed.xml): Smoke Test notes as Atom.", "- [Full text](" + SITE + "/llms-full.txt): The text of the pages, in Markdown, in one file.", "- [Sitemap](" + SITE + "/sitemap.xml): Every page, for search engines.", "");
   return lines.join("\n");
 }
 
@@ -309,7 +309,7 @@ function renderSitemap(sections, posts, pubs, newestPost, root) {
     entries.push({ loc: loc, lastmod: lastmod });
   };
   for (const section of sections) {
-    for (const page of section.pages) add(SITE + page.url, page.url === "/" || page.url === "/now/" ? newestPost : "");
+    for (const page of section.pages) add(SITE + page.url, page.url === "/" || page.url === "/smoke-test/" ? newestPost : "");
   }
   for (const post of posts) add(SITE + post.url, post.date);
   if (pubs) add(SITE + "/publications/", pubs.updated || "");
@@ -351,7 +351,7 @@ function buildMap(options) {
   byUrl.set("/map/", { file: "map/index.html", url: "/map/", title: mapMarker.title, section: mapMarker.section, summary: mapMarker.summary, order: mapMarker.order });
   // The home page and the Now index are always listed, even in a fixture that lacks them.
   if (!byUrl.has("/") && posts.length) byUrl.set("/", { file: "index.html", url: "/", title: "Home", section: "Site", summary: "The front page.", order: 1 });
-  if (!byUrl.has("/now/") && posts.length) byUrl.set("/now/", { file: "now/index.html", url: "/now/", title: "Now", section: "Now", summary: "Short notes, newest first.", order: 1 });
+  if (!byUrl.has("/smoke-test/") && posts.length) byUrl.set("/smoke-test/", { file: "smoke-test/index.html", url: "/smoke-test/", title: "Smoke Test", section: "Smoke Test", summary: "Short notes, newest first.", order: 1 });
   const pages = Array.from(byUrl.values());
   const sections = groupSections(pages);
   const newestPost = posts.length ? posts[0].date : "";

@@ -2,7 +2,7 @@
 
 Personal site. GitHub Pages serves `main`. A merge to `main` is what updates aj-ferguson.com.
 
-Now is the notebook: short posts, newest first. The home page is unchanged in spirit. White field, Cormorant, the name as the mark, the menu at the top left.
+Smoke Test is the notebook: short posts, newest first. The home page is unchanged in spirit. White field, Cormorant, the name as the mark, the menu at the top left.
 
 ## Write a note
 
@@ -20,7 +20,7 @@ Set the date before the first save. The folder is named from that date, and a la
 
 There is no grammar button. For a proofing pass, paste the draft to Face. Accept or reject each change yourself.
 
-House Rules is not edited on this screen. It is the hand-written page at `now/2026/12/08/house-rules/index.html`, listed in `now/_manual.json`. The generator does not rewrite it.
+House Rules is not edited on this screen. It is the hand-written page at `smoke-test/2026/12/08/house-rules/index.html`, listed in `smoke-test/_manual.json`. The generator does not rewrite it.
 
 To build and preview on your own computer, from the repository root:
 
@@ -29,7 +29,7 @@ node scripts/build-now.js
 python3 -m http.server 4000
 ```
 
-Open `http://127.0.0.1:4000/now/`.
+Open `http://127.0.0.1:4000/smoke-test/`.
 
 The writing page is the only page with a looser content-security policy. It has to reach GitHub, frame its preview, and let the editor add styles. Every other page still allows only this site, plus `https://gc.zgo.at` and `https://aj-ferguson.goatcounter.com`.
 
@@ -49,7 +49,7 @@ To leave your own browser out, open <https://aj-ferguson.com/#toggle-goatcounter
 A promo link should carry only `utm_source`, `utm_medium`, `utm_campaign`, and `ref`. Never put personal data in the link. `count.js` sends the page's whole query string with the hit.
 
 ```
-https://aj-ferguson.com/now/?utm_source=promo&utm_medium=bot&utm_campaign=spring&ref=face
+https://aj-ferguson.com/smoke-test/?utm_source=promo&utm_medium=bot&utm_campaign=spring&ref=face
 ```
 
 GoatCounter files `utm_campaign` (or `campaign`) as the campaign, and `utm_source` or `ref` as the source. Public pages use a same-origin referrer policy: this script can see the previous page on this site, and other sites still receive no referrer.
@@ -98,7 +98,7 @@ That note is the place to capture the work: a summary, a check, a caption. It is
 
 A file whose `version` is not `1`, or a post with a bad date or a foreign URL, is dropped. Titles are text. They are never treated as HTML.
 
-The first note is House Rules, dated 2026-12-08, at `/now/2026/12/08/house-rules/`. Its subtitle is “How this blog works.” The body is the credited agent note.
+The first note is House Rules, dated 2026-12-08, at `/smoke-test/2026/12/08/house-rules/`. Its subtitle is “How this blog works.” The body is the credited agent note.
 
 ## Publications and the site map (draft, 2026-12-16)
 
@@ -111,5 +111,5 @@ These files are written by `scripts/build-map.js`, which runs at the end of `nod
 - A page can carry one line before `</head>`: `<!-- site-map: section="Site" title="Projects" summary="One line." order="5" -->`. The line sets its section, name, one-line description, and place in the list.
 - A public `index.html` with no such line is still listed, under Pages, by its `<title>`.
 - A page with `<meta name="robots" content="noindex">` is left out. `/admin/` is never listed.
-- Now notes come from `posts.json`.
+- Smoke Test notes come from `posts.json`.
 - Every public page with the footer gets the small Publications and Site map links.

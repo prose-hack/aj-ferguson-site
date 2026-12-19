@@ -27,7 +27,7 @@ const SITE = "https://aj-ferguson.com";
 const PERSON_ID = SITE + "/#person";
 const PROFILES = ["https://www.linkedin.com/in/aj-ferguson/", "https://x.com/AJ_Ferguson"];
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
-const LIST_PAGES = new Set(["now/index.html", "archive/index.html", "map/index.html", "publications/index.html"]);
+const LIST_PAGES = new Set(["smoke-test/index.html", "archive/index.html", "map/index.html", "publications/index.html"]);
 const BEGIN = "<!-- meta:begin (scripts/build-meta.js) -->";
 const END = "<!-- meta:end -->";
 
@@ -122,7 +122,7 @@ function applyMeta(html, rel, root, pubs) {
   let block = BEGIN + "\n";
   if (!/rel="canonical"/.test(head)) block += '<link rel="canonical" href="' + SITE + url + '">\n';
   if (!/rel="alternate" type="application\/atom\+xml"/.test(head)) {
-    block += '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Now" href="/feed.xml">\n';
+    block += '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n';
   }
   block += '<link rel="describedby" href="/llms.txt">\n';
   const md = markdownSource(root, rel);
@@ -246,7 +246,7 @@ function renderLlmsFull(root, pages, pubs) {
       lines.push("### " + title, "", SITE + urlForFile(rel) + (date ? " · " + date : ""), "", pageMarkdown(html), "");
     }
   };
-  section("Now", pages.filter((p) => /^now\/.+/.test(p) && p !== "now/index.html").sort().reverse());
+  section("Smoke Test", pages.filter((p) => /^smoke-test\/.+/.test(p) && p !== "smoke-test/index.html").sort().reverse());
   if (pubs) {
     lines.push("## Publications", "", SITE + "/publications/", "");
     for (const g of pubs.groups) for (const item of g.items) {
