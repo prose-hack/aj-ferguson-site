@@ -206,3 +206,24 @@ test("old /now/ URLs redirect cleanly to /smoke-test/ and stay noindex", () => {
   const oldPaths = read("assets/old-paths.js");
   assert.match(oldPaths, /\/smoke-test\//);
 });
+
+// AJ 2026-12-20: aj-ferguson.com and LinkedIn stay separated, with no link in either direction.
+test("no LinkedIn link on any site page, llms file, or the sitemap", () => {
+  const skip = new Set([".git", ".github", "admin", "cms", "scripts", "test", "node_modules"]);
+  const files = [];
+  (function walk(dir, prefix) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") && entry.isDirectory()) continue;
+      if (entry.isDirectory()) {
+        if (!prefix && skip.has(entry.name)) continue;
+        walk(path.join(dir, entry.name), prefix + entry.name + "/");
+      } else if (/\.(html|xml|txt|md|json|js)$/.test(entry.name)) {
+        files.push(prefix + entry.name);
+      }
+    }
+  })(root, "");
+  for (const f of ["llms.txt", "llms-full.txt", "sitemap.xml"]) assert.ok(files.includes(f), f);
+  assert.ok(files.filter((f) => f.endsWith(".html")).length > 20, "found the site pages");
+  const hits = files.filter((f) => /linkedin\.com/i.test(read(f)));
+  assert.deepEqual(hits, [], "linkedin.com found in: " + hits.join(", "));
+});
