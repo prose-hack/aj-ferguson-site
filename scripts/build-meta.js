@@ -25,7 +25,7 @@ const path = require("node:path");
 
 const SITE = "https://aj-ferguson.com";
 const PERSON_ID = SITE + "/#person";
-const PROFILES = ["https://www.linkedin.com/in/aj-ferguson/", "https://x.com/AJ_Ferguson"];
+const PROFILES = ["https://x.com/AJ_Ferguson"];
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
 const LIST_PAGES = new Set(["smoke-test/index.html", "archive/index.html", "map/index.html", "publications/index.html"]);
 const BEGIN = "<!-- meta:begin (scripts/build-meta.js) -->";

@@ -233,7 +233,7 @@ function pageShell(o) {
     + "</head>\n<body class=\"page\">\n"
     + "<a class=\"skip\" href=\"#content\">Skip to content</a>\n"
     + "<button class=\"burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span></span><span></span><span></span></button>\n"
-    + "<nav id=\"site-nav\" inert aria-hidden=\"true\"><ul>\n<li><a href=\"/smoke-test/\">Smoke Test</a></li>\n<li><a href=\"https://www.linkedin.com/in/aj-ferguson/\" rel=\"noreferrer noopener\">LinkedIn</a></li>\n</ul></nav>\n"
+    + "<nav id=\"site-nav\" inert aria-hidden=\"true\"><ul>\n<li><a href=\"/smoke-test/\">Smoke Test</a></li>\n</ul></nav>\n"
     + o.main
     + COLOPHON
     + "<script src=\"/assets/menu.js\"></script>\n"

@@ -510,7 +510,6 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
     + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
-    + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content" class="post column">\n'
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
@@ -564,7 +563,6 @@ function renderIndex(posts) {
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
     + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
-    + '<li><a href="https://www.linkedin.com/in/aj-ferguson/" rel="noreferrer noopener">LinkedIn</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content">\n'
     + '<header class="now-head">\n<div class="column">\n'
