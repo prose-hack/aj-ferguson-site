@@ -112,6 +112,7 @@ function applyMeta(html, rel, root, pubs) {
   const isHome = url === "/";
   const isPost = /<main[^>]*class="[^"]*\bpost\b/.test(out);
   const isPubs = url === "/publications/";
+  const isLibrary = url === "/library/";
   const ogTitle = metaContent(head, "property", "og:title");
   const ogDesc = metaContent(head, "property", "og:description");
   const ogImage = metaContent(head, "property", "og:image");
@@ -177,6 +178,28 @@ function applyMeta(html, rel, root, pubs) {
       url: SITE + "/publications/", about: { "@id": PERSON_ID },
       mainEntity: { "@type": "ItemList", itemListElement: items }
     });
+  } else if (isLibrary) {
+    const shelfPath = path.join(root, "library/_shelf.json");
+    if (fs.existsSync(shelfPath)) {
+      const shelf = JSON.parse(fs.readFileSync(shelfPath, "utf8"));
+      const items = shelf.books.map((b, i) => {
+        const authors = String(b.author).split(/ and | with /).map((n) => ({ "@type": "Person", name: n.trim() }));
+        const book = {
+          "@type": "Book",
+          name: b.subtitle ? b.title + ": " + b.subtitle : b.title,
+          author: authors.length === 1 ? authors[0] : authors
+        };
+        if (b.year) book.datePublished = String(b.year);
+        if (b.publisher) book.publisher = { "@type": "Organization", name: b.publisher };
+        return { "@type": "ListItem", position: i + 1, item: book };
+      });
+      block += jsonLd({
+        "@context": "https://schema.org", "@type": "CollectionPage", name: "Library",
+        url: SITE + "/library/", description: decodeEntities(metaContent(head, "name", "description")),
+        about: { "@id": PERSON_ID },
+        mainEntity: { "@type": "ItemList", itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: items.length, itemListElement: items }
+      });
+    }
   }
   block += END + "\n";
 
@@ -227,6 +250,7 @@ function mainOf(html) {
 
 function pageMarkdown(html) {
   let main = mainOf(html);
+  main = main.split('</cite><span class="pub-meta">').join('</cite><br><span class="pub-meta">');
   main = main.replace(/<p class="mark">[\s\S]*?<\/p>/, "").replace(/<p class="kicker">[\s\S]*?<\/p>/, "").replace(/<p class="end">[\s\S]*?<\/p>/, "");
   main = main.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, "");
   return htmlToMarkdown(main);
@@ -253,6 +277,9 @@ function renderLlmsFull(root, pages, pubs) {
       lines.push("- " + item.title + ". " + item.outlet + ", " + item.year + "." + (item.url ? " " + (/^\//.test(item.url) ? SITE + item.url : item.url) : ""));
     }
     lines.push("");
+  }
+  if (fs.existsSync(path.join(root, "library/index.html"))) {
+    lines.push("## Library", "", SITE + "/library/", "", pageMarkdown(read("library/index.html")), "");
   }
   section("Archive (old blog, 2008 to 2016, kept as written)", pages.filter((p) => /^\d{4}\//.test(p) && !/<title>Moved/.test(read(p))).sort());
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";

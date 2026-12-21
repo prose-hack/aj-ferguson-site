@@ -13,7 +13,7 @@ const analytics = require("../assets/analytics.js");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const PUBLIC_CSP = analytics.publicCsp;
-const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p></footer>\n';
+const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a></p></footer>\n';
 const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n'
   + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n';
 const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';

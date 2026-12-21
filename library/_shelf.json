@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "books": [
+    { "title": "Certain Fragments", "subtitle": "Contemporary Performance and Forced Entertainment", "author": "Tim Etchells", "publisher": "Routledge", "year": 1999 },
+    { "title": "Last Exit to Brooklyn", "author": "Hubert Selby Jr.", "publisher": "Grove Press", "year": 1964 },
+    { "title": "The Art Instinct", "subtitle": "Beauty, Pleasure, and Human Evolution", "author": "Denis Dutton", "publisher": "Bloomsbury", "year": 2009 },
+    { "title": "The Sovereign Individual", "author": "James Dale Davidson and William Rees-Mogg", "publisher": "Touchstone", "year": 1997 },
+    { "title": "Zero to One", "subtitle": "Notes on Startups, or How to Build the Future", "author": "Peter Thiel with Blake Masters", "publisher": "Crown Business", "year": 2014 },
+    { "title": "The Technological Republic", "subtitle": "Hard Power, Soft Belief, and the Future of the West", "author": "Alexander C. Karp and Nicholas W. Zamiska", "publisher": "Crown Currency", "year": 2025 }
+  ]
+}

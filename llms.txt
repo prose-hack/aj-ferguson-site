@@ -6,6 +6,7 @@
 
 - [Home](https://aj-ferguson.com/): The front page.
 - [Publications](https://aj-ferguson.com/publications/): Published pieces, with the outlet, the year, and a link.
+- [Library](https://aj-ferguson.com/library/): A living shelf of books AJ Ferguson has named.
 - [Site map](https://aj-ferguson.com/map/): Every page on this site.
 
 ## Smoke Test

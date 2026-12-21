@@ -643,3 +643,10 @@ body.home .colophon .colo-links { font-size: 14px; }
   text-underline-offset: 3px;
 }
 .archive-list time { font-size: 18px; color: #3f3f3f; margin-left: .3rem; }
+
+/* Library: a living shelf of named books (2026-12-20). */
+.library-page .lede { margin: 1.2rem 0 0; line-height: 1.5; }
+.library-page ol.shelf { padding: 0 0 0 1.6rem; }
+.library-page ol.shelf li { padding-left: .3rem; }
+.library-page ol.shelf li::marker { color: #3f3f3f; font-size: 18px; }
+.library-page cite { font-style: italic; }
