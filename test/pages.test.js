@@ -35,7 +35,7 @@ test("posts.json is version 1 and contains House Rules", () => {
   assert.doesNotMatch(read("posts.json"), /Sample:/);
 });
 
-test("the Smoke Test page lists House Rules and the newest month without JavaScript", () => {
+test("the SmokeTest page lists House Rules and the newest month without JavaScript", () => {
   const html = read("smoke-test/index.html");
   const feed = JSON.parse(read("posts.json"));
   const posts = cal.normalizePosts(feed);
@@ -174,11 +174,11 @@ test("pages are static, locked down, and readable", () => {
   assert.match(sideways, /og:description" content="A note from AJ Ferguson, 9 December 2026\."/);
   assert.match(sideways, /pasted-image-1796848631569\.webp" alt="[^"]*" width="329" height="286"/);
   assert.doesNotMatch(sideways, /pasted-image-1796848631569\.png/);
-  assert.match(sideways, /<p class="end"><a href="\/smoke-test\/">Back to Smoke Test<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
-  assert.match(read("smoke-test/2026/12/08/house-rules/index.html"), /Back to Smoke Test/);
+  assert.match(sideways, /<p class="end"><a href="\/smoke-test\/">Back to SmokeTest<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(read("smoke-test/2026/12/08/house-rules/index.html"), /Back to SmokeTest/);
   assert.match(read("404.html"), /name="robots" content="noindex"/);
   assert.match(read("404.html"), /<h1>That page isn't here\.<\/h1>/);
-  assert.match(read("404.html"), /<a href="\/">Home<\/a><a href="\/smoke-test\/">Smoke Test<\/a>/);
+  assert.match(read("404.html"), /<a href="\/">Home<\/a><a href="\/smoke-test\/">SmokeTest<\/a>/);
   const map = read("sitemap.xml");
   assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);
   assert.match(map, /<loc>https:\/\/aj-ferguson.com\/smoke-test\/<\/loc>/);

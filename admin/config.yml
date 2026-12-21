@@ -1,4 +1,4 @@
-# The writing screen for Smoke Test. Nothing here is a password.
+# The writing screen for SmokeTest. Nothing here is a password.
 # Sign in with a fine-grained token for this repository only.
 # The token stays in the browser. Do not put it in this file.
 
@@ -15,7 +15,7 @@ public_folder: /assets/images
 
 collections:
   - name: smoke-test
-    label: Smoke Test
+    label: SmokeTest
     label_singular: Note
     folder: smoke-test
     path: "{{year}}/{{month}}/{{day}}/{{slug}}/index"

@@ -67,7 +67,7 @@
 
   // Category, tag and author archives.
   if (/^\/(?:category|tag|author)(?:\/.*)?$/.test(lower)) return go("/archive/");
-  // The old Now blog address, renamed to Smoke Test.
+  // The old Now blog address, renamed to SmokeTest.
   var nowPath = /^\/now(?:\/(.*))?$/.exec(lower);
   if (nowPath) return go("/smoke-test/" + (nowPath[1] || ""));
 

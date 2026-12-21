@@ -123,7 +123,7 @@ function applyMeta(html, rel, root, pubs) {
   let block = BEGIN + "\n";
   if (!/rel="canonical"/.test(head)) block += '<link rel="canonical" href="' + SITE + url + '">\n';
   if (!/rel="alternate" type="application\/atom\+xml"/.test(head)) {
-    block += '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n';
+    block += '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — SmokeTest" href="/feed.xml">\n';
   }
   block += '<link rel="describedby" href="/llms.txt">\n';
   const md = markdownSource(root, rel);
@@ -271,7 +271,7 @@ function renderLlmsFull(root, pages, pubs) {
       lines.push("### " + title, "", SITE + urlForFile(rel) + (date ? " · " + date : ""), "", pageMarkdown(html), "");
     }
   };
-  section("Smoke Test", pages.filter((p) => /^smoke-test\/.+/.test(p) && p !== "smoke-test/index.html").sort().reverse());
+  section("SmokeTest", pages.filter((p) => /^smoke-test\/.+/.test(p) && p !== "smoke-test/index.html").sort().reverse());
   if (pubs) {
     lines.push("## Publications", "", SITE + "/publications/", "");
     for (const g of pubs.groups) for (const item of g.items) {

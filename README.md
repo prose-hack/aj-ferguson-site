@@ -2,7 +2,7 @@
 
 Personal site. GitHub Pages serves `main`. A merge to `main` is what updates aj-ferguson.com.
 
-Smoke Test is the notebook: short posts, newest first. The home page is unchanged in spirit. White field, Cormorant, the name as the mark, the menu at the top left.
+SmokeTest is the notebook: short posts, newest first. The home page is unchanged in spirit. White field, Cormorant, the name as the mark, the menu at the top left.
 
 ## Write a note
 
@@ -111,5 +111,5 @@ These files are written by `scripts/build-map.js`, which runs at the end of `nod
 - A page can carry one line before `</head>`: `<!-- site-map: section="Site" title="Projects" summary="One line." order="5" -->`. The line sets its section, name, one-line description, and place in the list.
 - A public `index.html` with no such line is still listed, under Pages, by its `<title>`.
 - A page with `<meta name="robots" content="noindex">` is left out. `/admin/` is never listed.
-- Smoke Test notes come from `posts.json`.
+- SmokeTest notes come from `posts.json`.
 - Every public page with the footer gets the small Publications and Site map links.

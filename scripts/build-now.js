@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * Build the Smoke Test journal from Markdown sources plus smoke-test/_manual.json.
+ * Build the SmokeTest journal from Markdown sources plus smoke-test/_manual.json.
  * House Rules stays a hand-written page. This script never rewrites it.
  * Node's own libraries only. No packages.
  */
@@ -498,7 +498,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
-    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — SmokeTest" href="/feed.xml">\n'
     + '<meta property="og:title" content="' + escapeHtml(post.title) + '">\n'
     + '<meta property="og:description" content="' + escapeHtml(publicDescription(post)) + '">\n'
     + '<meta property="og:type" content="article">\n'
@@ -509,15 +509,15 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
-    + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
+    + '<li><a href="/smoke-test/" aria-current="true">SmokeTest</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content" class="post column">\n'
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
-    + '<p class="kicker"><a href="/smoke-test/">Smoke Test</a></p>\n'
+    + '<p class="kicker"><a href="/smoke-test/">SmokeTest</a></p>\n'
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
     + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
-    + '<p class="end"><a href="/smoke-test/">Back to Smoke Test</a><a href="/feed.xml">Feed</a></p>\n'
+    + '<p class="end"><a href="/smoke-test/">Back to SmokeTest</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
     + COLOPHON
     + '<script src="/assets/menu.js"></script>\n'
@@ -543,31 +543,31 @@ function renderIndex(posts) {
   const mini = cal.renderMini({ version: 1, posts: posts }, newest.y, newest.m);
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    + "<title>Smoke Test — AJ Ferguson</title>\n"
+    + "<title>SmokeTest — AJ Ferguson</title>\n"
     + '<meta name="description" content="Notes from AJ Ferguson.">\n'
     + '<meta name="referrer" content="same-origin">\n'
     + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
     + ICONS
     + PRELOAD_400
     + '<link rel="stylesheet" href="/assets/site.css">\n'
-    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — Smoke Test" href="/feed.xml">\n'
-    + '<meta property="og:title" content="Smoke Test — AJ Ferguson">\n'
+    + '<link rel="alternate" type="application/atom+xml" title="AJ Ferguson — SmokeTest" href="/feed.xml">\n'
+    + '<meta property="og:title" content="SmokeTest — AJ Ferguson">\n'
     + '<meta property="og:description" content="Notes from AJ Ferguson.">\n'
     + '<meta property="og:type" content="website">\n'
     + '<meta property="og:url" content="https://aj-ferguson.com/smoke-test/">\n'
     + '<meta property="og:image" content="https://aj-ferguson.com/assets/og/name-card.png">\n'
     + '<meta property="og:image:alt" content="AJ Ferguson">\n'
-    + '<!-- site-map: section="Smoke Test" title="Smoke Test" summary="Short notes, newest first." order="1" -->\n'
+    + '<!-- site-map: section="SmokeTest" title="SmokeTest" summary="Short notes, newest first." order="1" -->\n'
     + "</head>\n<body class=\"page\">\n"
     + '<a class="skip" href="#content">Skip to content</a>\n'
     + '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
     + '<nav id="site-nav" inert aria-hidden="true"><ul>\n'
-    + '<li><a href="/smoke-test/" aria-current="true">Smoke Test</a></li>\n'
+    + '<li><a href="/smoke-test/" aria-current="true">SmokeTest</a></li>\n'
     + "</ul></nav>\n"
     + '<main id="content">\n'
     + '<header class="now-head">\n<div class="column">\n'
     + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
-    + "<h1>Smoke Test</h1>\n"
+    + "<h1>SmokeTest</h1>\n"
     + "<!-- [AJ's line, optional] -->\n"
     + "</div>\n<div class=\"mini\">\n"
     + '<button type="button" class="open-month" id="open-month" data-year="' + newest.y + '" data-month="' + newest.m
@@ -599,7 +599,7 @@ function renderFeed(posts) {
   }).join("\n");
   return '<?xml version="1.0" encoding="utf-8"?>\n'
     + '<feed xmlns="http://www.w3.org/2005/Atom">\n'
-    + "  <title>AJ Ferguson — Smoke Test</title>\n"
+    + "  <title>AJ Ferguson — SmokeTest</title>\n"
     + '  <link href="https://aj-ferguson.com/feed.xml" rel="self"/>\n'
     + '  <link href="https://aj-ferguson.com/smoke-test/"/>\n'
     + "  <updated>" + posts[0].date + "T00:00:00Z</updated>\n"
@@ -617,7 +617,7 @@ function normalizeOne(post) {
 
 function htmlPathForUrl(url) {
   if (!/^\/smoke-test\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url)) {
-    throw new Error("hand-written url is not a Smoke Test post: " + url);
+    throw new Error("hand-written url is not a SmokeTest post: " + url);
   }
   return "smoke-test" + url.slice(11) + "index.html";
 }
@@ -778,7 +778,7 @@ function main() {
   }
   try {
     const result = buildNow({ root: root, check: check });
-    if (check) console.log("Smoke Test pages match.");
+    if (check) console.log("SmokeTest pages match.");
     else if (result.written.length) console.log(result.written.join("\n"));
   } catch (err) {
     console.error(err.message);

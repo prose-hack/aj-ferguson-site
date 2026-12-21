@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aj-ferguson.com/posts.schema.json",
-  "title": "Smoke Test posts",
+  "title": "SmokeTest posts",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "posts"],
