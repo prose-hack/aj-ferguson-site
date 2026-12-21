@@ -25,7 +25,8 @@ const SITE = "https://aj-ferguson.com";
 const PUBLIC_CSP = analytics.publicCsp;
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
 const COLOPHON_TEXT = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
-const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>';
+const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a></p>';
+const OLD_FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>';
 const SECTION_ORDER = ["Site", "Smoke Test", "Publications", "Archive", "Pages"];
 
 function escapeHtml(value) {
@@ -196,6 +197,50 @@ function linkAttrs(url) {
   return /^https:\/\//.test(url) ? ' rel="noreferrer noopener"' : "";
 }
 
+function loadLibrary(root) {
+  const file = path.join(root, "library/_shelf.json");
+  if (!fs.existsSync(file)) return null;
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    throw new Error("library/_shelf.json is not valid JSON");
+  }
+  if (!data || !Array.isArray(data.books)) throw new Error("library/_shelf.json needs a books array");
+  for (const b of data.books) {
+    if (!b.title || !b.author || !b.year) throw new Error("a library book needs a title, an author, and a year");
+  }
+  return data;
+}
+
+const LIBRARY_DESCRIPTION = "A living shelf of books AJ Ferguson has named, from Tim Etchells and Hubert Selby Jr. to Denis Dutton, with publication details.";
+
+function bookName(b) {
+  return b.subtitle ? b.title + ": " + b.subtitle : b.title;
+}
+
+function renderLibrary(lib, root) {
+  const items = lib.books.map((b) => {
+    const title = "<cite>" + escapeHtml(b.title) + (b.subtitle ? ": " + escapeHtml(b.subtitle) : "") + "</cite>";
+    const meta = [escapeHtml(b.author), b.publisher ? escapeHtml(b.publisher) : "", escapeHtml(b.year)].filter(Boolean).join(" · ");
+    return "<li>" + title + '<span class="pub-meta">' + meta + "</span></li>";
+  }).join("\n");
+  const archive = fs.existsSync(path.join(root, "archive/index.html"));
+  return head("Library", LIBRARY_DESCRIPTION, "/library/",
+    '<!-- site-map: section="Site" title="Library" summary="A living shelf of books AJ Ferguson has named." order="3.5" -->\n')
+    + '<main id="content" class="column pubs-page library-page">\n'
+    + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
+    + "<h1>Library</h1>\n"
+    + '<p class="lede">A living shelf of books AJ Ferguson has named. It will grow, and notes may be added later.</p>\n'
+    + '<ol class="pubs shelf">\n' + items + "\n</ol>\n"
+    + (archive
+      ? '<h2>From the archive</h2>\n<ul class="pubs">\n<li><a href="/2009/07/figuring-out-whats-in-my-library-and-why/">Figuring Out What\u2019s in My Library and Why</a><span class="pub-meta">2009</span></li>\n<li><a href="/2015/03/books-worth-looking-into/">Books worth Looking Into</a><span class="pub-meta">2015</span></li>\n</ul>\n'
+      : "")
+    + '<p class="end"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>\n'
+    + "</main>\n"
+    + foot();
+}
+
 function renderPublications(pubs, root) {
   const groups = pubs.groups.map((group) => {
     const items = group.items.map((item) => {
@@ -322,7 +367,9 @@ function renderSitemap(sections, posts, pubs, newestPost, root) {
 
 function withFooterLinks(html) {
   if (!html.includes('<footer class="colophon">')) return html;
-  if (html.includes('class="colo-links"')) return html;
+  if (html.includes('class="colo-links"')) {
+    return html.split(OLD_FOOTER_LINKS).join(FOOTER_LINKS);
+  }
   return html.replace('<footer class="colophon"><p>' + COLOPHON_TEXT + "</p></footer>",
     '<footer class="colophon"><p>' + COLOPHON_TEXT + "</p>" + FOOTER_LINKS + "</footer>");
 }
@@ -332,9 +379,11 @@ function buildMap(options) {
   const check = Boolean(options && options.check);
   const posts = loadPosts(root);
   const pubs = loadPublications(root);
+  const lib = loadLibrary(root);
   const files = new Map();
 
   if (pubs) files.set("publications/index.html", renderPublications(pubs, root));
+  if (lib) files.set("library/index.html", renderLibrary(lib, root));
   files.set("map/index.html", "");
 
   // Pages are discovered from what is on disk plus what this build writes.

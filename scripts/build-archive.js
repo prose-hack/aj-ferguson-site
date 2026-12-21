@@ -19,7 +19,7 @@ const analytics = require("../assets/analytics.js");
 const SITE = "https://aj-ferguson.com";
 const PUBLIC_CSP = analytics.publicCsp;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const COLOPHON = "<footer class=\"colophon\"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class=\"colo-links\"><a href=\"/publications/\">Publications</a><a href=\"/map/\">Site map</a></p></footer>\n";
+const COLOPHON = "<footer class=\"colophon\"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class=\"colo-links\"><a href=\"/publications/\">Publications</a><a href=\"/library/\">Library</a><a href=\"/map/\">Site map</a></p></footer>\n";
 
 function escapeHtml(v) {
   return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
