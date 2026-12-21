@@ -12,6 +12,7 @@
 ## SmokeTest
 
 - [SmokeTest](https://aj-ferguson.com/smoke-test/): Short notes, newest first.
+- [Context Rush](https://aj-ferguson.com/smoke-test/2026/12/21/context-rush/): 2026-12-21.
 - [Slop Grenades](https://aj-ferguson.com/smoke-test/2026/12/15/slop-grenades/): 2026-12-15. a tight set of bullets worth reading.
 - [Tunneling Sideways](https://aj-ferguson.com/smoke-test/2026/12/09/tunneling-sideways/): 2026-12-09.
 - [House Rules](https://aj-ferguson.com/smoke-test/2026/12/08/house-rules/): 2026-12-08. How this blog works.
