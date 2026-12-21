@@ -58,6 +58,10 @@
 - [Stripping "Lolita" & Hurling the Bones](https://mfaatfau.blogspot.com/2012/03/stripping-lolita-hurling-bones-by-aj.html): The MFA at FAU, 2012.
 - [Patterns in the Noise](https://mfaatfau.blogspot.com/2013/02/patterns-in-noise.html): The MFA at FAU, 2013.
 
+## Contact
+
+- Email: aj@aj-ferguson.com
+
 ## Optional
 
 - [Feed](https://aj-ferguson.com/feed.xml): Smoke Test notes as Atom.

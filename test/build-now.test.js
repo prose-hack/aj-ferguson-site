@@ -205,7 +205,8 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, /<p class="credit-line">Written by Fixture\.<\/p>/);
   assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/assets\/images\/painted-door\.jpg"/);
   assert.doesNotMatch(page, /\sstyle="/);
-  assert.doesNotMatch(page, /onclick=|mailto:|tel:/i);
+  assert.doesNotMatch(page, /onclick=|tel:/i);
+  assert.doesNotMatch(page.split('<a href="mailto:aj@aj-ferguson.com">aj@aj-ferguson.com</a>').join(""), /mailto:/i);
   for (const tag of page.match(/<script\b[^>]*>/gi) || []) if (tag !== '<script type="application/ld+json">') assert.match(tag, /\ssrc=/);
   assert.match(page, /<script src="\/assets\/menu\.js"><\/script>/);
   assert.match(page, /<script src="\/assets\/analytics\.js"><\/script>/);

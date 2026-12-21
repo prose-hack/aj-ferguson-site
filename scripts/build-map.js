@@ -25,8 +25,9 @@ const SITE = "https://aj-ferguson.com";
 const PUBLIC_CSP = analytics.publicCsp;
 const SKIP_DIRS = new Set([".git", ".github", "admin", "cms", "assets", "scripts", "test", "node_modules"]);
 const COLOPHON_TEXT = "This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.";
-const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a></p>';
+const FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a><a href="mailto:aj@aj-ferguson.com">aj@aj-ferguson.com</a></p>';
 const OLD_FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/map/">Site map</a></p>';
+const PREV_FOOTER_LINKS = '<p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a></p>';
 const SECTION_ORDER = ["Site", "Smoke Test", "Publications", "Archive", "Pages"];
 
 function escapeHtml(value) {
@@ -333,6 +334,7 @@ function renderLlms(sections, posts, pubs, root) {
     }
     lines.push("");
   }
+  lines.push("## Contact", "", "- Email: aj@aj-ferguson.com", "");
   lines.push("## Optional", "", "- [Feed](" + SITE + "/feed.xml): Smoke Test notes as Atom.", "- [Full text](" + SITE + "/llms-full.txt): The text of the pages, in Markdown, in one file.", "- [Sitemap](" + SITE + "/sitemap.xml): Every page, for search engines.", "");
   return lines.join("\n");
 }
@@ -368,7 +370,7 @@ function renderSitemap(sections, posts, pubs, newestPost, root) {
 function withFooterLinks(html) {
   if (!html.includes('<footer class="colophon">')) return html;
   if (html.includes('class="colo-links"')) {
-    return html.split(OLD_FOOTER_LINKS).join(FOOTER_LINKS);
+    return html.split(PREV_FOOTER_LINKS).join(FOOTER_LINKS).split(OLD_FOOTER_LINKS).join(FOOTER_LINKS);
   }
   return html.replace('<footer class="colophon"><p>' + COLOPHON_TEXT + "</p></footer>",
     '<footer class="colophon"><p>' + COLOPHON_TEXT + "</p>" + FOOTER_LINKS + "</footer>");

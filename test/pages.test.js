@@ -149,8 +149,11 @@ test("pages are static, locked down, and readable", () => {
     assert.match(html, /Content-Security-Policy/, file);
     assert.match(html, /form-action 'none'/, file);
     assert.match(html, /script-src 'self'/, file);
-    assert.doesNotMatch(html, /onclick=|javascript:|mailto:|tel:/i, file);
-    assert.doesNotMatch(html, /@[a-z0-9.-]+\.[a-z]{2,}/i, file);
+    assert.doesNotMatch(html, /onclick=|javascript:|tel:/i, file);
+    // AJ 2026-12-20: aj@aj-ferguson.com is the one public address; any other mailto or address is a leak.
+    const withoutPublicEmail = html.split('<a href="mailto:aj@aj-ferguson.com">aj@aj-ferguson.com</a>').join("").split('"email":"mailto:aj@aj-ferguson.com"').join("");
+    assert.doesNotMatch(withoutPublicEmail, /mailto:/i, file);
+    assert.doesNotMatch(withoutPublicEmail, /@[a-z0-9.-]+\.[a-z]{2,}/i, file);
     const scripts = html.match(/<script\b[^>]*>/gi) || [];
     assert.ok(scripts.length > 0, file);
     for (const tag of scripts) if (tag !== '<script type="application/ld+json">') assert.match(tag, /\ssrc=/, tag);
