@@ -149,6 +149,7 @@ function applyMeta(html, rel, root, pubs) {
         {
           "@type": "Person", "@id": PERSON_ID, name: "AJ Ferguson", url: SITE + "/",
           description: "Knowledge, made ready for people and AI.",
+          email: "mailto:aj@aj-ferguson.com",
           sameAs: PROFILES
         }
       ]
@@ -281,6 +282,7 @@ function renderLlmsFull(root, pages, pubs) {
   if (fs.existsSync(path.join(root, "library/index.html"))) {
     lines.push("## Library", "", SITE + "/library/", "", pageMarkdown(read("library/index.html")), "");
   }
+  lines.push("## Contact", "", "Email: aj@aj-ferguson.com", "");
   section("Archive (old blog, 2008 to 2016, kept as written)", pages.filter((p) => /^\d{4}\//.test(p) && !/<title>Moved/.test(read(p))).sort());
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }

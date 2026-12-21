@@ -84,7 +84,7 @@ test("library is linked from the footer, the site map, llms.txt, llms-full.txt, 
 test("the library page keeps the site rules", () => {
   const files = ["library/index.html", "library/_shelf.json", "llms.txt", "sitemap.xml"].map(read).join("\n")
     + (/## Library[\s\S]*?(?=\n## |$)/.exec(read("llms-full.txt")) || [""])[0];
-  for (const bad of [/linkedin/i, /sameAs/, /prose-hack/i, /blue cross/i, /bcbsnc/i, /badass/i, /ontology/i, /knowledge[- ]graph/i, /mailto:/i, /amazon\./i, /goodreads/i, /\(\d{3}\)\s*\d{3}-\d{4}/, /★|⭐/]) {
+  for (const bad of [/linkedin/i, /sameAs/, /prose-hack/i, /blue cross/i, /bcbsnc/i, /badass/i, /ontology/i, /knowledge[- ]graph/i, /amazon\./i, /goodreads/i, /\(\d{3}\)\s*\d{3}-\d{4}/, /★|⭐/]) {
     assert.doesNotMatch(files, bad, String(bad));
   }
   assert.doesNotMatch(page(), /<form|comment/i);
