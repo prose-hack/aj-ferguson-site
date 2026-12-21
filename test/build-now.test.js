@@ -242,7 +242,7 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.doesNotMatch(feed, /<email>/);
   assert.equal(feed, againFeed(root));
   assert.doesNotMatch(page, /class="soon"/);
-  assert.match(page, /<p class="end"><a href="\/smoke-test\/">Back to Smoke Test<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
+  assert.match(page, /<p class="end"><a href="\/smoke-test\/">Back to SmokeTest<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
   assert.match(page, /favicon\.svg/);
   const map = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   assert.match(map, /<loc>https:\/\/aj-ferguson.com\/<\/loc>/);

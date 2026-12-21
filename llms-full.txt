@@ -8,7 +8,7 @@ https://aj-ferguson.com/
 
 Knowledge, made ready for people and AI
 
-## Smoke Test
+## SmokeTest
 
 ### Slop Grenades
 
