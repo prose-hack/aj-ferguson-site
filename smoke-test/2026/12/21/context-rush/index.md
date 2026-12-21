@@ -2,9 +2,11 @@
 title: Context Rush
 subtitle: ''
 date: 2026-12-21
-image: ''
+image: cyborg-mask.webp
 agent_note: null
 ---
+
+![A female cyborg in profile holding a calm, smiling human mask in front of her face.](cyborg-mask.webp "stack")
 
 The beginning of last week's voice call with an agent: "_I'm loading my start-up files and reading the digest - yap, yap, yap._" Then dead silence while you wait.
 

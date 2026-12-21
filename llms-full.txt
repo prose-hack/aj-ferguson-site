@@ -16,6 +16,8 @@ https://aj-ferguson.com/smoke-test/2026/12/21/context-rush/ · 2026-12-21
 
 21 December 2026
 
+![A female cyborg in profile holding a calm, smiling human mask in front of her face.](/smoke-test/2026/12/21/context-rush/cyborg-mask.webp)
+
 The beginning of last week's voice call with an agent: "_I'm loading my start-up files and reading the digest - yap, yap, yap._" Then dead silence while you wait.
 
 Tweaked the recipe to provide agents with a small-talk buffer while their brain loads. Cheap theatre to keep work flowing.
