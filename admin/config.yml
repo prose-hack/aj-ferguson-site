@@ -27,7 +27,8 @@ collections:
       - label: Subtitle
         name: subtitle
         widget: string
-        hint: One line. It is the summary in the feed.
+        required: false
+        hint: Optional. One line. It is the summary in the feed.
       - label: Date
         name: date
         widget: datetime

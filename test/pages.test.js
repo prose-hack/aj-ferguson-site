@@ -8,6 +8,18 @@ const cal = require("../assets/calendar.js");
 
 const root = path.join(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function noteDescription(post) {
+  const subtitle = typeof post.subtitle === "string" ? post.subtitle.trim() : "";
+  if (subtitle) return subtitle;
+  const parsed = cal.parseISODate(post.date);
+  return "A note from AJ Ferguson, " + parsed.d + " " + MONTHS[parsed.m - 1] + " " + parsed.y + ".";
+}
 
 function contrastOnWhite(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -170,8 +182,10 @@ test("pages are static, locked down, and readable", () => {
   assert.match(read("index.html"), /cormorant-garamond-300\.woff2/);
   assert.doesNotMatch(read("smoke-test/index.html"), /cormorant-garamond-300/);
   const sideways = read("smoke-test/2026/12/09/tunneling-sideways/index.html");
-  assert.match(sideways, /name="description" content="A note from AJ Ferguson, 9 December 2026\."/);
-  assert.match(sideways, /og:description" content="A note from AJ Ferguson, 9 December 2026\."/);
+  const sidewaysPost = JSON.parse(read("posts.json")).posts.find((post) => post.url === "/smoke-test/2026/12/09/tunneling-sideways/");
+  const sidewaysDesc = noteDescription(sidewaysPost);
+  assert.match(sideways, new RegExp('name="description" content="' + escapeRegExp(sidewaysDesc) + '"'));
+  assert.match(sideways, new RegExp('og:description" content="' + escapeRegExp(sidewaysDesc) + '"'));
   assert.match(sideways, /pasted-image-1796848631569\.webp" alt="[^"]*" width="329" height="286"/);
   assert.doesNotMatch(sideways, /pasted-image-1796848631569\.png/);
   assert.match(sideways, /<p class="end"><a href="\/smoke-test\/">Back to SmokeTest<\/a><a href="\/feed.xml">Feed<\/a><\/p>/);
@@ -189,7 +203,7 @@ test("pages are static, locked down, and readable", () => {
   assert.match(robots, /Allow: \//);
   assert.match(robots, /Disallow: \/admin\//);
   assert.doesNotMatch(read("smoke-test/index.html"), /<p class="sub"><\/p>/);
-  assert.match(read("feed.xml"), /<summary>A note from AJ Ferguson, 9 December 2026\.<\/summary>/);
+  assert.match(read("feed.xml"), new RegExp("<summary>" + escapeRegExp(sidewaysDesc) + "</summary>"));
   assert.equal(read("CNAME").trim(), "aj-ferguson.com");
 });
 
