@@ -500,6 +500,47 @@ A sentence.
   assert.throws(() => buildNow({ root }), /image/i);
 });
 
+test("a missing subtitle is optional and uses the fallback description", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-missing-sub-"));
+  write(path.join(root, "smoke-test/2026/12/11/quiet/index.md"), `---
+title: Quiet
+date: 2026-12-11
+---
+A sentence.
+`);
+  buildNow({ root });
+  const posts = JSON.parse(fs.readFileSync(path.join(root, "posts.json"), "utf8"));
+  assert.equal(posts.posts[0].subtitle, "");
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/11/quiet/index.html"), "utf8");
+  const desc = "A note from AJ Ferguson, 11 December 2026.";
+  assert.match(page, new RegExp('name="description" content="' + desc.replace(/\./g, "\\.") + '"'));
+  const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
+  assert.match(feed, /<summary>A note from AJ Ferguson, 11 December 2026\.<\/summary>/);
+});
+
+test("a written subtitle is kept in the list, the feed, and the page description", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-kept-sub-"));
+  write(path.join(root, "smoke-test/2026/12/09/tunneling-sideways/index.md"), `---
+title: Tunneling Sideways
+subtitle: navigation and topography underground
+date: 2026-12-09
+---
+A sentence.
+`);
+  buildNow({ root });
+  const posts = JSON.parse(fs.readFileSync(path.join(root, "posts.json"), "utf8"));
+  assert.equal(posts.posts[0].subtitle, "navigation and topography underground");
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/09/tunneling-sideways/index.html"), "utf8");
+  assert.match(page, /name="description" content="navigation and topography underground"/);
+  assert.match(page, /og:description" content="navigation and topography underground"/);
+  const now = fs.readFileSync(path.join(root, "smoke-test/index.html"), "utf8");
+  assert.match(now, /<p class="sub">navigation and topography underground<\/p>/);
+  const feed = fs.readFileSync(path.join(root, "feed.xml"), "utf8");
+  assert.match(feed, /<summary>navigation and topography underground<\/summary>/);
+});
+
 test("an empty subtitle falls back in the description and does not leave a blank line", () => {
   const { buildNow } = load();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-blank-sub-"));
@@ -569,7 +610,11 @@ test("the workflow builds on the pull request and does not commit its own commit
   assert.match(yaml, /node scripts\/build-now\.js --check|build-now\.js --check/);
   assert.match(yaml, /node --test/);
   assert.match(yaml, /github-actions\[bot\]/);
-  assert.match(yaml, /branches-ignore:[\s\S]*- main/);
+  assert.match(yaml, /pull_request:/);
+  assert.match(yaml, /branches:[\s\S]*- main/);
+  assert.doesNotMatch(yaml, /branches-ignore:[\s\S]*- main/);
+  assert.match(yaml, /github\.ref == 'refs\/heads\/main'|github\.ref_name == 'main'/);
+  assert.match(yaml, /Commit generated pages[\s\S]*refs\/heads\/main|github\.ref_name == 'main'/);
 });
 
 test("the admin page is self-hosted and the public pages keep the strict policy", () => {
@@ -588,6 +633,8 @@ test("the admin page is self-hosted and the public pages keep the strict policy"
   assert.match(config, /repo: prose-hack\/aj-ferguson-site/);
   assert.match(config, /editorial_workflow/);
   assert.match(config, /auth_methods: \[token\]/);
+  const subtitleField = config.slice(config.indexOf("name: subtitle"), config.indexOf("name: date"));
+  assert.match(subtitleField, /required:\s*false/);
   assert.match(config, /type: date/);
   assert.match(config, /name: agent_note/);
   assert.match(config, /\{\{year\}\}\/\{\{month\}\}\/\{\{day\}\}\/\{\{slug\}\}\/index/);

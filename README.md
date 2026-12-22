@@ -10,11 +10,11 @@ Open [aj-ferguson.com/admin/](https://aj-ferguson.com/admin/). The page is publi
 
 1. On GitHub, create a fine-grained personal access token. Limit it to this repository only, `prose-hack/aj-ferguson-site`. Permissions: Contents, Read and write. Pull requests, Read and write. GitHub adds Metadata itself.
 2. On the writing page, click **Sign In Using Access Token** and paste the token there. It stays in that browser. Do not commit it, do not put it in a file here, and do not paste it into a chat. Ignore **Work with Local Repository**. That button edits a folder on your computer. It does not open a pull request, and it does not put a note on the site.
-3. New note. Fill in the title, the subtitle, the date, and the body. A share image is optional. If an agent wrote a part, put that part in Agent note and write the credit line, for example `Written by Face.` Leave Agent note empty when every word is yours.
+3. New note. Fill in the title, the date, and the body. A subtitle is optional. A share image is optional. If an agent wrote a part, put that part in Agent note and write the credit line, for example `Written by Face.` Leave Agent note empty when every word is yours.
 4. Save. That opens a pull request on a branch of its own. The note is not on the site.
-5. Wait until the check on that request is green. The check builds the page and updates the list, the small calendar, and the feed.
-6. Read the built page in the request. The pane on the right uses this site's type. The file in the request is the page that will go live.
-7. Merge the pull request on GitHub. That is publishing. GitHub Pages then updates the site. The Publish button on the writing screen will not merge these requests: the built pages are in the request as well, and the screen refuses a request it cannot show in full.
+5. Wait until the check on that request is green. The check builds the page in the job and runs the tests. It does not add the built files to the request, so the writing screen can still show the note.
+6. Read the draft in the writing screen. The pane on the right uses this site's type.
+7. Publish from the writing screen, or merge the pull request on GitHub. That is publishing. The check on `main` then builds the page, the list, the small calendar, and the feed, and commits those files. GitHub Pages serves `main`, so the site updates after that commit.
 
 Set the date before the first save. The folder is named from that date, and a later change does not move the folder. The check fails until the date and the folder agree.
 

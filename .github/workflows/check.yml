@@ -2,8 +2,9 @@ name: Check
 on:
   pull_request:
   push:
-    branches-ignore:
+    branches:
       - main
+      - "**"
 permissions:
   contents: write
   checks: write
@@ -31,9 +32,11 @@ jobs:
       - name: Test
         run: node --test
 
+      # Generated pages stay off the CMS pull request, so the writing screen can
+      # publish it. After the merge, this job rebuilds them on main.
       - name: Commit generated pages
         id: commit
-        if: github.actor != 'github-actions[bot]'
+        if: github.actor != 'github-actions[bot]' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           set -eu
           git add -- posts.json feed.xml smoke-test/index.html sitemap.xml llms.txt llms-full.txt map publications index.html 404.html archive assets/short-links.js 20[0-9][0-9]
@@ -42,18 +45,10 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            head_repo="$(jq -r .pull_request.head.repo.full_name "$GITHUB_EVENT_PATH")"
-            if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
-              echo "Generated pages differ, and a fork pull request cannot be updated from here."
-              exit 1
-            fi
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build the SmokeTest pages"
-          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
-          git push origin "HEAD:${branch}"
+          git push origin HEAD:main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
