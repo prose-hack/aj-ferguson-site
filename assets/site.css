@@ -199,6 +199,12 @@ body.page h1 {
 }
 body.page .post h1 { margin-bottom: 0.65em; }
 .prose p { margin: 0 0 1rem; }
+.prose hr {
+  border: 0;
+  margin: 1.8rem auto;
+  width: 4rem;
+  border-top: 1px solid #3f3f3f;
+}
 .prose::after {
   content: "";
   display: block;
@@ -309,6 +315,15 @@ body.page .post h1 { margin-bottom: 0.65em; }
   font-size: 16px;
   line-height: 1.5;
   color: #3f3f3f;
+}
+.byline {
+  margin: 2.2rem 0 0;
+  color: #3f3f3f;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  line-height: 1.5;
 }
 
 .now-head {
@@ -650,3 +665,23 @@ body.home .colophon .colo-links { font-size: 14px; }
 .library-page ol.shelf li { padding-left: .3rem; }
 .library-page ol.shelf li::marker { color: #3f3f3f; font-size: 18px; }
 .library-page cite { font-style: italic; }
+
+/* Close in Spirit: hover the 1930 outline or the 1914 empire. */
+.shift { margin: 1.4rem 0 1.8rem; }
+.shift svg { width: 100%; height: auto; display: block; background: #fff; }
+.shift .neighbor { fill: none; stroke: #c4c4c4; stroke-width: 0.8; pointer-events: none; }
+.shift .empire { fill: transparent; stroke: #6e6e6e; stroke-width: 1.6; stroke-dasharray: 7 5; cursor: pointer; transition: fill .18s ease, stroke .18s ease; }
+.shift .cz { fill: transparent; stroke: #111; stroke-width: 2.4; cursor: pointer; transition: fill .18s ease, stroke .18s ease; }
+.shift .lbl { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; fill: #1a1a1a; pointer-events: none; transition: fill .18s ease, opacity .18s ease; }
+.shift .lbl.small { font-size: 24px; font-style: italic; fill: #555; }
+.shift:has(.cz:hover) .cz { fill: #cfcfcf; stroke: #111; }
+.shift:has(.cz:hover) .empire { fill: transparent; stroke: #b5b5b5; }
+.shift:has(.cz:hover) .lbl-cz { fill: #111; }
+.shift:has(.cz:hover) .lbl-ah { opacity: .35; }
+.shift:has(.empire:hover):not(:has(.cz:hover)) .empire { fill: #e4e4e4; stroke: #222; }
+.shift:has(.empire:hover):not(:has(.cz:hover)) .cz { fill: transparent; stroke: #111; }
+.shift:has(.empire:hover):not(:has(.cz:hover)) .lbl-ah { fill: #111; opacity: 1; }
+.shift:has(.empire:hover):not(:has(.cz:hover)) .lbl-cz { opacity: .4; }
+@media (prefers-reduced-motion: reduce) {
+  .shift .empire, .shift .cz, .shift .lbl { transition: none; }
+}

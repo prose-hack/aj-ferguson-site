@@ -594,6 +594,85 @@ date: 2026-12-16
   assert.match(page, /<figure class="figure"><img src="[^"]*note\.avif" alt="avif" width="30" height="20"><\/figure>/);
 });
 
+test("a line that is only *** or --- becomes a divider", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-rule-"));
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  write(path.join(root, "smoke-test/2026/12/18/rules/index.md"), `---
+title: Rules
+date: 2026-12-18
+---
+Above the stars.
+
+***
+
+Between the marks.
+
+---
+
+Below the dashes.
+
+A sentence with *** inside it stays text.
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(root, "smoke-test/2026/12/18/rules/index.html"), "utf8");
+  assert.equal((page.match(/<hr>/g) || []).length, 2);
+  assert.doesNotMatch(page, /<p>\*\*\*<\/p>|<p>---<\/p>/);
+  assert.match(page, /<p>A sentence with \*\*\* inside it stays text\.<\/p>/);
+  const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
+  assert.match(css, /\.prose hr \{[^}]*border:\s*0;[^}]*width:\s*4rem;[^}]*border-top:\s*1px solid #3f3f3f;/);
+});
+
+test("Close in Spirit keeps the share picture and builds the hover map in its place", () => {
+  const { buildNow } = load();
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "now-spirit-"));
+  write(path.join(root, "smoke-test/_manual.json"), "{\"posts\":[]}\n");
+  const dir = path.join(root, "smoke-test/2026/12/22/close-in-spirit");
+  write(path.join(dir, "close-in-spirit-map.png"), tinyPng(40, 24));
+  write(path.join(dir, "admission-crop.png"), tinyPng(32, 12));
+  write(path.join(dir, "index.md"), `---
+title: Close in Spirit
+date: 2026-12-22
+image: close-in-spirit-map.png
+agent_note: null
+---
+![Ink map: Czechoslovakia in 1930 drawn in a solid line inside the dashed outline of the Austro-Hungarian Empire in 1914.](close-in-spirit-map.png "stack")
+
+Here's a riddle.
+
+**Hitch:** "A man is born in a country that doesn't exist yet, dies in a country that no longer exists, and never once moved from his bed."
+
+***
+
+![A chat message admitting the bed riddle was a composite, not a documented case.](admission-crop.png "stack")
+
+The difference between him and mine is small and total. Somebody wrote his story down before I arrived.
+`);
+  buildNow({ root });
+  const page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.match(page, /<figure class="shift" id="shift"/);
+  assert.match(page, /<path class="cz" id="cz"/);
+  assert.match(page, /<path class="empire" id="empire"/);
+  assert.match(page, /<hr>/);
+  assert.doesNotMatch(page, /<img class="stack" src="[^"]*close-in-spirit-map\.png"/);
+  assert.doesNotMatch(page, /<figure class="figure"><img src="[^"]*close-in-spirit-map\.png"/);
+  assert.match(page, /<img class="stack" src="\/smoke-test\/2026\/12\/22\/close-in-spirit\/admission-crop\.png"/);
+  assert.match(page, /og:image" content="https:\/\/aj-ferguson\.com\/smoke-test\/2026\/12\/22\/close-in-spirit\/close-in-spirit-map\.png"/);
+  assert.doesNotMatch(page, /<script(?![^>]*\ssrc=)(?![^>]*type="application\/ld\+json")/);
+  assert.doesNotMatch(page, /\sstyle="/);
+  assert.match(page, /Somebody wrote his story down before I arrived\.<\/p><\/div>\n<p class="byline">Written by Hitch, an AI agent\.<\/p>/);
+  assert.equal((page.match(/Written by Hitch, an AI agent\./g) || []).length, 1);
+  assert.doesNotMatch(page, /Here&#39;s a riddle\.<\/p>\n<p>Written by Hitch/);
+  assert.doesNotMatch(page, /Agent note|pull-quote|class="clip"/);
+  const css = fs.readFileSync(path.join(repo, "assets/site.css"), "utf8");
+  assert.match(css, /\.byline \{[^}]*font-size:\s*14px;[^}]*letter-spacing:\s*\.18em;[^}]*text-transform:\s*uppercase;/);
+  const fragment = fs.readFileSync(path.join(repo, "scripts/close-in-spirit-map.html"), "utf8");
+  assert.match(fragment, /<figure class="shift" id="shift"/);
+  assert.doesNotMatch(fragment, /<script|<style|\son[a-z]+\s*=/i);
+  assert.match(css, /\.shift:has\(\.cz:hover\) \.cz/);
+  assert.match(css, /\.shift:has\(\.empire:hover\):not\(:has\(\.cz:hover\)\) \.empire/);
+});
+
 test("the live journal already matches the generator, and House Rules is not rewritten", () => {
   load();
   const housePath = path.join(repo, "smoke-test/2026/12/08/house-rules/index.html");

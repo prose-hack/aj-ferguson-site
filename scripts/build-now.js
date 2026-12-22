@@ -258,6 +258,21 @@ function imageDimensions(src, ctx) {
   return pngSize(buf) || gifSize(buf) || webpSize(buf) || jpegSize(buf) || avifSize(buf);
 }
 
+const CLOSE_IN_SPIRIT_URL = "/smoke-test/2026/12/22/close-in-spirit/";
+const CLOSE_IN_SPIRIT_MAP = "close-in-spirit-map.png";
+
+function closeInSpiritMapHtml(image, ctx) {
+  if (!ctx || ctx.url !== CLOSE_IN_SPIRIT_URL) return "";
+  const name = path.basename(String(image && image.url || "").trim());
+  if (name !== CLOSE_IN_SPIRIT_MAP) return "";
+  if (!imageSrc(image.url, ctx)) return "";
+  const html = fs.readFileSync(path.join(__dirname, "close-in-spirit-map.html"), "utf8").trim();
+  if (!html.startsWith('<figure class="shift"') || /<script|<style|\son[a-z]+\s*=|javascript:/i.test(html)) {
+    throw new Error("the Close in Spirit map fragment is not safe to inline");
+  }
+  return html;
+}
+
 function imageTag(image, ctx) {
   const src = imageSrc(image.url, ctx);
   if (!src) return "";
@@ -349,8 +364,11 @@ function renderBlock(block, ctx) {
     return "<blockquote>\n" + inner + "\n</blockquote>";
   }
   if (lines.length === 1) {
+    if (/^(?:\*\*\*|---)$/.test(lines[0].trim())) return "<hr>";
     const image = lines[0].startsWith("![") ? parseLink(lines[0], 1) : null;
     if (image && lines[0].endsWith(")") && image.end === lines[0].length) {
+      const interactive = closeInSpiritMapHtml(image, ctx);
+      if (interactive) return interactive;
       const tag = imageTag(image, ctx);
       if (!tag) return "";
       const place = imagePlace(image.title);
@@ -477,7 +495,8 @@ function shareImageIsPlaced(bodyHtml, image) {
     || bodyHtml.includes('class="float-left" src="' + src + '"')
     || bodyHtml.includes('class="behind" src="' + src + '"')
     || bodyHtml.includes('class="stack" src="' + src + '"')
-    || bodyHtml.includes('<figure class="frame"><img src="' + src + '"');
+    || bodyHtml.includes('<figure class="frame"><img src="' + src + '"')
+    || (src.endsWith("/" + CLOSE_IN_SPIRIT_MAP) && bodyHtml.includes('<figure class="shift" id="shift"'));
 }
 
 function renderPostPage(post, bodyHtml, noteHtml, ctx) {
@@ -486,6 +505,11 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     : "";
   const proseClass = bodyHtml.includes('<img class="behind"') ? "prose voice-author has-behind" : "prose voice-author";
   const note = noteHtml ? "\n" + noteHtml : "";
+  // agent_note always prints an "Agent note" heading and needs body text, so this
+  // credit is a quiet byline after the prose.
+  const byline = post.url === CLOSE_IN_SPIRIT_URL
+    ? '\n<p class="byline">Written by Hitch, an AI agent.</p>'
+    : "";
   const ogImage = post.image ? "https://aj-ferguson.com" + post.image : "https://aj-ferguson.com/assets/og/name-card.png";
   const ogAlt = post.image ? post.title : "AJ Ferguson";
   const pageUrl = "https://aj-ferguson.com" + post.url;
@@ -516,7 +540,7 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + '<p class="kicker"><a href="/smoke-test/">SmokeTest</a></p>\n'
     + '<p class="date"><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(formatDate(post.date)) + "</time></p>\n"
     + "<h1>" + escapeHtml(post.title) + "</h1>\n"
-    + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + note + "\n"
+    + '<div class="' + proseClass + '" data-voice="author">\n' + figure + bodyHtml + "</div>" + byline + note + "\n"
     + '<p class="end"><a href="/smoke-test/">Back to SmokeTest</a><a href="/feed.xml">Feed</a></p>\n'
     + "</main>\n"
     + COLOPHON
