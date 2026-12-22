@@ -1,6 +1,6 @@
 ---
 title: Tunneling Sideways
-subtitle: ''
+subtitle: navigation and topography underground
 date: 2026-12-09
 image: pasted-image-1796848631569.webp
 agent_note: null
