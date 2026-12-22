@@ -525,6 +525,24 @@ function renderPostPage(post, bodyHtml, noteHtml, ctx) {
     + "</body>\n</html>\n";
 }
 
+function renderMoved(target, label) {
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + "<title>Moved — AJ Ferguson</title>\n"
+    + '<meta name="robots" content="noindex">\n'
+    + '<link rel="canonical" href="https://aj-ferguson.com' + target + '">\n'
+    + '<meta http-equiv="refresh" content="0; url=' + target + '">\n'
+    + '<meta http-equiv="Content-Security-Policy" content="' + PUBLIC_CSP + '">\n'
+    + '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
+    + '<link rel="stylesheet" href="/assets/site.css">\n'
+    + "</head>\n<body class=\"page missing\">\n"
+    + '<main id="content" class="column">\n'
+    + '<p class="mark"><a href="/">AJ Ferguson</a></p>\n'
+    + "<h1>This page moved.</h1>\n"
+    + '<p class="end"><a href="' + target + '">Go to ' + escapeHtml(label) + '</a><a href="/map/">Site map</a></p>\n'
+    + "</main>\n</body>\n</html>\n";
+}
+
 function renderIndex(posts) {
   const newest = cal.parseISODate(posts[0].date);
   const label = MONTHS[newest.m - 1] + " " + newest.y;
@@ -725,6 +743,10 @@ function buildNow(options) {
   files.set("posts.json", JSON.stringify({ version: 1, posts: posts }, null, 2) + "\n");
   files.set("smoke-test/index.html", renderIndex(posts));
   files.set("feed.xml", renderFeed(posts));
+  files.set("now/index.html", renderMoved("/smoke-test/", "SmokeTest"));
+  for (const post of posts) {
+    files.set("now/" + post.url.replace(/^\/smoke-test\//, "") + "index.html", renderMoved(post.url, post.title));
+  }
   // sitemap.xml is written by scripts/build-map.js, which lists every page.
   for (const post of generated.posts) files.set(post.html, post.page);
 

@@ -198,7 +198,8 @@ test("old /now/ URLs redirect cleanly to /smoke-test/ and stay noindex", () => {
     ["now/index.html", "/smoke-test/"],
     ["now/2026/12/08/house-rules/index.html", "/smoke-test/2026/12/08/house-rules/"],
     ["now/2026/12/09/tunneling-sideways/index.html", "/smoke-test/2026/12/09/tunneling-sideways/"],
-    ["now/2026/12/15/slop-grenades/index.html", "/smoke-test/2026/12/15/slop-grenades/"]
+    ["now/2026/12/15/slop-grenades/index.html", "/smoke-test/2026/12/15/slop-grenades/"],
+    ["now/2026/12/21/context-rush/index.html", "/smoke-test/2026/12/21/context-rush/"]
   ];
   for (const [file, target] of redirects) {
     const html = read(file);
