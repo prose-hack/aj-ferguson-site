@@ -72,9 +72,11 @@ test("GoatCounter's count.js keeps the toggle and forwards the query string", ()
   assert.match(count, /q:\s*location\.search/);
   const own = fs.readFileSync(path.join(root, "assets/analytics.js"), "utf8");
   assert.doesNotMatch(own, /document\.cookie/);
-  assert.doesNotMatch(own, /localStorage/);
   assert.doesNotMatch(own, /sessionStorage/);
-  assert.doesNotMatch(own, /setItem\(/);
+  // The one-way ?notme=1 link sets GoatCounter's own skipgc flag and nothing else.
+  const storageWrites = [...own.matchAll(/setItem\(\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+  assert.deepEqual(storageWrites, ["skipgc"]);
+  assert.doesNotMatch(own, /sessionStorage\.setItem/);
 
   const on = analytics.countSettings(goat, {}, here);
   assert.equal(on.endpoint, "https://ajferguson.goatcounter.com/count");

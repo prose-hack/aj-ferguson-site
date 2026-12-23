@@ -5,6 +5,8 @@
  * with data-goatcounter="https://aj-ferguson.goatcounter.com/count".
  * That script sends the pageview, forwards the query string, and honors
  * https://aj-ferguson.com/#toggle-goatcounter. This file only adds events.
+ * It also honors the one-way link https://aj-ferguson.com/?notme=1, which
+ * sets skipgc and never clears it (see applyNotMe).
  * Load it first so window.goatcounter is set before count.js runs.
  *
  *   provider   "goatcounter"
@@ -15,16 +17,17 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined" || !root.location) return;
   var nav = root.navigator || {};
+  var notme = api.applyNotMe(root);
   var signals = api.signalsFrom({
     doNotTrack: nav.doNotTrack || root.doNotTrack || nav.msDoNotTrack,
     globalPrivacyControl: nav.globalPrivacyControl
-  }, root.location, null);
+  }, root.location, notme.storage);
   root.goatcounter = api.countSettings(api.config, signals, {
     path: root.location.pathname || "/",
     hostname: root.location.hostname,
     missing: !!(document.body && document.body.classList.contains("missing"))
   });
-  var boot = function () { api.watch(root); };
+  var boot = function () { api.watch(root); api.showNotMeNote(root, notme); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
@@ -249,12 +252,58 @@
     return hit;
   }
 
+  /* One-way "not me" link (draft, Face, 2026-12-23).
+     Opening any page with ?notme=1 sets the same localStorage flag (skipgc = "t")
+     that GoatCounter's count.js checks before every hit, pageview or event.
+     It only ever sets the flag and never removes it, so opening the link twice
+     leaves counting off. No cookie is used. */
+  var NOTME_TEXT_SET = "Not counted: this browser is now left out of the visit count.";
+  var NOTME_TEXT_ALREADY = "Not counted: this browser is left out of the visit count.";
+
+  function isNotMeLink(search) {
+    return /(?:^|[?&])notme=1(?:&|$)/.test(typeof search === "string" ? search : "");
+  }
+
+  function applyNotMe(win) {
+    var out = { linked: false, skipped: false, justSet: false, storage: null };
+    try { out.storage = win.localStorage || null; } catch (err) { out.storage = null; }
+    out.linked = isNotMeLink(win.location && win.location.search);
+    if (!out.storage) return out;
+    try {
+      var before = out.storage.getItem("skipgc") === "t";
+      if (out.linked && !before) {
+        out.storage.setItem("skipgc", "t");
+        out.justSet = true;
+      }
+      out.skipped = out.storage.getItem("skipgc") === "t";
+    } catch (err) { /* storage blocked: nothing is set, counting is unchanged */ }
+    return out;
+  }
+
+  function showNotMeNote(win, state) {
+    if (!state || !state.linked || typeof document === "undefined" || !document.body) return;
+    if (document.getElementById("notme-note")) return;
+    var note = document.createElement("div");
+    note.id = "notme-note";
+    note.setAttribute("role", "status");
+    note.textContent = state.skipped ? (state.justSet ? NOTME_TEXT_SET : NOTME_TEXT_ALREADY)
+      : "Counting is still on: this browser would not let the page save the opt-out.";
+    var css = {
+      position: "fixed", left: "12px", bottom: "12px", zIndex: "2147483647",
+      maxWidth: "calc(100vw - 24px)", padding: "8px 12px",
+      font: "16px/1.35 Georgia, serif", color: "#f2efe6", background: "#1b1b1b",
+      border: "2px solid #c9a24a", borderRadius: "6px"
+    };
+    for (var k in css) note.style[k] = css[k];
+    document.body.appendChild(note);
+  }
+
   function liveSignals(win) {
     var nav = win.navigator || {};
     return signalsFrom({
       doNotTrack: nav.doNotTrack || win.doNotTrack || nav.msDoNotTrack,
       globalPrivacyControl: nav.globalPrivacyControl
-    }, win.location, null);
+    }, win.location, win.localStorage || null);
   }
 
   function emit(win, name, props) {
@@ -350,6 +399,9 @@
     scrollPercent: scrollPercent,
     nextEngaged: nextEngaged,
     signalsFrom: signalsFrom,
+    applyNotMe: applyNotMe,
+    isNotMeLink: isNotMeLink,
+    showNotMeNote: showNotMeNote,
     watch: watch
   };
 });
