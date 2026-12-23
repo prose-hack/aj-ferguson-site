@@ -239,6 +239,7 @@ function pageShell(o) {
     + "<script src=\"/assets/menu.js\"></script>\n"
     + "<script src=\"/assets/analytics.js\"></script>\n"
     + "<script data-goatcounter=\"https://aj-ferguson.goatcounter.com/count\" src=\"https://gc.zgo.at/count.js\"></script>\n"
+    + "<script src=\"/assets/visit-log.js\" data-endpoint=\"https://log.aj-ferguson.com/v\"></script>\n"
     + "</body>\n</html>\n";
 }
 

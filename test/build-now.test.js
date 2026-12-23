@@ -213,7 +213,8 @@ test("a two-post fixture builds the page, the indexes, and leaves the hand-writt
   assert.match(page, /<script data-goatcounter="https:\/\/aj-ferguson\.goatcounter\.com\/count" src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>/);
   assert.ok(page.indexOf("/assets/analytics.js") < page.indexOf("gc.zgo.at/count.js"));
   assert.match(page, new RegExp(PRIVACY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  assert.equal((page.match(/<script\b/gi) || []).length, 4);
+  assert.match(page, /<script src="\/assets\/visit-log\.js" data-endpoint="https:\/\/log\.aj-ferguson\.com\/v"><\/script>/);
+  assert.equal((page.match(/<script\b/gi) || []).length, 5);
 
   const now = fs.readFileSync(path.join(root, "smoke-test/index.html"), "utf8");
   const mini = cal.renderMini(posts, 2026, 12);

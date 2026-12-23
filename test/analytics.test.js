@@ -165,7 +165,7 @@ test("the public policy allows GoatCounter and gc.zgo.at only", () => {
   const csp = analytics.publicCsp;
   assert.match(csp, /script-src 'self' https:\/\/gc\.zgo\.at/);
   assert.match(csp, /img-src 'self' https:\/\/aj-ferguson\.goatcounter\.com https:\/\/gc\.zgo\.at/);
-  assert.match(csp, /connect-src 'self' https:\/\/aj-ferguson\.goatcounter\.com https:\/\/gc\.zgo\.at;/);
+  assert.match(csp, /connect-src 'self' https:\/\/aj-ferguson\.goatcounter\.com https:\/\/gc\.zgo\.at https:\/\/log\.aj-ferguson\.com;/);
   assert.doesNotMatch(csp, /\*\.goatcounter\.com/);
   assert.match(csp, /form-action 'none'/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|umami/);

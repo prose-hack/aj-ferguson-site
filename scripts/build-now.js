@@ -15,7 +15,8 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const PUBLIC_CSP = analytics.publicCsp;
 const COLOPHON = '<footer class="colophon"><p>This site counts visits without cookies, ignores Do Not Track and Global Privacy Control, and stores one small flag in this browser when you opt out of counting.</p><p class="colo-links"><a href="/publications/">Publications</a><a href="/library/">Library</a><a href="/map/">Site map</a><a href="mailto:aj@aj-ferguson.com">aj@aj-ferguson.com</a></p></footer>\n';
 const COUNT_SCRIPTS = '<script src="/assets/analytics.js"></script>\n'
-  + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n';
+  + '<script data-goatcounter="https://aj-ferguson.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>\n'
+  + '<script src="/assets/visit-log.js" data-endpoint="https://log.aj-ferguson.com/v"></script>\n';
 const PRELOAD_400 = '<link rel="preload" href="/assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>\n';
 const ICONS = '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n'
   + '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n';

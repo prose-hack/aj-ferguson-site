@@ -38,7 +38,7 @@
     siteId: "aj-ferguson"
   };
 
-  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at; upgrade-insecure-requests";
+  var PUBLIC_CSP = "default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at; media-src 'self'; connect-src 'self' https://aj-ferguson.goatcounter.com https://gc.zgo.at https://log.aj-ferguson.com; upgrade-insecure-requests";
   var CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "ref"];
   var SCROLLS = { 25: 1, 50: 1, 75: 1, 100: 1 };
   var BUCKETS = [30, 60, 120, 300];
